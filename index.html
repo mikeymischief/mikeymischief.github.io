@@ -48,6 +48,24 @@ layout: default
   margin: 0;
 }
 
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 4px 0 10px;
+}
+.post-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b8ea8;
+  background: rgba(139,142,168,0.1);
+  border: 1px solid rgba(139,142,168,0.25);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+
 </style>
 
 <div class="index-hero">
@@ -67,6 +85,14 @@ layout: default
 
       <div class="post-content">
         <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+
+        {% if post.categories %}
+        <div class="post-tags">
+          {% for cat in post.categories %}
+          <span class="post-tag">{{ cat }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
 
         <div class="entry">
           {{ post.excerpt }}
