@@ -151,11 +151,6 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       <div class="masthead-site-name"><a href="/">Mischief's Gaming Blog</a></div>
       <div class="masthead-site-desc">A Magic The Gathering Blog</div>
     </div>
-    <nav class="masthead-nav">
-      <a href="/">Blog</a>
-      <a href="/commander/">Commander</a>
-      <a href="/optcg/" style="color:var(--gold)">OPTCG</a>
-    </nav>
   </div>
 </div>
 
@@ -207,6 +202,9 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     if (s < 86400) return Math.round(s / 3600) + " hr ago";
     return fmtDate(iso);
   }
+  // Green, pulsing light = the app sent an update in the last 15 minutes.
+  var FRESH_MS = 15 * 60 * 1000;
+  function fresh(iso) { return !!iso && !cache.error && Date.now() - new Date(iso).getTime() < FRESH_MS; }
   function pct(v) { return v == null ? "–" : Math.round(v * 100) + "%"; }
 
   function fetchJSON(name) {
@@ -338,7 +336,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament" : fmt;
     if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
     var upd = isLive
-      ? '<span class="upd"><span class="dot' + (cache.error ? " off" : "") + '"></span><span id="ago" data-at="' + esc(updated || "") + '">' +
+      ? '<span class="upd"><span id="dot" class="dot' + (fresh(updated) ? "" : " off") + '"></span><span id="ago" data-at="' + esc(updated || "") + '">' +
         (cache.error ? "Can't reach GitHub · retrying" : "Updated " + ago(updated)) + "</span></span>"
       : "";
     return '<div class="status"><span class="title">' + esc(title) + '</span><span class="meta">' + esc(meta) + "</span>" + upd + "</div>" +
@@ -435,6 +433,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   setInterval(function () {
     var el = document.getElementById("ago");
     if (el && !cache.error && el.dataset.at) el.textContent = "Updated " + ago(el.dataset.at);
+    var dot = document.getElementById("dot");
+    if (dot && el) dot.className = "dot" + (fresh(el.dataset.at) ? "" : " off");
   }, 15000);
   render();
   loadLive();
