@@ -1,0 +1,444 @@
+---
+layout: null
+permalink: /optcg/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPTCG Tournaments — Mischief's Gaming Blog</title>
+<meta name="description" content="Live brackets, standings and past results for Mischief's One Piece Card Game tournaments." />
+<meta property="og:title" content="OPTCG Tournaments — Mischief's Gaming Blog" />
+<meta property="og:description" content="Live brackets, standings and past results for our One Piece Card Game tournaments." />
+<meta property="og:url" content="https://mikeymischief.github.io/optcg/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Mischief's Gaming Blog" />
+<link rel="icon" href="/images/skull-transparent.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f1a; --bg-raised: #161925; --bg-card: #1c1e26; --line: #2c2e38;
+  --ink: #e9e8e4; --ink-dim: #9a9aa4; --ink-faint: #5c5d68;
+  --gold: #d4af37; --gold-dim: rgba(212,175,55,.14); --red: #e5534b; --green: #5fbf77;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inter, -apple-system, system-ui, sans-serif; }
+a { color: var(--gold); }
+button { font: inherit; }
+
+/* masthead (matches the rest of the site) */
+.site-masthead { background: #07080f; border-bottom: 1px solid #2a2a3a; }
+.masthead-inner { max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
+.masthead-avatar img { width: 56px; height: 56px; border-radius: 5px; border: 2px solid #8b6914; display: block; }
+.masthead-info { flex: 1; min-width: 0; }
+.masthead-site-name a { color: var(--gold); font-family: Cinzel, serif; font-weight: 700; font-size: 22px; letter-spacing: 2px; text-decoration: none; text-shadow: 0 0 20px rgba(212,175,55,.3); }
+.masthead-site-desc { color: #8b8ea8; font-size: 14px; font-style: italic; }
+.masthead-nav a { margin-left: 18px; color: #8b8ea8; text-decoration: none; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+.masthead-nav a:hover { color: var(--gold); }
+@media (max-width: 640px) {
+  .masthead-inner { flex-wrap: wrap; }
+  .masthead-nav { width: 100%; text-align: center; }
+  .masthead-nav a { margin: 0 8px; }
+  .masthead-site-name a { font-size: 19px; letter-spacing: 1px; }
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 16px 60px; }
+.eyebrow { color: var(--gold); font-family: Cinzel, serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+h1 { font-family: Cinzel, serif; font-size: 30px; margin: 4px 0 14px; letter-spacing: 1px; }
+h2 { font-family: Cinzel, serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-dim); margin: 28px 0 10px; font-weight: 700; }
+h2 small { font-family: Inter, sans-serif; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--ink-faint); margin-left: 6px; }
+
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.tabs a { padding: 9px 14px; color: var(--ink-dim); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a.on { color: var(--gold); border-color: var(--gold); }
+
+.status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.status .title { font-weight: 700; font-size: 17px; }
+.status .meta { color: var(--ink-dim); font-size: 13px; }
+.status .upd { margin-left: auto; color: var(--ink-faint); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(95,191,119,.6); animation: pulse 2s infinite; }
+.dot.off { background: var(--ink-faint); animation: none; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(95,191,119,0); } 100% { box-shadow: 0 0 0 0 rgba(95,191,119,0); } }
+.note { color: var(--ink-faint); font-size: 12px; margin-top: 8px; }
+
+.champ { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 16px; border-radius: 14px; border: 2px solid var(--gold); background: linear-gradient(135deg, rgba(212,175,55,.16), rgba(212,175,55,.02)); }
+.champ .av { width: 64px; height: 64px; font-size: 26px; border: 2px solid var(--gold); }
+.champ .lbl { color: var(--gold); font-family: Cinzel, serif; letter-spacing: 2px; font-size: 12px; text-transform: uppercase; }
+.champ .nm { font-size: 24px; font-weight: 700; }
+.champ .dk { color: var(--ink-dim); }
+
+.av { width: 28px; height: 28px; border-radius: 50%; flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; background: #444; }
+.av.bye { background: #2a2c36; color: var(--ink-faint); }
+
+.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.pcard { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.pcard .av { width: 40px; height: 40px; font-size: 16px; }
+.pname { font-weight: 600; }
+.txt { min-width: 0; }
+.txt .pname, .txt .pdeck { display: block; }
+.pdeck { color: var(--ink-dim); font-size: 12.5px; }
+
+table.st { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+table.st th, table.st td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+table.st tr:last-child td { border-bottom: 0; }
+table.st th { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+table.st td.n, table.st th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.st td.rk { color: var(--ink-faint); width: 28px; }
+.who { display: flex; align-items: center; gap: 8px; }
+.who .pdeck { display: block; }
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.m { background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.m .mh { font-size: 11px; color: var(--ink-faint); padding: 6px 10px 0; text-transform: uppercase; letter-spacing: .8px; }
+.p { display: flex; align-items: center; gap: 8px; padding: 7px 10px; min-height: 44px; }
+.p + .p { border-top: 1px solid var(--line); }
+.p .seed { width: 16px; text-align: right; color: var(--ink-faint); font-size: 12px; flex: none; font-variant-numeric: tabular-nums; }
+.p .txt { min-width: 0; flex: 1; }
+.p .pname, .p .pdeck { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.p.win { background: var(--gold-dim); box-shadow: inset 3px 0 0 var(--gold); }
+.p.win .pname { color: #f3dc8a; }
+.p.win::after { content: "✓"; color: var(--gold); font-weight: 700; margin-left: auto; padding-left: 6px; }
+.p.lose { opacity: .45; }
+.p.tbd { color: var(--ink-faint); font-style: italic; font-size: 13px; }
+.m.ready { border-color: rgba(212,175,55,.55); }
+.m.live-now .mh { color: var(--gold); }
+
+.bracket { display: flex; gap: 14px; padding-bottom: 8px; }
+.col { display: flex; flex-direction: column; min-width: 220px; flex: 1; }
+.col .rt { font-size: 12px; color: var(--ink-dim); margin-bottom: 6px; font-weight: 600; }
+.col .cards { display: flex; flex-direction: column; justify-content: space-around; gap: 10px; flex: 1; }
+.p.tbd .txt { white-space: normal; font-size: 12px; line-height: 1.25; }
+@media (max-width: 560px) {
+  .bracket { gap: 10px; }
+  .col { min-width: 168px; }
+  .bracket .p { gap: 6px; padding: 6px 7px; }
+  .bracket .p .av { width: 24px; height: 24px; font-size: 11px; }
+  .bracket .p .pname { font-size: 14px; }
+  .bracket .p .pdeck { font-size: 11.5px; }
+  .bracket .p .seed { width: 12px; font-size: 11px; }
+}
+.sec { margin-top: 6px; }
+.sec h3 { font-size: 13px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 1.5px; margin: 14px 0 8px; }
+
+details.more { margin-top: 18px; }
+details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600; }
+
+.empty { text-align: center; color: var(--ink-dim); padding: 50px 10px; border: 1px dashed var(--line); border-radius: 14px; }
+.empty b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; font-family: Cinzel, serif; letter-spacing: 1px; }
+
+.titles { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; }
+.chip b { color: var(--gold); }
+.list { display: grid; gap: 10px; }
+.tcard { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-decoration: none; color: inherit; }
+.tcard:hover { border-color: var(--gold); }
+.tcard .av { width: 44px; height: 44px; font-size: 18px; }
+.tcard .when { color: var(--ink-faint); font-size: 12.5px; }
+.tcard .go { margin-left: auto; color: var(--ink-faint); font-size: 20px; }
+.back { display: inline-block; margin-bottom: 12px; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="site-masthead">
+  <div class="masthead-inner">
+    <a href="/" class="masthead-avatar"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="Mischief's Gaming Blog"></a>
+    <div class="masthead-info">
+      <div class="masthead-site-name"><a href="/">Mischief's Gaming Blog</a></div>
+      <div class="masthead-site-desc">A Magic The Gathering Blog</div>
+    </div>
+    <nav class="masthead-nav">
+      <a href="/">Blog</a>
+      <a href="/commander/">Commander</a>
+      <a href="/optcg/" style="color:var(--gold)">OPTCG</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="eyebrow">One Piece Card Game &middot; Mischief Gaming</div>
+  <h1>OPTCG Tournaments</h1>
+  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#past" id="tab-past">Past tournaments</a></nav>
+  <main id="app"><div class="empty">Loading…</div></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // Live data is written by the OPTCG Scriptable app to the optcg-data branch (never built by Pages).
+  // The GitHub API serves it fresh (unchanged polls are free 304s); raw.githubusercontent.com is the
+  // fallback if the API rate limit is hit (that copy can be up to ~5 minutes old).
+  var OWNER = "mikeymischief", REPO = "mikeymischief.github.io", BRANCH = "optcg-data", DIR = "optcg/";
+  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + DIR;
+  var RAW = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/" + DIR;
+  var REFRESH_MS = 30000;
+  // ?data=/some/path/ reads from this site instead (for local testing only).
+  var local = new URLSearchParams(location.search).get("data");
+  if (local && !/^\/[\w\-./]*$/.test(local)) local = null;
+
+  var app = document.getElementById("app");
+  var cache = { live: null, history: null, liveAt: 0, source: "", error: "" };
+  var PALETTE = ["#e5534b", "#e08a1e", "#c9a400", "#3fa34d", "#1fa7a0", "#2f81f7", "#7c5cff", "#c2409a"];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function isBye(id) { return typeof id === "string" && id.indexOf("bye") === 0; }
+  function hashColor(id) {
+    var h = 0;
+    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    return PALETTE[h % PALETTE.length];
+  }
+  function fmtDate(iso) {
+    if (!iso) return "";
+    return new Date(iso).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  }
+  function ago(iso) {
+    if (!iso) return "";
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 45) return "just now";
+    if (s < 3600) return Math.round(s / 60) + " min ago";
+    if (s < 86400) return Math.round(s / 3600) + " hr ago";
+    return fmtDate(iso);
+  }
+  function pct(v) { return v == null ? "–" : Math.round(v * 100) + "%"; }
+
+  function fetchJSON(name) {
+    if (local) return fetch(local + name + "?t=" + Date.now(), { cache: "no-store" }).then(read("local"));
+    return fetch(API + name + "?ref=" + BRANCH, { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } })
+      .then(function (r) {
+        if (r.status === 403 || r.status === 429) return fetch(RAW + name, { cache: "no-cache" }).then(read("raw"));
+        return read("api")(r);
+      });
+  }
+  function read(source) {
+    return function (r) {
+      if (r.status === 404) return { data: null, source: source };
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json().then(function (j) { return { data: j, source: source }; });
+    };
+  }
+  function avatarSrc(ref) { return ref ? (local || RAW) + ref : null; }
+
+  function players(t) {
+    var map = {};
+    (t.players || []).forEach(function (p) { map[p.id] = p; });
+    return map;
+  }
+  function avatar(p, id) {
+    if (isBye(id) || id === null) return '<span class="av bye">–</span>';
+    var name = p ? p.name : "?";
+    var initial = '<span class="av" style="background:' + hashColor(id || name) + '">' + esc(name.charAt(0).toUpperCase()) + "</span>";
+    var src = p && avatarSrc(p.avatar);
+    if (!src) return initial;
+    return '<img class="av" alt="" loading="lazy" src="' + esc(src) + '" onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(initial) + '">';
+  }
+  function who(P, id, opts) {
+    opts = opts || {};
+    var p = P[id];
+    var name = isBye(id) || id === null ? "BYE" : p ? p.name : "?";
+    var deck = p && p.deck ? '<span class="pdeck">' + esc(p.deck) + "</span>" : "";
+    return avatar(p, id) + '<span class="txt"><span class="pname">' + esc(name) + "</span>" + (opts.noDeck ? "" : deck) + "</span>";
+  }
+
+  function matchCard(P, m, label, extraCls) {
+    function row(id, seed, desc) {
+      if (!id) return '<div class="p tbd"><span class="seed"></span>' + avatar(null, null) + '<span class="txt">' + esc(desc || "TBD") + "</span></div>";
+      var cls = m.winner ? (m.winner === id ? "win" : "lose") : "";
+      return '<div class="p ' + cls + '"><span class="seed">' + (seed || "") + "</span>" + who(P, id) + "</div>";
+    }
+    var ready = m.a && m.b && !m.winner && !isBye(m.a) && !isBye(m.b);
+    return '<div class="m' + (ready ? " ready" : "") + (extraCls ? " " + extraCls : "") + '">' +
+      (label ? '<div class="mh">' + esc(label) + "</div>" : "") +
+      row(m.a, m.aSeed, m.aDesc) + row(m.b, m.bSeed, m.bDesc) + "</div>";
+  }
+
+  function standingsTable(t, P) {
+    if (!t.standings || !t.standings.length) return "";
+    var open = t.seeding === "Open play";
+    var head = '<tr><th></th><th>Player</th><th class="n">W-L</th>' + (open ? '<th class="n">Win %</th>' : "") + '<th class="n">OMW%</th></tr>';
+    var body = t.standings.map(function (r, i) {
+      var g = r.w + r.l;
+      return "<tr><td class=\"rk\">" + (i + 1) + '</td><td><div class="who">' + who(P, r.id) + "</div></td>" +
+        '<td class="n">' + r.w + "-" + r.l + "</td>" + (open ? '<td class="n">' + (g ? pct(r.w / g) : "–") + "</td>" : "") +
+        '<td class="n">' + pct(r.omw) + "</td></tr>";
+    }).join("");
+    return '<div class="scroll-x"><table class="st">' + head + body + "</table></div>";
+  }
+
+  function bracketHTML(t, P) {
+    var secs = [];
+    (t.matches || []).forEach(function (m) {
+      var s = secs.filter(function (x) { return x.name === m.sec; })[0];
+      if (!s) secs.push((s = { name: m.sec, cols: [] }));
+      var c = s.cols.filter(function (x) { return x.round === m.round; })[0];
+      if (!c) s.cols.push((c = { round: m.round, rt: m.rt, ms: [] }));
+      c.ms.push(m);
+    });
+    return secs.map(function (s) {
+      var cols = s.cols.map(function (c) {
+        return '<div class="col"><div class="rt">' + esc(c.rt) + '</div><div class="cards">' +
+          c.ms.map(function (m) { return matchCard(P, m); }).join("") + "</div></div>";
+      }).join("");
+      return '<div class="sec">' + (secs.length > 1 ? "<h3>" + esc(s.name) + "</h3>" : "") +
+        '<div class="scroll-x"><div class="bracket">' + cols + "</div></div></div>";
+    }).join("");
+  }
+
+  function tournamentHTML(t, isLive) {
+    var P = players(t);
+    var fmt = t.format === "double" ? "Double elimination" : "Single elimination";
+    var html = "";
+    if (t.champion) {
+      var cp = P[t.champion];
+      html += '<div class="champ">' + avatar(cp, t.champion) + '<div><div class="lbl">🏆 Champion</div><div class="nm">' +
+        esc(cp ? cp.name : "?") + "</div>" + (cp && cp.deck ? '<div class="dk">' + esc(cp.deck) + "</div>" : "") + "</div></div>";
+    }
+    if (t.phase === "setup") {
+      html += "<h2>Registered players <small>" + (t.players || []).length + " of 8</small></h2>";
+      html += (t.players || []).length
+        ? '<div class="players">' + t.players.map(function (p) { return '<div class="pcard">' + who(P, p.id) + "</div>"; }).join("") + "</div>"
+        : '<div class="empty">No one registered yet.</div>';
+      html += '<p class="note">' + esc(fmt) + " · seeding: " + esc(t.seeding) + "</p>";
+      return html;
+    }
+    if (t.phase === "qual") {
+      html += "<h2>Standings</h2>" + standingsTable(t, P);
+      if (t.open) {
+        var games = (t.rounds[0] || []).slice().reverse();
+        html += "<h2>Games <small>newest first</small></h2>" + (games.length
+          ? '<div class="games">' + games.map(function (m) { return matchCard(P, m, m.winner ? "" : "In progress", m.winner ? "" : "live-now"); }).join("") + "</div>"
+          : '<div class="empty">No games reported yet.</div>');
+      } else {
+        for (var i = t.rounds.length - 1; i >= 0; i--) {
+          html += "<h2>Round " + (i + 1) + "</h2><div class=\"games\">" +
+            t.rounds[i].map(function (m) { return matchCard(P, m, m.bye ? "Bye" : ""); }).join("") + "</div>";
+        }
+      }
+      return html;
+    }
+    var ready = (t.matches || []).filter(function (m) { return m.a && m.b && !m.winner && !isBye(m.a) && !isBye(m.b); });
+    if (isLive && ready.length && !t.champion)
+      html += "<h2>Playing now</h2><div class=\"games\">" + ready.map(function (m) { return matchCard(P, m, m.name, "live-now"); }).join("") + "</div>";
+    html += "<h2>Bracket <small>" + esc(fmt) + "</small></h2>" + bracketHTML(t, P);
+    if (t.standings && t.standings.length)
+      html += '<details class="more"' + (isLive ? "" : "") + "><summary>Seeding standings · " + esc(t.seeding) + "</summary><div style=\"margin-top:10px\">" + standingsTable(t, P) + "</div></details>";
+    return html;
+  }
+
+  function statusBar(t, updated, isLive) {
+    var fmt = t.format === "double" ? "Double elimination" : "Single elimination";
+    var title = t.phase === "setup" ? "Registration" : t.phase === "qual" ? "Seeding · " + t.seeding : t.champion ? "Final results" : "Bracket in progress";
+    var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament" : fmt;
+    if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
+    var upd = isLive
+      ? '<span class="upd"><span class="dot' + (cache.error ? " off" : "") + '"></span><span id="ago" data-at="' + esc(updated || "") + '">' +
+        (cache.error ? "Can't reach GitHub · retrying" : "Updated " + ago(updated)) + "</span></span>"
+      : "";
+    return '<div class="status"><span class="title">' + esc(title) + '</span><span class="meta">' + esc(meta) + "</span>" + upd + "</div>" +
+      (isLive && cache.source === "raw" ? '<div class="note">GitHub is busy right now, so this view may be a few minutes behind.</div>' : "");
+  }
+
+  // ---------- views ----------
+  function viewLive() {
+    var d = cache.live;
+    if (!d) {
+      app.innerHTML = cache.error && !cache.liveAt
+        ? '<div class="empty"><b>Can\'t load results</b>' + esc(cache.error) + " · retrying</div>"
+        : '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>';
+      return;
+    }
+    var t = d.tournament;
+    if (!t) { app.innerHTML = '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>'; return; }
+    app.innerHTML = statusBar(t, d.updated, true) + tournamentHTML(t, true) +
+      '<p class="note">Updates automatically while this page is open.</p>';
+  }
+  function viewPast(id) {
+    var h = cache.history;
+    var list = (h && h.tournaments) || [];
+    if (id) {
+      var t = list.filter(function (x) { return x.id === id; })[0];
+      if (!t) { app.innerHTML = '<a class="back" href="#past">‹ Past tournaments</a><div class="empty"><b>Not found</b>That tournament isn\'t in the history.</div>'; return; }
+      app.innerHTML = '<a class="back" href="#past">‹ Past tournaments</a>' + statusBar(t, null, false) + tournamentHTML(t, false);
+      return;
+    }
+    if (!list.length) { app.innerHTML = '<div class="empty"><b>No past tournaments yet</b>Finished tournaments show up here.</div>'; return; }
+    var wins = {}, faces = {};
+    list.forEach(function (t) {
+      if (!t.champion) return;
+      var p = players(t)[t.champion], name = p ? p.name : "?";
+      wins[name] = (wins[name] || 0) + 1;
+      faces[name] = faces[name] || { p: p, id: t.champion };
+    });
+    var board = Object.keys(wins).sort(function (a, b) { return wins[b] - wins[a] || a.localeCompare(b); });
+    var html = "";
+    if (board.length)
+      html += "<h2>Titles</h2><div class=\"titles\">" + board.map(function (n) {
+        return '<span class="chip">' + avatar(faces[n].p, faces[n].id) + esc(n) + " <b>×" + wins[n] + "</b></span>";
+      }).join("") + "</div>";
+    html += "<h2>Tournaments <small>" + list.length + "</small></h2><div class=\"list\">" + list.map(function (t) {
+      var P = players(t), cp = t.champion ? P[t.champion] : null;
+      var fmt = t.format === "double" ? "Double elim" : "Single elim";
+      return '<a class="tcard" href="#past/' + encodeURIComponent(t.id) + '">' + (cp ? avatar(cp, t.champion) : '<span class="av bye">?</span>') +
+        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
+        '<div class="when">' + esc(fmtDate(t.started)) + " · " + fmt + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
+        '<span class="go">›</span></a>';
+    }).join("") + "</div>";
+    app.innerHTML = html;
+  }
+
+  // ---------- routing + refresh ----------
+  function route() { var h = location.hash.replace(/^#/, ""); return h.indexOf("past") === 0 ? { tab: "past", id: decodeURIComponent(h.split("/")[1] || "") } : { tab: "live" }; }
+  function render() {
+    var r = route();
+    document.getElementById("tab-live").className = r.tab === "live" ? "on" : "";
+    document.getElementById("tab-past").className = r.tab === "past" ? "on" : "";
+    if (r.tab === "past") {
+      if (!cache.history) { app.innerHTML = '<div class="empty">Loading…</div>'; loadHistory(); return; }
+      viewPast(r.id);
+    } else viewLive();
+  }
+  var lastLiveText = "";
+  function loadLive() {
+    return fetchJSON("live.json").then(function (res) {
+      cache.error = "";
+      cache.source = res.source;
+      cache.liveAt = Date.now();
+      var text = JSON.stringify(res.data);
+      if (text !== lastLiveText || !cache.live) { lastLiveText = text; cache.live = res.data; if (route().tab === "live") render(); }
+    }).catch(function (e) {
+      cache.error = e.message || "Network error";
+      if (route().tab === "live") render();
+    });
+  }
+  var histLoading = null;
+  function loadHistory(force) {
+    if (histLoading && !force) return histLoading;
+    histLoading = fetchJSON("history.json").then(function (res) {
+      cache.history = res.data || { tournaments: [] };
+      if (route().tab === "past") render();
+    }).catch(function (e) {
+      cache.history = null;
+      if (route().tab === "past") app.innerHTML = '<div class="empty"><b>Can\'t load history</b>' + esc(e.message) + "</div>";
+    }).then(function () { histLoading = null; });
+    return histLoading;
+  }
+  window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadLive(); });
+  setInterval(function () { if (!document.hidden) loadLive(); }, REFRESH_MS);
+  setInterval(function () {
+    var el = document.getElementById("ago");
+    if (el && !cache.error && el.dataset.at) el.textContent = "Updated " + ago(el.dataset.at);
+  }, 15000);
+  render();
+  loadLive();
+})();
+</script>
+</body>
+</html>
