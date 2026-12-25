@@ -142,6 +142,26 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
 .tcard .av { width: 44px; height: 44px; font-size: 18px; }
 .tcard .when { color: var(--ink-faint); font-size: 12.5px; }
 .tcard .go { margin-left: auto; color: var(--ink-faint); font-size: 20px; }
+.prow { display: flex; align-items: center; gap: 10px; margin: 18px 0 6px; }
+.prow .av { width: 36px; height: 36px; font-size: 15px; }
+.prow .pname { font-size: 17px; }
+.prow .tot { margin-left: auto; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+.drow { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 6px 0 0 46px; text-decoration: none; color: inherit; }
+.drow:hover { border-color: var(--gold); }
+.drow .deck { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drow .rec { font-variant-numeric: tabular-nums; color: var(--ink); }
+.drow .sub { color: var(--ink-faint); font-size: 12px; }
+.drow .go { color: var(--ink-faint); font-size: 18px; }
+.mlog { display: grid; gap: 8px; }
+.mrow { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.res { flex: none; width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+.res.w { background: rgba(95,191,119,.18); color: var(--green); }
+.res.l { background: rgba(229,83,75,.16); color: var(--red); }
+.mrow .who { flex: 1; min-width: 0; }
+.mrow .when { color: var(--ink-faint); font-size: 12px; text-align: right; flex: none; max-width: 42%; }
+.bigrec { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 8px; }
+.bigrec div { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.bigrec b { display: block; color: var(--ink); font-size: 22px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .back { display: inline-block; margin-bottom: 12px; text-decoration: none; font-weight: 600; }
 </style>
 </head>
@@ -159,7 +179,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
 <div class="wrap">
   <div class="eyebrow">One Piece Card Game &middot; Mischief Gaming</div>
   <h1>OPTCG Tournaments</h1>
-  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#past" id="tab-past">Past tournaments</a></nav>
+  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a></nav>
   <main id="app"><div class="empty">Loading…</div></main>
 </div>
 
@@ -293,6 +313,25 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     }).join("");
   }
 
+  // Seeding games: open play newest first, otherwise by round (latest round first).
+  function gamesHTML(t, P, inProgress) {
+    if (!t.rounds) return "";
+    if (t.open) {
+      var games = (t.rounds[0] || []).slice().reverse();
+      return "<h2>Games <small>" + games.length + " · newest first</small></h2>" + (games.length
+        ? '<div class="games">' + games.map(function (m) {
+            var live = inProgress && !m.winner;
+            return matchCard(P, m, live ? "In progress" : m.winner ? "" : "No result", live ? "live-now" : "");
+          }).join("") + "</div>"
+        : '<div class="empty">No games reported yet.</div>');
+    }
+    var out = "";
+    for (var i = t.rounds.length - 1; i >= 0; i--)
+      out += "<h2>Round " + (i + 1) + "</h2><div class=\"games\">" +
+        t.rounds[i].map(function (m) { return matchCard(P, m, m.bye ? "Bye" : !m.winner && !inProgress ? "No result" : ""); }).join("") + "</div>";
+    return out;
+  }
+
   function tournamentHTML(t, isLive) {
     var P = players(t);
     var fmt = t.format === "double" ? "Double elimination" : "Single elimination";
@@ -311,27 +350,14 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       html += '<p class="note">' + esc(fmt) + " · seeding: " + esc(t.seeding) + "</p>";
       return html;
     }
-    if (t.phase === "qual") {
-      html += "<h2>Standings</h2>" + standingsTable(t, P);
-      if (t.open) {
-        var games = (t.rounds[0] || []).slice().reverse();
-        html += "<h2>Games <small>newest first</small></h2>" + (games.length
-          ? '<div class="games">' + games.map(function (m) { return matchCard(P, m, m.winner ? "" : "In progress", m.winner ? "" : "live-now"); }).join("") + "</div>"
-          : '<div class="empty">No games reported yet.</div>');
-      } else {
-        for (var i = t.rounds.length - 1; i >= 0; i--) {
-          html += "<h2>Round " + (i + 1) + "</h2><div class=\"games\">" +
-            t.rounds[i].map(function (m) { return matchCard(P, m, m.bye ? "Bye" : ""); }).join("") + "</div>";
-        }
-      }
-      return html;
-    }
+    if (t.phase === "qual") return html + "<h2>Standings</h2>" + standingsTable(t, P) + gamesHTML(t, P, true);
     var ready = (t.matches || []).filter(function (m) { return m.a && m.b && !m.winner && !isBye(m.a) && !isBye(m.b); });
     if (isLive && ready.length && !t.champion)
       html += "<h2>Playing now</h2><div class=\"games\">" + ready.map(function (m) { return matchCard(P, m, m.name, "live-now"); }).join("") + "</div>";
     html += "<h2>Bracket <small>" + esc(fmt) + "</small></h2>" + bracketHTML(t, P);
     if (t.standings && t.standings.length)
-      html += '<details class="more"' + (isLive ? "" : "") + "><summary>Seeding standings · " + esc(t.seeding) + "</summary><div style=\"margin-top:10px\">" + standingsTable(t, P) + "</div></details>";
+      html += '<details class="more"><summary>Seeding · ' + esc(t.seeding) + " — standings" + (t.rounds ? " &amp; games" : "") +
+        '</summary><div style="margin-top:10px">' + standingsTable(t, P) + gamesHTML(t, P, false) + "</div></details>";
     return html;
   }
 
@@ -396,15 +422,97 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     app.innerHTML = html;
   }
 
+  // ---------- player records (one per player + deck) ----------
+  function tournamentGames(t) {
+    var out = [];
+    (t.rounds || []).forEach(function (rd, i) {
+      rd.forEach(function (m) {
+        if (m.bye || !m.b || !m.winner) return;
+        out.push({ a: m.a, b: m.b, winner: m.winner, stage: t.open ? "Open play" : "Seeding R" + (i + 1) });
+      });
+    });
+    (t.matches || []).forEach(function (m) {
+      if (!m.winner || !m.a || !m.b || isBye(m.a) || isBye(m.b)) return;
+      out.push({ a: m.a, b: m.b, winner: m.winner, stage: m.name });
+    });
+    return out.reverse(); // newest first
+  }
+  function buildRecords() {
+    var list = ((cache.history && cache.history.tournaments) || []).slice();
+    var live = cache.live && cache.live.tournament;
+    if (live && live.phase !== "setup" && !list.some(function (t) { return t.id === live.id; })) list.unshift(Object.assign({ live: true }, live));
+    var recs = {}, people = {};
+    list.forEach(function (t) {
+      var P = players(t);
+      function rec(id) {
+        var p = P[id] || {}, deck = p.deck || "";
+        var key = id + "|" + deck;
+        if (!people[id]) people[id] = { id: id, name: p.name || "?", p: p, w: 0, l: 0, decks: [] };
+        if (!recs[key]) { recs[key] = { key: key, pid: id, deck: deck, w: 0, l: 0, titles: 0, events: {}, games: [] }; people[id].decks.push(recs[key]); }
+        return recs[key];
+      }
+      tournamentGames(t).forEach(function (g) {
+        [g.a, g.b].forEach(function (id) {
+          var opp = id === g.a ? g.b : g.a, r = rec(id), win = g.winner === id;
+          r[win ? "w" : "l"]++;
+          people[id][win ? "w" : "l"]++;
+          r.events[t.id] = 1;
+          r.games.push({ win: win, opp: opp, oppP: P[opp], stage: g.stage, date: t.started, live: !!t.live });
+        });
+      });
+      if (t.champion && !t.live) rec(t.champion).titles++;
+    });
+    var arr = Object.keys(people).map(function (k) { return people[k]; });
+    arr.forEach(function (p) { p.decks.sort(function (a, b) { return b.w + b.l - (a.w + a.l); }); });
+    arr.sort(function (a, b) { return b.w - a.w || a.l - b.l || a.name.localeCompare(b.name); });
+    return { people: arr, recs: recs };
+  }
+  function recLine(r) { var g = r.w + r.l; return r.w + "-" + r.l + (g ? " · " + Math.round((100 * r.w) / g) + "%" : ""); }
+  function viewPlayers(key) {
+    var R = buildRecords();
+    if (key) {
+      var r = R.recs[key];
+      if (!r) { app.innerHTML = '<a class="back" href="#players">‹ Players</a><div class="empty"><b>No record</b>Nothing logged for that player and deck yet.</div>'; return; }
+      var person = R.people.filter(function (p) { return p.id === r.pid; })[0];
+      var html = '<a class="back" href="#players">‹ Players</a><div class="status"><div class="who">' + avatar(person.p, r.pid) +
+        '<span class="txt"><span class="pname" style="font-size:18px">' + esc(person.name) + '</span><span class="pdeck">' + esc(r.deck || "No deck listed") + "</span></span></div></div>";
+      var g = r.w + r.l;
+      html += '<div class="bigrec"><div>Record<b>' + r.w + "-" + r.l + "</b></div><div>Win %<b>" + (g ? Math.round((100 * r.w) / g) + "%" : "–") +
+        "</b></div><div>Tournaments<b>" + Object.keys(r.events).length + "</b></div><div>Titles<b>" + r.titles + "</b></div></div>";
+      html += "<h2>Matches <small>newest first</small></h2><div class=\"mlog\">" + r.games.map(function (m) {
+        return '<div class="mrow"><span class="res ' + (m.win ? "w" : "l") + '">' + (m.win ? "W" : "L") + '</span><div class="who">' + who(players({ players: m.oppP ? [m.oppP] : [] }), m.opp) +
+          '</div><div class="when">' + esc(m.stage) + "<br>" + (m.live ? "Live now" : esc(fmtDate(m.date))) + "</div></div>";
+      }).join("") + "</div>";
+      app.innerHTML = html;
+      return;
+    }
+    if (!R.people.length) { app.innerHTML = '<div class="empty"><b>No matches yet</b>Player records fill in as games are reported.</div>'; return; }
+    app.innerHTML = '<p class="note" style="margin-top:0">One record per player and deck. Includes seeding and bracket games, and the tournament in progress.</p>' +
+      R.people.map(function (p) {
+        return '<div class="prow">' + avatar(p.p, p.id) + '<span class="pname">' + esc(p.name) + '</span><span class="tot">' + recLine(p) + "</span></div>" +
+          p.decks.map(function (r) {
+            return '<a class="drow" href="#players/' + encodeURIComponent(r.key) + '"><span class="deck">' + esc(r.deck || "No deck listed") +
+              '<span class="sub" style="display:block;font-weight:400">' + Object.keys(r.events).length + " tournament" + (Object.keys(r.events).length === 1 ? "" : "s") +
+              (r.titles ? " · 🏆×" + r.titles : "") + '</span></span><span class="rec">' + recLine(r) + '</span><span class="go">›</span></a>';
+          }).join("");
+      }).join("");
+  }
+
   // ---------- routing + refresh ----------
-  function route() { var h = location.hash.replace(/^#/, ""); return h.indexOf("past") === 0 ? { tab: "past", id: decodeURIComponent(h.split("/")[1] || "") } : { tab: "live" }; }
+  function route() {
+    var h = location.hash.replace(/^#/, ""), rest = h.indexOf("/") >= 0 ? decodeURIComponent(h.slice(h.indexOf("/") + 1)) : "";
+    if (h.indexOf("past") === 0) return { tab: "past", id: rest };
+    if (h.indexOf("players") === 0) return { tab: "players", id: rest };
+    return { tab: "live" };
+  }
   function render() {
     var r = route();
     document.getElementById("tab-live").className = r.tab === "live" ? "on" : "";
     document.getElementById("tab-past").className = r.tab === "past" ? "on" : "";
-    if (r.tab === "past") {
+    document.getElementById("tab-players").className = r.tab === "players" ? "on" : "";
+    if (r.tab === "past" || r.tab === "players") {
       if (!cache.history) { app.innerHTML = '<div class="empty">Loading…</div>'; loadHistory(); return; }
-      viewPast(r.id);
+      r.tab === "past" ? viewPast(r.id) : viewPlayers(r.id);
     } else viewLive();
   }
   var lastLiveText = "";
@@ -414,7 +522,13 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       cache.source = res.source;
       cache.liveAt = Date.now();
       var text = JSON.stringify(res.data);
-      if (text !== lastLiveText || !cache.live) { lastLiveText = text; cache.live = res.data; if (route().tab === "live") render(); }
+      if (text !== lastLiveText || !cache.live) {
+        var first = !cache.live;
+        lastLiveText = text;
+        cache.live = res.data;
+        if (!first && cache.history) loadHistory(true); // a finished tournament moves into history
+        if (route().tab !== "past") render();
+      }
     }).catch(function (e) {
       cache.error = e.message || "Network error";
       if (route().tab === "live") render();
@@ -425,10 +539,10 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     if (histLoading && !force) return histLoading;
     histLoading = fetchJSON("history.json").then(function (res) {
       cache.history = res.data || { tournaments: [] };
-      if (route().tab === "past") render();
+      if (route().tab !== "live") render();
     }).catch(function (e) {
       cache.history = null;
-      if (route().tab === "past") app.innerHTML = '<div class="empty"><b>Can\'t load history</b>' + esc(e.message) + "</div>";
+      if (route().tab !== "live") app.innerHTML = '<div class="empty"><b>Can\'t load history</b>' + esc(e.message) + "</div>";
     }).then(function () { histLoading = null; });
     return histLoading;
   }
