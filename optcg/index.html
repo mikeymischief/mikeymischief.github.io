@@ -198,7 +198,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   if (local && !/^\/[\w\-./]*$/.test(local)) local = null;
 
   var app = document.getElementById("app");
-  var cache = { live: null, history: null, liveAt: 0, source: "", error: "" };
+  var cache = { live: null, history: null, liveAt: 0, source: "", error: "", av: null };
   var PALETTE = ["#e5534b", "#e08a1e", "#c9a400", "#3fa34d", "#1fa7a0", "#2f81f7", "#7c5cff", "#c2409a"];
 
   function esc(s) {
@@ -255,7 +255,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     if (isBye(id) || id === null) return '<span class="av bye">–</span>';
     var name = p ? p.name : "?";
     var initial = '<span class="av" style="background:' + hashColor(id || name) + '">' + esc(name.charAt(0).toUpperCase()) + "</span>";
-    var src = p && avatarSrc(p.avatar);
+    // Prefer avatars.json (one request, always fresh); older data falls back to separate image files.
+    var src = (cache.av && id && cache.av[id]) || (p && !cache.av && avatarSrc(p.avatar));
     if (!src) return initial;
     return '<img class="av" alt="" loading="lazy" src="' + esc(src) + '" onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(initial) + '">';
   }
@@ -527,12 +528,24 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
         lastLiveText = text;
         cache.live = res.data;
         if (!first && cache.history) loadHistory(true); // a finished tournament moves into history
+        if (!first) loadAvatars(); // new player or new photo
         if (route().tab !== "past") render();
       }
     }).catch(function (e) {
       cache.error = e.message || "Network error";
       if (route().tab === "live") render();
     });
+  }
+  var lastAvText = "";
+  function loadAvatars() {
+    return fetchJSON("avatars.json").then(function (res) {
+      if (!res.data) return;
+      var text = JSON.stringify(res.data.avatars || {});
+      if (text === lastAvText) return;
+      lastAvText = text;
+      cache.av = res.data.avatars || {};
+      render();
+    }).catch(function () {});
   }
   var histLoading = null;
   function loadHistory(force) {
@@ -557,6 +570,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   }, 15000);
   render();
   loadLive();
+  loadAvatars();
 })();
 </script>
 </body>
