@@ -88,6 +88,8 @@ table.st tr:last-child td { border-bottom: 0; }
 table.st th { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
 table.st td.n, table.st th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 table.st td.rk { color: var(--ink-faint); width: 28px; }
+table.st tr.cutline td { padding: 4px 10px; text-align: center; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: var(--gold-dim); }
+table.st tr.out td { opacity: .6; }
 .who { display: flex; align-items: center; gap: 8px; }
 .who .pdeck { display: block; }
 .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -261,9 +263,11 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     if (!t.standings || !t.standings.length) return "";
     var open = t.seeding === "Open play";
     var head = '<tr><th></th><th>Player</th><th class="n">W-L</th>' + (open ? '<th class="n">Win %</th>' : "") + '<th class="n">OMW%</th></tr>';
+    var cols = open ? 5 : 4, many = t.standings.length > 8;
     var body = t.standings.map(function (r, i) {
       var g = r.w + r.l;
-      return "<tr><td class=\"rk\">" + (i + 1) + '</td><td><div class="who">' + who(P, r.id) + "</div></td>" +
+      var cut = many && i === 8 ? '<tr class="cutline"><td colspan="' + cols + '">✂ Top 8 cut</td></tr>' : "";
+      return cut + "<tr" + (many && i >= 8 && t.phase === "bracket" ? ' class="out"' : "") + "><td class=\"rk\">" + (i + 1) + '</td><td><div class="who">' + who(P, r.id) + "</div></td>" +
         '<td class="n">' + r.w + "-" + r.l + "</td>" + (open ? '<td class="n">' + (g ? pct(r.w / g) : "–") + "</td>" : "") +
         '<td class="n">' + pct(r.omw) + "</td></tr>";
     }).join("");
@@ -299,7 +303,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
         esc(cp ? cp.name : "?") + "</div>" + (cp && cp.deck ? '<div class="dk">' + esc(cp.deck) + "</div>" : "") + "</div></div>";
     }
     if (t.phase === "setup") {
-      html += "<h2>Registered players <small>" + (t.players || []).length + " of 8</small></h2>";
+      var np = (t.players || []).length;
+      html += "<h2>Registered players <small>" + np + (np > 8 ? " · top 8 after seeding make the bracket" : "") + "</small></h2>";
       html += (t.players || []).length
         ? '<div class="players">' + t.players.map(function (p) { return '<div class="pcard">' + who(P, p.id) + "</div>"; }).join("") + "</div>"
         : '<div class="empty">No one registered yet.</div>';
