@@ -15,6 +15,7 @@ permalink: /optcg/
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mischief's Gaming Blog" />
 <link rel="icon" href="/images/skull-transparent.png" type="image/png">
+<link rel="preload" as="image" href="/images/bg/optcg-devil-fruit.webp" media="(min-width: 1200px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,6 +30,12 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inter, -apple-system, system-ui, sans-serif; }
 a { color: var(--gold); }
 button { font: inherit; }
+
+.page-wrapper { max-width: 1800px; margin: 0 auto; background: var(--bg); min-height: 100vh; }
+@media screen and (min-width: 1200px) {
+  body::before { content: ''; position: fixed; inset: 0; background-image: url('/images/bg/optcg-devil-fruit.webp'); background-position: center top; background-size: cover; z-index: -1; pointer-events: none; }
+  .page-wrapper { -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 7%, black 16%, black 84%, rgba(0,0,0,0.5) 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.5) 7%, black 16%, black 84%, rgba(0,0,0,0.5) 93%, transparent 100%); }
+}
 
 /* masthead (matches the rest of the site) */
 .site-masthead { background: #07080f; border-bottom: 1px solid #2a2a3a; }
@@ -170,6 +177,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
 </style>
 </head>
 <body>
+<div class="page-wrapper">
 <div class="site-masthead">
   <div class="masthead-inner">
     <a href="/" class="masthead-avatar"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="Mischief's Gaming Blog"></a>
@@ -189,6 +197,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a></nav>
   <main id="app"><div class="empty">Loading…</div></main>
 </div>
+</div><!-- /.page-wrapper -->
 
 <script>
 (function () {
