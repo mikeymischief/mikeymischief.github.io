@@ -283,14 +283,14 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   function standingsTable(t, P) {
     if (!t.standings || !t.standings.length) return "";
     var open = t.seeding === "Open play";
-    var head = '<tr><th></th><th>Player</th><th class="n">W-L</th>' + (open ? '<th class="n">Win %</th>' : "") + '<th class="n">OMW%</th></tr>';
+    var head = '<tr><th></th><th>Player</th><th class="n">W-L</th>' + (open ? '<th class="n">Win %</th>' : "") + '<th class="n">OMW</th></tr>';
     var cols = open ? 5 : 4, many = t.standings.length > 8;
     var body = t.standings.map(function (r, i) {
       var g = r.w + r.l;
       var cut = many && i === 8 ? '<tr class="cutline"><td colspan="' + cols + '">✂ Top 8 cut</td></tr>' : "";
       return cut + "<tr" + (many && i >= 8 && t.phase === "bracket" ? ' class="out"' : "") + "><td class=\"rk\">" + (i + 1) + '</td><td><div class="who">' + who(P, r.id) + "</div></td>" +
         '<td class="n">' + r.w + "-" + r.l + "</td>" + (open ? '<td class="n">' + (g ? pct(r.w / g) : "–") + "</td>" : "") +
-        '<td class="n">' + pct(r.omw) + "</td></tr>";
+        '<td class="n">' + (r.omw == null ? "–" : Number(r.omw).toFixed(3)) + "</td></tr>";
     }).join("");
     return '<div class="scroll-x"><table class="st">' + head + body + "</table></div>";
   }
