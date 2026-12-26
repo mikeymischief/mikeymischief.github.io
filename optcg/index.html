@@ -105,6 +105,9 @@ table.st tr.out td { opacity: .6; }
 .p.win { background: var(--gold-dim); box-shadow: inset 3px 0 0 var(--gold); }
 .p.win .pname { color: #f3dc8a; }
 .p.win::after { content: "✓"; color: var(--gold); font-weight: 700; margin-left: auto; padding-left: 6px; }
+.p .gs { margin-left: auto; padding-left: 6px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.p.win .gs { color: var(--gold); }
+.p.scored::after { content: none; }
 .p.lose { opacity: .45; }
 .p.tbd { color: var(--ink-faint); font-style: italic; font-size: 13px; }
 .m.ready { border-color: rgba(212,175,55,.55); }
@@ -272,7 +275,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     function row(id, seed, desc) {
       if (!id) return '<div class="p tbd"><span class="seed"></span>' + avatar(null, null) + '<span class="txt">' + esc(desc || "TBD") + "</span></div>";
       var cls = m.winner ? (m.winner === id ? "win" : "lose") : "";
-      return '<div class="p ' + cls + '"><span class="seed">' + (seed || "") + "</span>" + who(P, id) + "</div>";
+      var gs = m.score && m.winner ? '<span class="gs">' + esc(m.score.split("-")[m.winner === id ? 0 : 1]) + "</span>" : "";
+      return '<div class="p ' + cls + (gs ? " scored" : "") + '"><span class="seed">' + (seed || "") + "</span>" + who(P, id) + gs + "</div>";
     }
     var ready = m.a && m.b && !m.winner && !isBye(m.a) && !isBye(m.b);
     return '<div class="m' + (ready ? " ready" : "") + (extraCls ? " " + extraCls : "") + '">' +
@@ -335,7 +339,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
 
   function tournamentHTML(t, isLive) {
     var P = players(t);
-    var fmt = t.format === "double" ? "Double elimination" : "Single elimination";
+    var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
     var html = "";
     if (t.champion) {
       var cp = P[t.champion];
@@ -363,7 +367,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   }
 
   function statusBar(t, updated, isLive) {
-    var fmt = t.format === "double" ? "Double elimination" : "Single elimination";
+    var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
     var title = t.phase === "setup" ? "Registration" : t.phase === "qual" ? "Seeding · " + t.seeding : t.champion ? "Final results" : "Bracket in progress";
     var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament" : fmt;
     if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
@@ -434,7 +438,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     });
     (t.matches || []).forEach(function (m) {
       if (!m.winner || !m.a || !m.b || isBye(m.a) || isBye(m.b)) return;
-      out.push({ a: m.a, b: m.b, winner: m.winner, stage: m.name });
+      out.push({ a: m.a, b: m.b, winner: m.winner, stage: m.name, score: m.score || null });
     });
     return out.reverse(); // newest first
   }
@@ -458,7 +462,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
           r[win ? "w" : "l"]++;
           people[id][win ? "w" : "l"]++;
           r.events[t.id] = 1;
-          r.games.push({ win: win, opp: opp, oppP: P[opp], stage: g.stage, date: t.started, live: !!t.live });
+          var sc = g.score ? (win ? g.score : g.score.split("-").reverse().join("-")) : "";
+          r.games.push({ win: win, opp: opp, oppP: P[opp], stage: g.stage + (sc ? " · " + sc : ""), date: t.started, live: !!t.live });
         });
       });
       if (t.champion && !t.live) rec(t.champion).titles++;
