@@ -39,6 +39,7 @@ button { font: inherit; }
 .masthead-site-desc { color: #8b8ea8; font-size: 14px; font-style: italic; }
 .masthead-nav a { margin-left: 18px; color: #8b8ea8; text-decoration: none; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
 .masthead-nav a:hover { color: var(--gold); }
+.masthead-nav a.active { color: var(--gold); pointer-events: none; }
 @media (max-width: 640px) {
   .masthead-inner { flex-wrap: wrap; }
   .masthead-nav { width: 100%; text-align: center; }
@@ -176,6 +177,9 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       <div class="masthead-site-name"><a href="/">Mischief's Gaming Blog</a></div>
       <div class="masthead-site-desc">A Gaming Blog</div>
     </div>
+    <nav class="masthead-nav">
+      <a href="/optcg/" class="active">OPTCG</a>
+    </nav>
   </div>
 </div>
 
