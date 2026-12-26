@@ -1558,8 +1558,8 @@ function computeCmdrRankings(cmdr) {
         lossCounts[c] = (lossCounts[c] || 0) + 1;
       }
       const km = (row[G.kingme] || '').trim().toUpperCase();
-      if (km === 'K') kingmeCounts[c] = (kingmeCounts[c] || 0) + 1;
-      if (km === 'E') errorCounts[c]  = (errorCounts[c]  || 0) + 1;
+      if (km.includes('K')) kingmeCounts[c] = (kingmeCounts[c] || 0) + 1;
+      if (km.includes('E')) errorCounts[c]  = (errorCounts[c]  || 0) + 1;
     });
     // Track avg round win: only for the winning commander when round data exists
     if (winner && !isNaN(rounds) && rounds > 0) {
@@ -2069,8 +2069,8 @@ function renderHistory(rows) {
         retiredReturnRows.has(row) ? '⏳' : (reunionRows.has(row) ? '🪃' : ''),
         upsetRows.has(row)         ? '🙌' : '',
         (pcStats && pcStats.decisive >= 2 && pcStats.wins === pcStats.decisive) ? '🎯' : '',
-        km === 'K'                 ? '👑' : '',
-        km === 'E'                 ? '❌' : '',
+        km.includes('K')                 ? '👑' : '',
+        km.includes('E')                 ? '❌' : '',
       ].filter(Boolean);
     });
 
@@ -2124,8 +2124,8 @@ function renderHistory(rows) {
         isRetiredReturn ? '<span class="badge" title="Return from retirement">⏳</span>' : (isReunion ? '<span class="badge" title="Returning after 20+ game absence">🪃</span>' : ''),
         isUpset    ? '<span class="badge" title="Upset win">🙌</span>' : '',
         isUndefeated ? '<span class="badge" title="Pilot undefeated with this commander">🎯</span>' : '',
-        km === 'K' ? '<span class="badge" title="King Maker">👑</span>' : '',
-        km === 'E' ? '<span class="badge" title="Error">❌</span>' : '',
+        km.includes('K') ? '<span class="badge" title="King Maker">👑</span>' : '',
+        km.includes('E') ? '<span class="badge" title="Error">❌</span>' : '',
       ].join('');
       const tr = document.createElement('tr');
       tr.className = won ? 'winner-row' : '';

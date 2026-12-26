@@ -680,7 +680,7 @@ function renderKingmakers(gameRows) {
     const pilot = (row[G.pilot] || '').trim();
     if (!pilot) return;
     games[pilot] = (games[pilot] || 0) + 1;
-    if ((row[G.kingme] || '').trim().toUpperCase() === 'K') {
+    if ((row[G.kingme] || '').toUpperCase().includes('K')) {
       counts[pilot] = (counts[pilot] || 0) + 1;
     }
   });
@@ -708,7 +708,7 @@ function renderErrors(gameRows) {
     const pilot = (row[G.pilot] || '').trim();
     if (!pilot) return;
     games[pilot] = (games[pilot] || 0) + 1;
-    if ((row[G.kingme] || '').trim().toUpperCase() === 'E') {
+    if ((row[G.kingme] || '').toUpperCase().includes('E')) {
       counts[pilot] = (counts[pilot] || 0) + 1;
     }
   });
