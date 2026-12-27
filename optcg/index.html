@@ -15,7 +15,6 @@ permalink: /optcg/
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mischief's Gaming Blog" />
 <link rel="icon" href="/images/skull-transparent.png" type="image/png">
-<link rel="preload" as="image" href="/images/bg/optcg-devil-fruit.webp" media="(min-width: 1200px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,12 +30,6 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inte
 a { color: var(--gold); }
 button { font: inherit; }
 
-.page-wrapper { max-width: 1800px; margin: 0 auto; background: var(--bg); min-height: 100vh; }
-@media screen and (min-width: 1200px) {
-  body::before { content: ''; position: fixed; inset: 0; background-image: url('/images/bg/optcg-devil-fruit.webp'); background-position: center top; background-size: cover; z-index: -1; pointer-events: none; }
-  .page-wrapper { background: rgba(13,15,26,.75); }
-}
-
 /* masthead (matches the rest of the site) */
 .site-masthead { background: #07080f; border-bottom: 1px solid #2a2a3a; }
 .masthead-inner { max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
@@ -46,7 +39,6 @@ button { font: inherit; }
 .masthead-site-desc { color: #8b8ea8; font-size: 14px; font-style: italic; }
 .masthead-nav a { margin-left: 18px; color: #8b8ea8; text-decoration: none; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
 .masthead-nav a:hover { color: var(--gold); }
-.masthead-nav a.active { color: var(--gold); pointer-events: none; }
 @media (max-width: 640px) {
   .masthead-inner { flex-wrap: wrap; }
   .masthead-nav { width: 100%; text-align: center; }
@@ -79,7 +71,7 @@ h2 small { font-family: Inter, sans-serif; letter-spacing: 0; text-transform: no
 .champ .nm { font-size: 24px; font-weight: 700; }
 .champ .dk { color: var(--ink-dim); }
 
-.av { width: 28px; height: 28px; border-radius: 0; flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; background: #444; }
+.av { width: 28px; height: 28px; border-radius: 50%; flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; background: #444; }
 .av.bye { background: #2a2c36; color: var(--ink-faint); }
 
 .players { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
@@ -177,17 +169,13 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
 </style>
 </head>
 <body>
-<div class="page-wrapper">
 <div class="site-masthead">
   <div class="masthead-inner">
     <a href="/" class="masthead-avatar"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="Mischief's Gaming Blog"></a>
     <div class="masthead-info">
       <div class="masthead-site-name"><a href="/">Mischief's Gaming Blog</a></div>
-      <div class="masthead-site-desc">A Gaming Blog</div>
+      <div class="masthead-site-desc">A Magic The Gathering Blog</div>
     </div>
-    <nav class="masthead-nav">
-      <a href="/optcg/" class="active">OPTCG</a>
-    </nav>
   </div>
 </div>
 
@@ -197,7 +185,6 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a></nav>
   <main id="app"><div class="empty">Loading…</div></main>
 </div>
-</div><!-- /.page-wrapper -->
 
 <script>
 (function () {
@@ -369,6 +356,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       return html;
     }
     if (t.phase === "qual") return html + "<h2>Standings</h2>" + standingsTable(t, P) + gamesHTML(t, P, true);
+    if (!(t.matches || []).length && t.phase === "bracket")
+      return html + (t.standings && t.standings.length ? "<h2>Final standings <small>" + esc(t.seeding) + "</small></h2>" + standingsTable(t, P) : "") + gamesHTML(t, P, false);
     var ready = (t.matches || []).filter(function (m) { return m.a && m.b && !m.winner && !isBye(m.a) && !isBye(m.b); });
     if (isLive && ready.length && !t.champion)
       html += "<h2>Playing now</h2><div class=\"games\">" + ready.map(function (m) { return matchCard(P, m, m.name, "live-now"); }).join("") + "</div>";
@@ -381,8 +370,11 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
 
   function statusBar(t, updated, isLive) {
     var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
-    var title = t.phase === "setup" ? "Registration" : t.phase === "qual" ? "Seeding · " + t.seeding : t.champion ? "Final results" : "Bracket in progress";
-    var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament" : fmt;
+    var title = t.phase === "setup" ? "Registration" : t.phase === "qual" ? "Seeding · " + t.seeding
+      : t.endedEarly ? (t.champion ? "Final results · ended early" : "Ended early · no winner")
+      : t.champion ? "Final results" : "Bracket in progress";
+    var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament"
+      : !(t.matches || []).length ? "Seeding only · " + t.seeding : fmt;
     if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
     var upd = isLive
       ? '<span class="upd"><span id="dot" class="dot' + (fresh(updated) ? "" : " off") + '"></span><span id="ago" data-at="' + esc(updated || "") + '">' +
@@ -433,8 +425,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       var P = players(t), cp = t.champion ? P[t.champion] : null;
       var fmt = t.format === "double" ? "Double elim" : "Single elim";
       return '<a class="tcard" href="#past/' + encodeURIComponent(t.id) + '">' + (cp ? avatar(cp, t.champion) : '<span class="av bye">?</span>') +
-        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
-        '<div class="when">' + esc(fmtDate(t.started)) + " · " + fmt + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
+        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : t.endedEarly ? "Ended early · no winner" : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
+        '<div class="when">' + esc(fmtDate(t.started)) + (t.endedEarly ? " · ended early" : "") + " · " + ((t.matches || []).length ? fmt : "seeding only") + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
         '<span class="go">›</span></a>';
     }).join("") + "</div>";
     app.innerHTML = html;
