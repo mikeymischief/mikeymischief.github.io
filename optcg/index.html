@@ -141,9 +141,7 @@ table.st tr.out td { opacity: .6; }
 
 a.champ { color: inherit; text-decoration: none; margin: 0 0 18px; }
 a.champ:hover { border-color: #f3dc8a; }
-.lobby { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
-.lobby h2 { margin-top: 18px; }
-@media (max-width: 800px) { .lobby { grid-template-columns: minmax(0, 1fr); } }
+.lobby-reg { margin-top: 28px; }
 
 details.more { margin-top: 18px; }
 details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600; }
@@ -396,7 +394,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
         }).join("") + "</table>"
       : '<div class="empty">No winners yet.</div>');
   }
-  // Last tournament on top, then registration with the wins ranking beside it.
+  // Top to bottom: last tournament, wins ranking, registration.
   function lobbyHTML(t, updated) {
     var list = (t && t.players) || [], P = t ? players(t) : {}, reg;
     if (t) {
@@ -405,8 +403,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
         : '<div class="empty">No one registered yet.</div>') +
         '<p class="note">' + esc(formatName(t)) + " · seeding: " + esc(t.seeding) + (list.length > 8 ? " · top 8 make the bracket" : "") + "</p>";
     } else reg = '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>';
-    return lastTournamentHTML() + '<div class="lobby"><section>' + (t ? '<div class="lobby-status">' + statusBar(t, updated, true) + "</div>" : "") +
-      reg + "</section><section>" + winsHTML() + "</section></div>";
+    return lastTournamentHTML() + winsHTML() + '<div class="lobby-reg">' + (t ? statusBar(t, updated, true) : "") + reg + "</div>";
   }
 
   function tournamentHTML(t, isLive) {
