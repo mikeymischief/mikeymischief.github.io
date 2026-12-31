@@ -15,202 +15,237 @@ permalink: /optcg/
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Mischief's Gaming Blog" />
 <link rel="icon" href="/images/skull-transparent.png" type="image/png">
-<link rel="preload" as="image" href="/images/bg/optcg-devil-fruit.webp" media="(min-width: 1200px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
+/* Captain's log (navy, brass, hairline rules) with wanted posters for people. */
 :root {
-  --bg: #0d0f1a; --bg-raised: #161925; --bg-card: #1c1e26; --line: #2c2e38;
-  --ink: #e9e8e4; --ink-dim: #9a9aa4; --ink-faint: #5c5d68;
-  --gold: #d4af37; --gold-dim: rgba(212,175,55,.14); --red: #e5534b; --green: #5fbf77;
+  --sea: #13233a;        /* page */
+  --deep: #0c1726;       /* panels, ledger */
+  --rule: #2a3d57;       /* hairlines on navy */
+  --brass: #c9a14a;      /* winners, rules that matter, links */
+  --brass-soft: rgba(201,161,74,.16);
+  --foam: #e7e0cf;       /* main text on navy */
+  --mist: #9aa6b6;       /* secondary text on navy */
+  --parch: #e8d9b5;      /* poster paper */
+  --parch-edge: #c9b285;
+  --ink: #2e2014;        /* text on paper */
+  --stamp: #a93a2e;      /* red stamp: losses, live */
+  --win: #7fb48d;
+  --slab: "Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif;
+  --book: "Alegreya", "Iowan Old Style", Georgia, serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inter, -apple-system, system-ui, sans-serif; }
-a { color: var(--gold); }
-button { font: inherit; }
+body {
+  margin: 0; color: var(--foam); font: 17px/1.5 var(--book);
+  font-variant-numeric: lining-nums;
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(201,161,74,.10), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 34px),
+    var(--sea);
+  min-height: 100vh;
+}
+a { color: var(--brass); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
 
-.page-wrapper { max-width: 1800px; margin: 0 auto; background: var(--bg); min-height: 100vh; }
-@media screen and (min-width: 1200px) {
-  body::before { content: ''; position: fixed; inset: 0; background-image: url('/images/bg/optcg-devil-fruit.webp'); background-position: center top; background-size: cover; z-index: -1; pointer-events: none; }
-  .page-wrapper { background: rgba(13,15,26,.75); }
-  .page-wrapper .site-masthead { background: rgba(7,8,15,.55); }
+/* header: a log-book title block */
+.logbook { max-width: 1120px; margin: 0 auto; padding: 22px 18px 0; }
+.logbook .site { display: inline-flex; align-items: center; gap: 10px; color: var(--mist); text-decoration: none; font-style: italic; font-size: 15px; }
+.logbook .site img { width: 30px; height: 30px; border-radius: 22%; border: 1px solid var(--rule); }
+.logbook .site:hover { color: var(--brass); }
+.logbook h1 { font: 400 clamp(34px, 8vw, 58px)/.95 var(--slab); color: var(--brass); margin: 18px 0 6px; letter-spacing: .5px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.logbook .sub { margin: 0; color: var(--mist); font-style: italic; font-size: 16px; }
+.rope { height: 10px; margin: 16px 0 0; background:
+  repeating-linear-gradient(115deg, var(--brass) 0 6px, #8c6c2a 6px 9px, transparent 9px 12px) center/100% 4px no-repeat; opacity: .75; }
+
+.tabs { display: flex; gap: 26px; margin: 14px 0 0; }
+.tabs a { color: var(--mist); text-decoration: none; font-size: 18px; padding: 8px 0; border-bottom: 3px solid transparent; }
+.tabs a.on { color: var(--foam); border-color: var(--brass); }
+.tabs a:hover { color: var(--foam); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 18px 18px 72px; }
+h2 { font: 400 22px/1.2 var(--slab); color: var(--foam); margin: 34px 0 12px; letter-spacing: .3px; }
+h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8px; letter-spacing: 0; }
+
+/* status line: an entry in the log */
+.status { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.status .title { font: 400 20px var(--slab); color: var(--foam); }
+.status .meta { color: var(--mist); font-style: italic; }
+.status .upd { margin-left: auto; color: var(--mist); font-size: 14px; display: flex; align-items: center; gap: 7px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--win); box-shadow: 0 0 0 0 rgba(127,180,141,.6); animation: pulse 2.2s infinite; }
+.dot.off { background: #56657a; animation: none; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(127,180,141,0); } 100% { box-shadow: 0 0 0 0 rgba(127,180,141,0); } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
+.note { color: var(--mist); font-size: 14px; font-style: italic; margin-top: 10px; }
+
+/* avatars: rounded squares */
+.av { width: 30px; height: 30px; border-radius: 22%; flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; color: #fff; font: 400 14px var(--slab); background: #44546a; }
+.av.bye { background: transparent; border: 1px dashed var(--rule); color: var(--mist); }
+
+/* ---------- wanted posters ---------- */
+.poster {
+  position: relative; color: var(--ink); text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(120,84,38,.30) 100%),
+    radial-gradient(40% 30% at 80% 85%, rgba(120,84,38,.14), transparent 70%),
+    var(--parch);
+  border: 1px solid var(--parch-edge);
+  box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.35);
+  padding: 14px 14px 12px;
+}
+.poster::before { content: ""; position: absolute; inset: 6px; border: 2px solid rgba(46,32,20,.55); pointer-events: none; }
+.poster .head { font: 400 30px/1 var(--slab); letter-spacing: 2px; margin: 4px 0 10px; }
+.poster .photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6%; border: 2px solid var(--ink); background: #6b5638; }
+.poster .photo.initial { display: flex; align-items: center; justify-content: center; font: 400 64px var(--slab); color: var(--parch); }
+.poster .name { font: 400 26px/1.05 var(--slab); margin: 10px 0 2px; overflow-wrap: anywhere; }
+.poster .deck { font-style: italic; font-size: 15px; color: #5a4329; }
+.poster .bounty { white-space: nowrap; margin: 8px auto 2px; padding-top: 6px; border-top: 1px solid rgba(46,32,20,.45); font: 400 22px var(--slab); font-variant-numeric: tabular-nums; }
+.poster .bounty::before { content: "฿ "; font-size: .8em; }
+.poster .small { font-size: 13px; color: #5a4329; font-style: italic; }
+
+/* champion poster: the one loud thing on the page */
+.champ-wrap { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 26px; align-items: center; margin: 22px 0 6px; }
+.champ-wrap .poster { transform: rotate(-1.6deg); }
+.champ-wrap .poster .head { font-size: 40px; }
+.champ-wrap .poster .head small { display: block; font: italic 500 15px var(--book); letter-spacing: 0; margin-top: 4px; }
+.champ-text p { margin: 0 0 6px; color: var(--mist); font-style: italic; }
+.champ-text .big { font: 400 clamp(30px, 6vw, 46px)/1 var(--slab); color: var(--brass); margin: 0 0 8px; font-style: normal; }
+@media (max-width: 620px) {
+  .champ-wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .champ-wrap .poster { width: min(78vw, 300px); }
 }
 
-/* masthead (matches the rest of the site) */
-.site-masthead { background: #07080f; border-bottom: 1px solid #2a2a3a; }
-.masthead-inner { max-width: 1240px; margin: 0 auto; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
-.masthead-avatar img { width: 56px; height: 56px; border-radius: 5px; border: 2px solid #8b6914; display: block; }
-.masthead-info { flex: 1; min-width: 0; }
-.masthead-site-name a { color: var(--gold); font-family: Cinzel, serif; font-weight: 700; font-size: 22px; letter-spacing: 2px; text-decoration: none; text-shadow: 0 0 20px rgba(212,175,55,.3); }
-.masthead-site-desc { color: #8b8ea8; font-size: 14px; font-style: italic; }
-.masthead-nav a { margin-left: 18px; color: #8b8ea8; text-decoration: none; font-family: Cinzel, serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
-.masthead-nav a:hover { color: var(--gold); }
-.masthead-nav a.active { color: var(--gold); pointer-events: none; }
-@media (max-width: 640px) {
-  .masthead-inner { flex-wrap: wrap; }
-  .masthead-nav { width: 100%; text-align: center; }
-  .masthead-nav a { margin: 0 8px; }
-  .masthead-site-name a { font-size: 19px; letter-spacing: 1px; }
+/* players tab: a wall of posters */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; margin-top: 18px; }
+.wall .poster { padding-bottom: 10px; }
+.wall .poster:nth-child(3n+1) { transform: rotate(-.8deg); }
+.wall .poster:nth-child(3n+2) { transform: rotate(.6deg); }
+.wall .head { font-size: 22px; }
+.wall .name { font-size: 22px; }
+.wall .decks { margin: 8px 0 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid rgba(46,32,20,.45); }
+.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: var(--ink); text-decoration: none; border-bottom: 1px dotted rgba(46,32,20,.35); font-size: 15px; }
+.wall .decks a:hover, .wall .decks a:focus-visible { background: rgba(46,32,20,.08); }
+.wall .decks .d { flex: 1; min-width: 0; font-weight: 500; line-height: 1.25; }
+.wall .bounty { font-size: 19px; }
+.wall .decks .r { font-variant-numeric: tabular-nums; }
+.wall .decks .t { color: var(--stamp); font-size: 13px; }
+@media (max-width: 460px) {
+  .wall { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .wall .poster { padding: 12px 10px 8px; }
+  .wall .poster .name { font-size: 18px; }
+  .wall .head { font-size: 18px; }
+  .wall .bounty { font-size: 15px; }
+  .wall .decks a { font-size: 14px; }
 }
 
-.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 16px 60px; }
-.eyebrow { color: var(--gold); font-family: Cinzel, serif; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
-h1 { font-family: Cinzel, serif; font-size: 30px; margin: 4px 0 14px; letter-spacing: 1px; }
-h2 { font-family: Cinzel, serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-dim); margin: 28px 0 10px; font-weight: 700; }
-h2 small { font-family: Inter, sans-serif; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--ink-faint); margin-left: 6px; }
+/* registered players during setup: small posters */
+.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 12px; }
+.pcard { background: var(--parch); color: var(--ink); border: 1px solid var(--parch-edge); padding: 8px; display: flex; gap: 8px; align-items: center; }
+.pcard .pdeck { color: #5a4329; }
 
-.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
-.tabs a { padding: 9px 14px; color: var(--ink-dim); text-decoration: none; font-weight: 600; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs a.on { color: var(--gold); border-color: var(--gold); }
-
-.status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-.status .title { font-weight: 700; font-size: 17px; }
-.status .meta { color: var(--ink-dim); font-size: 13px; }
-.status .upd { margin-left: auto; color: var(--ink-faint); font-size: 12px; display: flex; align-items: center; gap: 6px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(95,191,119,.6); animation: pulse 2s infinite; }
-.dot.off { background: var(--ink-faint); animation: none; }
-@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(95,191,119,0); } 100% { box-shadow: 0 0 0 0 rgba(95,191,119,0); } }
-.note { color: var(--ink-faint); font-size: 12px; margin-top: 8px; }
-
-.champ { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 16px; border-radius: 14px; border: 2px solid var(--gold); background: linear-gradient(135deg, rgba(212,175,55,.16), rgba(212,175,55,.02)); }
-.champ .av { width: 64px; height: 64px; font-size: 26px; border: 2px solid var(--gold); }
-.champ .lbl { color: var(--gold); font-family: Cinzel, serif; letter-spacing: 2px; font-size: 12px; text-transform: uppercase; }
-.champ .nm { font-size: 24px; font-weight: 700; }
-.champ .dk { color: var(--ink-dim); }
-
-.av { width: 28px; height: 28px; border-radius: 22%; flex: none; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 13px; background: #444; }
-.av.bye { background: #2a2c36; color: var(--ink-faint); }
-
-.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-.pcard { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-.pcard .av { width: 40px; height: 40px; font-size: 16px; }
-.pname { font-weight: 600; }
+/* ---------- ledger: tables, games, bracket ---------- */
+.pname { font-weight: 700; }
+.pdeck { color: var(--mist); font-size: 14px; font-style: italic; }
 .txt { min-width: 0; }
 .txt .pname, .txt .pdeck { display: block; }
-.pdeck { color: var(--ink-dim); font-size: 12.5px; }
-
-table.st { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-table.st th, table.st td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--line); }
-table.st tr:last-child td { border-bottom: 0; }
-table.st th { font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
-table.st td.n, table.st th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-table.st td.rk { color: var(--ink-faint); width: 28px; }
-table.st tr.cutline td { padding: 4px 10px; text-align: center; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; background: var(--gold-dim); }
-table.st tr.out td { opacity: .6; }
-.who { display: flex; align-items: center; gap: 8px; }
-.who .pdeck { display: block; }
+.who { display: flex; align-items: center; gap: 10px; }
 .scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.m { background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.m .mh { font-size: 11px; color: var(--ink-faint); padding: 6px 10px 0; text-transform: uppercase; letter-spacing: .8px; }
-.p { display: flex; align-items: center; gap: 8px; padding: 7px 10px; min-height: 44px; }
-.p + .p { border-top: 1px solid var(--line); }
-.p .seed { width: 16px; text-align: right; color: var(--ink-faint); font-size: 12px; flex: none; font-variant-numeric: tabular-nums; }
-.p .txt { min-width: 0; flex: 1; }
-.p .pname, .p .pdeck { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-.p.win { background: var(--gold-dim); box-shadow: inset 3px 0 0 var(--gold); }
-.p.win .pname { color: #f3dc8a; }
-.p.win::after { content: "✓"; color: var(--gold); font-weight: 700; margin-left: auto; padding-left: 6px; }
-.p .gs { margin-left: auto; padding-left: 6px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.p.win .gs { color: var(--gold); }
+table.st { width: 100%; border-collapse: collapse; }
+table.st th, table.st td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--rule); }
+table.st th { font: italic 400 14px var(--book); color: var(--mist); border-bottom: 1px solid var(--brass); }
+table.st td.n, table.st th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+table.st td.rk { color: var(--mist); width: 30px; font-style: italic; }
+table.st tr:first-child + tr td.rk { color: var(--brass); }
+table.st tr.cutline td { padding: 5px 8px; text-align: center; color: var(--brass); font-style: italic; font-size: 14px; border-bottom: 1px dashed var(--brass); }
+table.st tr.out td { opacity: .55; }
+
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 22px; }
+.m { border-left: 2px solid var(--rule); padding: 2px 0 2px 12px; margin: 8px 0; }
+.m .mh { font-size: 14px; color: var(--mist); font-style: italic; padding: 0 0 2px; }
+.m.ready { border-left-color: var(--brass); }
+.m.live-now .mh { color: var(--brass); }
+.p { display: flex; align-items: center; gap: 10px; padding: 6px 0; min-height: 44px; }
+.p + .p { border-top: 1px dotted var(--rule); }
+.p .seed { width: 16px; text-align: right; color: var(--mist); font-size: 13px; font-style: italic; flex: none; }
+.p .txt { flex: 1; }
+.p .pname, .p .pdeck { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p.win .pname { color: var(--brass); }
+.p.win::after { content: "won"; color: var(--brass); font-style: italic; font-size: 14px; margin-left: auto; padding-left: 8px; }
+.p.lose { opacity: .5; }
+.p.tbd { color: var(--mist); font-style: italic; font-size: 14px; }
+.p.tbd .txt { white-space: normal; line-height: 1.25; }
+.p .gs { margin-left: auto; padding-left: 8px; font: 400 18px var(--slab); font-variant-numeric: tabular-nums; }
+.p.win .gs { color: var(--brass); }
 .p.scored::after { content: none; }
-.p.lose { opacity: .45; }
-.p.tbd { color: var(--ink-faint); font-style: italic; font-size: 13px; }
-.m.ready { border-color: rgba(212,175,55,.55); }
-.m.live-now .mh { color: var(--gold); }
 
-.bracket { display: flex; gap: 14px; padding-bottom: 8px; }
-.col { display: flex; flex-direction: column; min-width: 220px; flex: 1; }
-.col .rt { font-size: 12px; color: var(--ink-dim); margin-bottom: 6px; font-weight: 600; }
-.col .cards { display: flex; flex-direction: column; justify-content: space-around; gap: 10px; flex: 1; }
-.p.tbd .txt { white-space: normal; font-size: 12px; line-height: 1.25; }
+.bracket { display: flex; gap: 22px; padding-bottom: 8px; }
+.col { display: flex; flex-direction: column; min-width: 230px; flex: 1; }
+.col .rt { font: italic 500 15px var(--book); color: var(--brass); padding-bottom: 4px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.col .cards { display: flex; flex-direction: column; justify-content: space-around; flex: 1; }
+.sec h3 { font: 400 17px var(--slab); color: var(--mist); margin: 22px 0 8px; }
 @media (max-width: 560px) {
-  .bracket { gap: 10px; }
-  .col { min-width: 168px; }
-  .bracket .p { gap: 6px; padding: 6px 7px; }
-  .bracket .p .av { width: 24px; height: 24px; font-size: 11px; }
-  .bracket .p .pname { font-size: 14px; }
-  .bracket .p .pdeck { font-size: 11.5px; }
-  .bracket .p .seed { width: 12px; font-size: 11px; }
+  .bracket { gap: 14px; }
+  .col { min-width: 170px; }
+  .bracket .p { gap: 7px; }
+  .bracket .av { width: 26px; height: 26px; font-size: 12px; }
+  .bracket .p .pname { font-size: 15px; }
+  .bracket .p .pdeck { font-size: 12.5px; }
+  .bracket .p.win::after { content: none; }
 }
-.sec { margin-top: 6px; }
-.sec h3 { font-size: 13px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 1.5px; margin: 14px 0 8px; }
 
-a.champ { color: inherit; text-decoration: none; margin: 0 0 18px; }
-a.champ:hover { border-color: #f3dc8a; }
-.lobby-reg { margin-top: 28px; }
+details.more { margin-top: 26px; border-top: 1px solid var(--rule); padding-top: 12px; }
+details.more summary { cursor: pointer; color: var(--foam); font: 400 18px var(--slab); }
+details.more summary::marker { color: var(--brass); }
 
-details.more { margin-top: 18px; }
-details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600; }
+.empty { text-align: center; color: var(--mist); padding: 46px 12px; font-style: italic; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.empty b { display: block; color: var(--foam); font: 400 24px var(--slab); font-style: normal; margin-bottom: 6px; }
 
-.empty { text-align: center; color: var(--ink-dim); padding: 50px 10px; border: 1px dashed var(--line); border-radius: 14px; }
-.empty b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; font-family: Cinzel, serif; letter-spacing: 1px; }
+/* past tournaments: log entries */
+.titles { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; }
+.chip b { color: var(--brass); font: 400 17px var(--slab); }
+.list { border-top: 1px solid var(--rule); }
+.tcard { display: flex; align-items: center; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--rule); text-decoration: none; color: inherit; }
+.tcard:hover, .tcard:focus-visible { background: rgba(255,255,255,.03); }
+.tcard .av { width: 46px; height: 46px; font-size: 19px; }
+.tcard .pname { font: 400 19px var(--slab); font-weight: 400; }
+.tcard .pname .pdeck { display: inline; font: italic 400 15px var(--book); }
+.tcard .when { color: var(--mist); font-size: 14px; font-style: italic; }
+.tcard .go { margin-left: auto; color: var(--brass); font-size: 22px; }
+.back { display: inline-block; margin-bottom: 12px; text-decoration: none; font-style: italic; }
 
-.titles { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; }
-.chip b { color: var(--gold); }
-.list { display: grid; gap: 10px; }
-.tcard { display: flex; align-items: center; gap: 12px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-decoration: none; color: inherit; }
-.tcard:hover { border-color: var(--gold); }
-.tcard .av { width: 44px; height: 44px; font-size: 18px; }
-.tcard .when { color: var(--ink-faint); font-size: 12.5px; }
-.tcard .go { margin-left: auto; color: var(--ink-faint); font-size: 20px; }
-.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; align-items: start; }
-.plc { min-width: 0; background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-.plc-head { display: flex; align-items: center; gap: 12px; }
-.plc-head .av { width: 56px; height: 56px; font-size: 24px; }
-.plc-head .pname { font-size: 20px; min-width: 0; overflow-wrap: anywhere; }
-.trophies { margin-left: auto; flex: none; color: var(--gold); font-weight: 700; background: var(--gold-dim); border-radius: 999px; padding: 3px 10px; }
-.plc-stats { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin: 14px 0 8px; }
-.plc-stats div { color: var(--ink-faint); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
-.plc-stats b { display: block; color: var(--ink); font-size: 20px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.bar { display: block; height: 5px; border-radius: 3px; background: rgba(229,83,75,.35); overflow: hidden; }
-.bar i { display: block; height: 100%; background: var(--green); }
-.plc-decks { margin-top: 10px; }
-.plc-decks a { display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-top: 1px solid var(--line); text-decoration: none; color: inherit; }
-.plc-decks a:hover .deck { color: var(--gold); }
-.plc-decks .deck { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.plc-decks .dt { color: var(--gold); font-size: 12px; }
-.plc-decks .rec { font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
-.plc-decks .bar { width: 56px; flex: none; }
-.mlog { display: grid; gap: 8px; }
-.mrow { display: flex; align-items: center; gap: 10px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
-.res { flex: none; width: 26px; height: 26px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
-.res.w { background: rgba(95,191,119,.18); color: var(--green); }
-.res.l { background: rgba(229,83,75,.16); color: var(--red); }
+/* one player + deck: match log */
+.prow { display: flex; align-items: center; gap: 12px; margin: 6px 0 2px; }
+.mlog { border-top: 1px solid var(--rule); }
+.mrow { display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--rule); }
+.res { flex: none; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font: 400 15px var(--slab); border: 2px solid currentColor; border-radius: 4px; }
+.res.w { color: var(--win); }
+.res.l { color: var(--stamp); }
 .mrow .who { flex: 1; min-width: 0; }
-.mrow .when { color: var(--ink-faint); font-size: 12px; text-align: right; flex: none; max-width: 42%; }
-.bigrec { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 8px; }
-.bigrec div { color: var(--ink-dim); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-.bigrec b { display: block; color: var(--ink); font-size: 22px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-.back { display: inline-block; margin-bottom: 12px; text-decoration: none; font-weight: 600; }
+.mrow .when { color: var(--mist); font-size: 13px; text-align: right; flex: none; max-width: 42%; font-style: italic; }
+.bigrec { display: flex; flex-wrap: wrap; gap: 6px 30px; margin: 14px 0 0; }
+.bigrec div { color: var(--mist); font-size: 14px; font-style: italic; }
+.bigrec b { display: block; color: var(--foam); font: 400 28px var(--slab); font-style: normal; font-variant-numeric: tabular-nums; }
+.recposter { display: flex; gap: 18px; align-items: center; }
+.recposter .poster { width: 150px; flex: none; transform: rotate(-1deg); padding: 10px; }
+.recposter .poster .name { font-size: 20px; }
 </style>
 </head>
 <body>
-<div class="page-wrapper">
-<div class="site-masthead">
-  <div class="masthead-inner">
-    <a href="/" class="masthead-avatar"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="Mischief's Gaming Blog"></a>
-    <div class="masthead-info">
-      <div class="masthead-site-name"><a href="/">Mischief's Gaming Blog</a></div>
-      <div class="masthead-site-desc">A Gaming Blog</div>
-    </div>
-    <nav class="masthead-nav">
-      <a href="/optcg/" class="active">OPTCG</a>
-    </nav>
-  </div>
-</div>
+<header class="logbook">
+  <a class="site" href="/"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="">Mischief's Gaming Blog</a>
+  <h1>OPTCG Tournaments</h1>
+  <p class="sub">Game night brackets, standings and records for our One Piece Card Game group</p>
+  <div class="rope" aria-hidden="true"></div>
+  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a></nav>
+</header>
 
 <div class="wrap">
-  <div class="eyebrow">One Piece Card Game &middot; Mischief Gaming</div>
-  <h1>OPTCG Tournaments</h1>
-  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a></nav>
   <main id="app"><div class="empty">Loading…</div></main>
 </div>
-</div><!-- /.page-wrapper -->
 
 <script>
 (function () {
@@ -289,6 +324,16 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     if (!src) return initial;
     return '<img class="av" alt="" loading="lazy" src="' + esc(src) + '" onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(initial) + '">';
   }
+  // ---- wanted posters ----
+  function avSrc(p, id) { return (cache.av && id && cache.av[id]) || (p && !cache.av && avatarSrc(p.avatar)) || null; }
+  function posterPhoto(p, id) {
+    var name = p ? p.name : "?", src = avSrc(p, id);
+    var initial = '<div class="photo initial" style="background:' + hashColor(id || name) + '">' + esc(name.charAt(0).toUpperCase()) + "</div>";
+    return src ? '<img class="photo" alt="" src="' + esc(src) + '" onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(initial) + '">' : initial;
+  }
+  // Bounty: ฿1,000,000 per win and ฿10,000,000 per title.
+  function bounty(w, titles) { return (w * 1000000 + (titles || 0) * 10000000).toLocaleString("en-US"); }
+
   function who(P, id, opts) {
     opts = opts || {};
     var p = P[id];
@@ -358,62 +403,39 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     }
     var out = "";
     for (var i = t.rounds.length - 1; i >= 0; i--)
-      // Once a tournament is over, leave out a round that was paired but never played.
-      if (inProgress || t.rounds[i].some(function (m) { return m.winner && !m.bye; }))
-        out += "<h2>Round " + (i + 1) + "</h2><div class=\"games\">" +
+      out += "<h2>Round " + (i + 1) + "</h2><div class=\"games\">" +
         t.rounds[i].map(function (m) { return matchCard(P, m, m.bye ? "Bye" : !m.winner && !inProgress ? "No result" : ""); }).join("") + "</div>";
     return out;
   }
 
-  function formatName(t) { return t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination"); }
-
-  // ---------- lobby: nothing running, players signing up for the next one ----------
-  function lastTournamentHTML() {
-    var t = ((cache.history && cache.history.tournaments) || []).slice()
-      .sort(function (a, b) { return String(b.started || "").localeCompare(String(a.started || "")); })[0];
-    if (!t) return "";
-    var cp = t.champion ? players(t)[t.champion] : null;
-    return '<a class="champ" href="#past/' + encodeURIComponent(t.id) + '">' + (cp ? avatar(cp, t.champion) : "") +
-      '<div><div class="lbl">Last tournament</div><div class="nm">' + (cp ? "🏆 " + esc(cp.name) : "No winner") + "</div>" +
-      (cp && cp.deck ? '<div class="dk">' + esc(cp.deck) + "</div>" : "") +
-      '<div class="dk">' + esc(fmtDate(t.started)) + " · " + (t.players || []).length + " players</div></div></a>";
-  }
-  // Most tournament wins first; equal totals share a place.
-  function winsHTML() {
-    if (!cache.history) return "";
-    var rank = buildRecords().people.map(function (p) {
-      return { p: p, n: p.decks.reduce(function (n, r) { return n + r.titles; }, 0) };
-    }).filter(function (x) { return x.n; })
-      .sort(function (a, b) { return b.n - a.n || a.p.name.localeCompare(b.p.name); });
-    var place = 0;
-    return "<h2>Most wins</h2>" + (rank.length
-      ? '<table class="st">' + rank.map(function (x, i) {
-          if (!i || x.n !== rank[i - 1].n) place = i + 1;
-          return '<tr><td class="rk">' + place + '</td><td><div class="who">' + avatar(x.p.p, x.p.id) + '<span class="pname">' + esc(x.p.name) +
-            '</span></div></td><td class="n">🏆 ' + x.n + "</td></tr>";
-        }).join("") + "</table>"
-      : '<div class="empty">No winners yet.</div>');
-  }
-  // Top to bottom: last tournament, wins ranking, registration.
-  function lobbyHTML(t, updated) {
-    var list = (t && t.players) || [], P = t ? players(t) : {}, reg;
-    if (t) {
-      reg = "<h2>Registered <small>" + list.length + "</small></h2>" + (list.length
-        ? '<div class="players">' + list.map(function (p) { return '<div class="pcard">' + who(P, p.id) + "</div>"; }).join("") + "</div>"
-        : '<div class="empty">No one registered yet.</div>') +
-        '<p class="note">' + esc(formatName(t)) + " · seeding: " + esc(t.seeding) + (list.length > 8 ? " · top 8 make the bracket" : "") + "</p>";
-    } else reg = '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>';
-    return lastTournamentHTML() + winsHTML() + '<div class="lobby-reg">' + (t ? statusBar(t, updated, true) : "") + reg + "</div>";
-  }
-
   function tournamentHTML(t, isLive) {
     var P = players(t);
-    var fmt = formatName(t);
+    var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
     var html = "";
     if (t.champion) {
-      var cp = P[t.champion];
-      html += '<div class="champ">' + avatar(cp, t.champion) + '<div><div class="lbl">🏆 Champion</div><div class="nm">' +
-        esc(cp ? cp.name : "?") + "</div>" + (cp && cp.deck ? '<div class="dk">' + esc(cp.deck) + "</div>" : "") + "</div></div>";
+      var cp = P[t.champion], cw = 0, cl = 0, cname = cp ? cp.name : "?";
+      var games = tournamentGames(t);
+      games.forEach(function (g) { if (g.a === t.champion || g.b === t.champion) g.winner === t.champion ? cw++ : cl++; });
+      var fin = (t.matches || []).filter(function (m) { return /^(F|GF1|GF2)$/.test(m.id) && m.winner === t.champion; }).pop();
+      var opp = fin ? (fin.a === t.champion ? fin.b : fin.a) : null, op = opp && P[opp];
+      var line = fin && op
+        ? "Beat " + esc(op.name) + (op.deck ? " (" + esc(op.deck) + ")" : "") + " in the " + (fin.id === "F" ? "final" : "grand final") + (fin.score ? ", " + esc(fin.score) : "") + "."
+        : t.endedEarly ? "Crowned when the tournament ended early." : "";
+      html += '<div class="champ-wrap"><div class="poster"><div class="head">Champion<small>' + esc(fmtDate(t.started)) + "</small></div>" +
+        posterPhoto(cp, t.champion) + '<div class="name">' + esc(cname) + "</div>" +
+        (cp && cp.deck ? '<div class="deck">' + esc(cp.deck) + "</div>" : "") +
+        '<div class="bounty">' + bounty(cw, 1) + '</div><div class="small">' + cw + " won, " + cl + " lost</div></div>" +
+        '<div class="champ-text"><p class="big">' + esc(cname) + " takes the title</p>" + (line ? "<p>" + line + "</p>" : "") +
+        "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
+    }
+    if (t.phase === "setup") {
+      var np = (t.players || []).length;
+      html += "<h2>Registered players <small>" + np + (np > 8 ? " · top 8 after seeding make the bracket" : "") + "</small></h2>";
+      html += (t.players || []).length
+        ? '<div class="players">' + t.players.map(function (p) { return '<div class="pcard">' + who(P, p.id) + "</div>"; }).join("") + "</div>"
+        : '<div class="empty">No one registered yet.</div>';
+      html += '<p class="note">' + esc(fmt) + " · seeding: " + esc(t.seeding) + "</p>";
+      return html;
     }
     if (t.phase === "qual") return html + "<h2>Standings</h2>" + standingsTable(t, P) + gamesHTML(t, P, true);
     if (!(t.matches || []).length && t.phase === "bracket")
@@ -428,16 +450,13 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     return html;
   }
 
-  // "Ended early" only when there's no winner, whatever the app recorded.
-  function cutShort(t) { return !!t.endedEarly && !t.champion; }
-
   function statusBar(t, updated, isLive) {
-    var fmt = formatName(t);
-    var title = t.phase === "setup" ? "Lobby" : t.phase === "qual" ? "Seeding · " + t.seeding
-      : cutShort(t) ? "Ended early · no winner"
+    var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
+    var title = t.phase === "setup" ? "Registration" : t.phase === "qual" ? "Seeding · " + t.seeding
+      : t.endedEarly ? (t.champion ? "Final results · ended early" : "Ended early · no winner")
       : t.champion ? "Final results" : "Bracket in progress";
-    var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Registration is open for the next tournament"
-      : !(t.matches || []).length ? "No top 8 · " + t.seeding : fmt;
+    var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament"
+      : !(t.matches || []).length ? "Seeding only · " + t.seeding : fmt;
     if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
     var upd = isLive
       ? '<span class="upd"><span id="dot" class="dot' + (fresh(updated) ? "" : " off") + '"></span><span id="ago" data-at="' + esc(updated || "") + '">' +
@@ -450,16 +469,15 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
   // ---------- views ----------
   function viewLive() {
     var d = cache.live;
-    if (!d && !cache.liveAt) {
-      app.innerHTML = cache.error
+    if (!d) {
+      app.innerHTML = cache.error && !cache.liveAt
         ? '<div class="empty"><b>Can\'t load results</b>' + esc(cache.error) + " · retrying</div>"
-        : '<div class="empty">Loading…</div>';
+        : '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>';
       return;
     }
-    var t = d && d.tournament, lobby = !t || t.phase === "setup";
-    document.getElementById("tab-live").textContent = lobby ? "Lobby" : "Live";
-    if (lobby && !cache.history) loadHistory(); // records and reigning champion
-    app.innerHTML = (lobby ? lobbyHTML(t, d && d.updated) : statusBar(t, d.updated, true) + tournamentHTML(t, true)) +
+    var t = d.tournament;
+    if (!t) { app.innerHTML = '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>'; return; }
+    app.innerHTML = statusBar(t, d.updated, true) + tournamentHTML(t, true) +
       '<p class="note">Updates automatically while this page is open.</p>';
   }
   function viewPast(id) {
@@ -489,8 +507,8 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       var P = players(t), cp = t.champion ? P[t.champion] : null;
       var fmt = t.format === "double" ? "Double elim" : "Single elim";
       return '<a class="tcard" href="#past/' + encodeURIComponent(t.id) + '">' + (cp ? avatar(cp, t.champion) : '<span class="av bye">?</span>') +
-        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : cutShort(t) ? "Ended early · no winner" : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
-        '<div class="when">' + esc(fmtDate(t.started)) + (cutShort(t) ? " · ended early" : "") + " · " + ((t.matches || []).length ? fmt : "no top 8") + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
+        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : t.endedEarly ? "Ended early · no winner" : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
+        '<div class="when">' + esc(fmtDate(t.started)) + (t.endedEarly ? " · ended early" : "") + " · " + ((t.matches || []).length ? fmt : "seeding only") + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
         '<span class="go">›</span></a>';
     }).join("") + "</div>";
     app.innerHTML = html;
@@ -549,11 +567,11 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       var r = R.recs[key];
       if (!r) { app.innerHTML = '<a class="back" href="#players">‹ Players</a><div class="empty"><b>No record</b>Nothing logged for that player and deck yet.</div>'; return; }
       var person = R.people.filter(function (p) { return p.id === r.pid; })[0];
-      var html = '<a class="back" href="#players">‹ Players</a><div class="status"><div class="who">' + avatar(person.p, r.pid) +
-        '<span class="txt"><span class="pname" style="font-size:18px">' + esc(person.name) + '</span><span class="pdeck">' + esc(r.deck || "No deck listed") + "</span></span></div></div>";
       var g = r.w + r.l;
-      html += '<div class="bigrec"><div>Record<b>' + r.w + "-" + r.l + "</b></div><div>Win %<b>" + (g ? Math.round((100 * r.w) / g) + "%" : "–") +
-        "</b></div><div>Tournaments<b>" + Object.keys(r.events).length + "</b></div><div>Titles<b>" + r.titles + "</b></div></div>";
+      var html = '<a class="back" href="#players">‹ All players</a><div class="recposter"><div class="poster"><div class="head" style="font-size:18px">Wanted</div>' +
+        posterPhoto(person.p, r.pid) + '<div class="name">' + esc(person.name) + '</div><div class="deck">' + esc(r.deck || "No deck listed") + "</div></div>" +
+        '<div class="bigrec"><div>Record<b>' + r.w + "–" + r.l + "</b></div><div>Win rate<b>" + (g ? Math.round((100 * r.w) / g) + "%" : "–") +
+        "</b></div><div>Tournaments<b>" + Object.keys(r.events).length + "</b></div><div>Titles<b>" + r.titles + "</b></div><div>Bounty<b>฿" + bounty(r.w, r.titles) + "</b></div></div></div>";
       html += "<h2>Matches <small>newest first</small></h2><div class=\"mlog\">" + r.games.map(function (m) {
         return '<div class="mrow"><span class="res ' + (m.win ? "w" : "l") + '">' + (m.win ? "W" : "L") + '</span><div class="who">' + who(players({ players: m.oppP ? [m.oppP] : [] }), m.opp) +
           '</div><div class="when">' + esc(m.stage) + "<br>" + (m.live ? "Live now" : esc(fmtDate(m.date))) + "</div></div>";
@@ -562,24 +580,17 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
       return;
     }
     if (!R.people.length) { app.innerHTML = '<div class="empty"><b>No matches yet</b>Player records fill in as games are reported.</div>'; return; }
-    app.innerHTML = '<p class="note" style="margin:0 0 12px">Sorted by match wins. Tap a deck for its match history. Includes seeding, bracket and in-progress games.</p>' +
-      '<div class="pgrid">' + R.people.map(playerCard).join("") + "</div>";
-  }
-  function winBar(r) {
-    var g = r.w + r.l;
-    return '<span class="bar"><i style="width:' + (g ? Math.round((100 * r.w) / g) : 0) + '%"></i></span>';
-  }
-  function playerCard(p) {
-    var events = {}, titles = 0, g = p.w + p.l;
-    p.decks.forEach(function (r) { titles += r.titles; Object.keys(r.events).forEach(function (id) { events[id] = 1; }); });
-    return '<div class="plc"><div class="plc-head">' + avatar(p.p, p.id) + '<span class="pname">' + esc(p.name) + "</span>" +
-      (titles ? '<span class="trophies" title="Tournament wins">🏆 ' + titles + "</span>" : "") + "</div>" +
-      '<div class="plc-stats"><div>Record<b>' + p.w + "-" + p.l + "</b></div><div>Win %<b>" + (g ? Math.round((100 * p.w) / g) + "%" : "–") +
-      "</b></div><div>Events<b>" + Object.keys(events).length + "</b></div></div>" + winBar(p) +
-      '<div class="plc-decks">' + p.decks.map(function (r) {
-        return '<a href="#players/' + encodeURIComponent(r.key) + '"><span class="deck">' + esc(r.deck || "No deck listed") + "</span>" +
-          (r.titles ? '<span class="dt">🏆' + r.titles + "</span>" : "") + '<span class="rec">' + r.w + "-" + r.l + "</span>" + winBar(r) + "</a>";
-      }).join("") + "</div></div>";
+    app.innerHTML = '<p class="note" style="margin-top:0">One record per player and deck, counting seeding and bracket games and tonight\'s tournament. Bounty is ฿1,000,000 a win and ฿10,000,000 a title. Tap a deck for its matches.</p>' +
+      '<div class="wall">' + R.people.map(function (p) {
+        var titles = p.decks.reduce(function (n, r) { return n + r.titles; }, 0);
+        return '<div class="poster"><div class="head">Wanted</div>' + posterPhoto(p.p, p.id) +
+          '<div class="name">' + esc(p.name) + '</div><div class="bounty">' + bounty(p.w, titles) + "</div>" +
+          '<div class="small">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
+          '<ul class="decks">' + p.decks.map(function (r) {
+            return '<li><a href="#players/' + encodeURIComponent(r.key) + '"><span class="d">' + esc(r.deck || "No deck listed") + "</span>" +
+              (r.titles ? '<span class="t">🏆' + r.titles + "</span>" : "") + '<span class="r">' + r.w + "–" + r.l + "</span></a></li>";
+          }).join("") + "</ul></div>";
+      }).join("") + "</div>";
   }
 
   // ---------- routing + refresh ----------
@@ -635,7 +646,7 @@ details.more summary { cursor: pointer; color: var(--ink-dim); font-weight: 600;
     if (histLoading && !force) return histLoading;
     histLoading = fetchJSON("history.json").then(function (res) {
       cache.history = res.data || { tournaments: [] };
-      render();
+      if (route().tab !== "live") render();
     }).catch(function (e) {
       cache.history = null;
       if (route().tab !== "live") app.innerHTML = '<div class="empty"><b>Can\'t load history</b>' + esc(e.message) + "</div>";
