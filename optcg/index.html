@@ -468,7 +468,7 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
     var opp = fin ? (fin.a === t.champion ? fin.b : fin.a) : null, op = opp && P[opp];
     var line = fin && op
       ? "Beat " + esc(op.name) + (op.deck ? " (" + esc(op.deck) + ")" : "") + " in the " + (fin.id === "F" ? "final" : "grand final") + (fin.score ? ", " + esc(fin.score) : "") + "."
-      : t.endedEarly ? "Crowned when the tournament ended early." : "";
+      : (t.matches || []).length ? "" : "Winner on record.";
     return '<div class="champ-wrap"><div class="poster"><div class="head">Champion<small>' + esc(fmtDate(t.started)) + "</small></div>" +
       posterPhoto(cp, t.champion) + '<div class="name">' + esc(cname) + "</div>" +
       (cp && cp.deck ? '<div class="deck">' + esc(cp.deck) + "</div>" : "") +
@@ -477,7 +477,7 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
   }
 
-  // ---------- lobby: last tournament, most wins, then who's signed up ----------
+  // ---------- lobby: who's signed up, then the last tournament and most wins ----------
   function titleCount(person) { return person ? person.decks.reduce(function (n, r) { return n + r.titles; }, 0) : 0; }
   function lastTournamentHTML() {
     var t = model.past.map(function (x) { return x.vm; })
@@ -537,13 +537,16 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
     return html;
   }
 
+  // "Ended early" is only said when a tournament ended with no winner.
+  function cutShort(t) { return !!t.endedEarly && !t.champion; }
+
   function statusBar(t, updated, isLive) {
     var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
     var title = t.phase === "setup" ? "Registration" : t.phase === "qual" ? "Seeding · " + t.seeding
-      : t.endedEarly ? (t.champion ? "Final results · ended early" : "Ended early · no winner")
+      : cutShort(t) ? "Ended early · no winner"
       : t.champion ? "Final results" : "Bracket in progress";
     var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament"
-      : !(t.matches || []).length ? "Seeding only · " + t.seeding : fmt;
+      : !(t.matches || []).length ? "No top 8 · " + t.seeding : fmt;
     if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
     if (t.organizer) meta += " · run by " + t.organizer;
     var upd = isLive
@@ -586,7 +589,7 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       tab.textContent = "Lobby";
       app.innerHTML = model.error
         ? '<div class="empty"><b>Can\'t load results</b>' + esc(model.error) + " · retrying</div>"
-        : lastTournamentHTML() + winsHTML() + '<h2>Next tournament</h2><div class="empty"><b>No tournament right now</b>Check back on game night.</div>';
+        : '<h2>Next tournament</h2><div class="empty"><b>No tournament right now</b>Check back on game night.</div>' + lastTournamentHTML() + winsHTML();
       return;
     }
     var cur = list.filter(function (x) { return x.vm.id === id; })[0] || list[0];
@@ -600,8 +603,8 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       : "";
     var lobby = cur.vm.phase === "setup";
     if (lobby) tab.textContent = "Lobby";
-    app.innerHTML = pick + (lobby ? lastTournamentHTML() + winsHTML() + "<h2>Next tournament</h2>" : "") +
-      statusBar(cur.vm, cur.vm.updated, cur.vm.state !== "pending") + tournamentHTML(cur.vm, cur.vm.state !== "pending") +
+    app.innerHTML = pick + (lobby ? "<h2>Next tournament</h2>" : "") +
+      statusBar(cur.vm, cur.vm.updated, cur.vm.state !== "pending") + tournamentHTML(cur.vm, cur.vm.state !== "pending") + (lobby ? lastTournamentHTML() + winsHTML() : "") +
       '<p class="note">Updates automatically while this page is open.</p>';
   }
   function viewPast(id) {
@@ -631,8 +634,8 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       var P = players(t), cp = t.champion ? P[t.champion] : null;
       var fmt = t.format === "double" ? "Double elim" : "Single elim";
       return '<a class="tcard" href="#past/' + encodeURIComponent(t.id) + '">' + (cp ? avatar(cp, t.champion) : '<span class="av bye">?</span>') +
-        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : t.endedEarly ? "Ended early · no winner" : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
-        '<div class="when">' + esc(fmtDate(t.started)) + (t.endedEarly ? " · ended early" : "") + " · " + ((t.matches || []).length ? fmt : "seeding only") + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
+        '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : cutShort(t) ? "Ended early · no winner" : "Unfinished") + (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + "</div>" +
+        '<div class="when">' + esc(fmtDate(t.started)) + (cutShort(t) ? " · ended early" : "") + " · " + ((t.matches || []).length ? fmt : "no top 8") + " · " + (t.players || []).length + " players" + (t.seeding && t.seeding !== "None" ? " · " + esc(t.seeding) : "") + "</div></div>" +
         '<span class="go">›</span></a>';
     }).join("") + "</div>";
     app.innerHTML = html;
