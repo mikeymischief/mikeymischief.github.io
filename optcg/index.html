@@ -52,6 +52,8 @@ body {
   body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(rgba(12,23,38,.75), rgba(12,23,38,.75)), url('/images/bg/optcg-devil-fruit.webp') center top / cover no-repeat; }
   .logbook { background: rgba(7,8,15,.55); box-shadow: 0 0 0 100vmax rgba(7,8,15,.55); clip-path: inset(0 -100vmax); }
+  /* solid panel behind the content, so tables and match results stay readable over the art */
+  body .wrap { background: var(--deep); border: 1px solid var(--rule); border-radius: 10px; margin: 18px auto 40px; padding: 18px 28px 40px; }
 }
 a { color: var(--brass); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
