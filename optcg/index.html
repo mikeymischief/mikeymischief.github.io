@@ -148,10 +148,9 @@ h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8
   .wall .decks a { font-size: 14px; }
 }
 
-/* registered players during setup: small posters */
-.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 12px; }
-.pcard { background: var(--parch); color: var(--ink); border: 1px solid var(--parch-edge); padding: 8px; display: flex; gap: 8px; align-items: center; }
-.pcard .pdeck { color: #5a4329; }
+/* registered players during setup: a ledger roster */
+.rlink { display: block; color: inherit; text-decoration: none; }
+.rlink:hover .pname { color: var(--brass); }
 
 /* ---------- ledger: tables, games, bracket ---------- */
 .pname { font-weight: 700; }
@@ -478,6 +477,43 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
   }
 
+  // ---------- lobby: last tournament, most wins, then who's signed up ----------
+  function titleCount(person) { return person ? person.decks.reduce(function (n, r) { return n + r.titles; }, 0) : 0; }
+  function lastTournamentHTML() {
+    var t = model.past.map(function (x) { return x.vm; })
+      .sort(function (a, b) { return String(b.started || "").localeCompare(String(a.started || "")); })[0];
+    if (!t) return "";
+    var cp = t.champion ? players(t)[t.champion] : null;
+    return '<h2>Last tournament</h2><div class="list"><a class="tcard" href="#past/' + encodeURIComponent(t.id) + '">' +
+      (cp ? avatar(cp, t.champion) : '<span class="av bye">?</span>') + '<div><div class="pname">' + (cp ? "🏆 " + esc(cp.name) : "No winner") +
+      (cp && cp.deck ? ' <span class="pdeck">· ' + esc(cp.deck) + "</span>" : "") + '</div><div class="when">' + esc(fmtDate(t.started)) + " · " +
+      (t.players || []).length + ' players</div></div><span class="go">›</span></a></div>';
+  }
+  // Most tournament wins first; equal totals share a place.
+  function winsHTML() {
+    var rank = buildRecords().people.map(function (p) { return { p: p, n: titleCount(p) }; })
+      .filter(function (x) { return x.n; })
+      .sort(function (a, b) { return b.n - a.n || a.p.name.localeCompare(b.p.name); });
+    if (!rank.length) return "";
+    var place = 0;
+    return '<h2>Most wins</h2><table class="st">' + rank.map(function (x, i) {
+      if (!i || x.n !== rank[i - 1].n) place = i + 1;
+      return '<tr><td class="rk">' + place + '</td><td><div class="who">' + avatar(x.p.p, x.p.id) + '<span class="pname">' + esc(x.p.name) +
+        '</span></div></td><td class="n">🏆 ' + x.n + "</td></tr>";
+    }).join("") + "</table>";
+  }
+  function rosterTable(t, P) {
+    var R = buildRecords();
+    var rows = t.players.map(function (p, i) {
+      var person = R.people.filter(function (x) { return x.id === p.id; })[0], titles = titleCount(person);
+      var key = p.id + "|" + (p.deck || ""), cell = '<div class="who">' + who(P, p.id) + "</div>";
+      if (R.recs[key]) cell = '<a class="rlink" href="#players/' + encodeURIComponent(key) + '">' + cell + "</a>";
+      return '<tr><td class="rk">' + (i + 1) + "</td><td>" + cell + '</td><td class="n">' + (person ? person.w + "–" + person.l : "New") +
+        '</td><td class="n">' + (titles ? "🏆 " + titles : "") + "</td></tr>";
+    }).join("");
+    return '<div class="scroll-x"><table class="st"><tr><th>#</th><th>Player</th><th class="n">Record</th><th class="n">Titles</th></tr>' + rows + "</table></div>";
+  }
+
   function tournamentHTML(t, isLive) {
     var P = players(t);
     var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
@@ -485,7 +521,7 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
     if (t.phase === "setup") {
       var np = (t.players || []).length;
       html += "<h2>Registered players <small>" + np + (np > 8 ? " · top 8 after seeding make the bracket" : "") + "</small></h2>";
-      html += np ? '<div class="players">' + t.players.map(function (p) { return '<div class="pcard">' + who(P, p.id) + "</div>"; }).join("") + "</div>" : '<div class="empty">No one registered yet.</div>';
+      html += np ? rosterTable(t, P) : '<div class="empty">No one registered yet.</div>';
       return html + '<p class="note">' + esc(fmt) + " · seeding: " + esc(t.seeding) + "</p>";
     }
     if (t.phase === "qual") return html + "<h2>Standings</h2>" + standingsTable(t, P) + gamesHTML(t, P, true);
@@ -544,10 +580,13 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
   function viewLive(id) {
     if (!model.ready) { app.innerHTML = '<div class="empty">Loading…</div>'; return; }
     var list = model.live.concat(model.pending);
+    var tab = document.getElementById("tab-live");
+    tab.textContent = "Live";
     if (!list.length) {
+      tab.textContent = "Lobby";
       app.innerHTML = model.error
         ? '<div class="empty"><b>Can\'t load results</b>' + esc(model.error) + " · retrying</div>"
-        : '<div class="empty"><b>No tournament right now</b>Check back on game night.</div>';
+        : lastTournamentHTML() + winsHTML() + '<h2>Next tournament</h2><div class="empty"><b>No tournament right now</b>Check back on game night.</div>';
       return;
     }
     var cur = list.filter(function (x) { return x.vm.id === id; })[0] || list[0];
@@ -559,7 +598,10 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
             '</div><div class="when">' + esc(fmtDate(t.started)) + " · " + t.players.length + " players · " + esc(t.seeding) + "</div></div>" + (on ? "" : '<span class="go">›</span>') + "</a>";
         }).join("") + "</div>"
       : "";
-    app.innerHTML = pick + statusBar(cur.vm, cur.vm.updated, cur.vm.state !== "pending") + tournamentHTML(cur.vm, cur.vm.state !== "pending") +
+    var lobby = cur.vm.phase === "setup";
+    if (lobby) tab.textContent = "Lobby";
+    app.innerHTML = pick + (lobby ? lastTournamentHTML() + winsHTML() + "<h2>Next tournament</h2>" : "") +
+      statusBar(cur.vm, cur.vm.updated, cur.vm.state !== "pending") + tournamentHTML(cur.vm, cur.vm.state !== "pending") +
       '<p class="note">Updates automatically while this page is open.</p>';
   }
   function viewPast(id) {
