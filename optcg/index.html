@@ -7,9 +7,9 @@ permalink: /optcg/
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>One Piece TCG — Mischief's Gaming Blog</title>
+<title>OPTCG Tournaments — Mischief's Gaming Blog</title>
 <meta name="description" content="Live brackets, standings and past results for Mischief's One Piece Card Game tournaments." />
-<meta property="og:title" content="One Piece TCG — Mischief's Gaming Blog" />
+<meta property="og:title" content="OPTCG Tournaments — Mischief's Gaming Blog" />
 <meta property="og:description" content="Live brackets, standings and past results for our One Piece Card Game tournaments." />
 <meta property="og:url" content="https://mikeymischief.github.io/optcg/" />
 <meta property="og:type" content="website" />
@@ -17,7 +17,7 @@ permalink: /optcg/
 <link rel="icon" href="/images/skull-transparent.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Playfair+Display:wght@700;900&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* Captain's log (navy, brass, hairline rules) with wanted posters for people. */
 :root {
@@ -46,12 +46,6 @@ body {
     repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 34px),
     var(--sea);
   min-height: 100vh;
-}
-/* Wide screens: Flame-Flame Fruit art behind a 75% tint, with a darker band behind the header. */
-@media screen and (min-width: 1200px) {
-  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(rgba(12,23,38,.75), rgba(12,23,38,.75)), url('/images/bg/optcg-devil-fruit.webp') center top / cover no-repeat; }
-  .logbook { background: rgba(7,8,15,.55); box-shadow: 0 0 0 100vmax rgba(7,8,15,.55); clip-path: inset(0 -100vmax); }
 }
 a { color: var(--brass); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
@@ -92,26 +86,30 @@ h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8
 
 /* ---------- wanted posters ---------- */
 .poster {
-  container-type: inline-size; color: #3a2818; text-align: center;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(120,84,38,.22) 100%), #ded3bd;
+  position: relative; color: var(--ink); text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(120,84,38,.30) 100%),
+    radial-gradient(40% 30% at 80% 85%, rgba(120,84,38,.14), transparent 70%),
+    var(--parch);
+  border: 1px solid var(--parch-edge);
   box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.35);
-  padding: 5% 6.5% 4%;
+  padding: 14px 14px 12px;
 }
-.poster svg { display: block; width: 100%; height: auto; overflow: visible; }
-.poster svg text { font-family: "Playfair Display", "Times New Roman", Georgia, serif; font-weight: 900; fill: currentColor; }
-.poster .frame { aspect-ratio: 1 / .88; overflow: hidden; border: 1.2cqw solid #3a2818; margin: 2.5cqw 0 3cqw; background: #8a7354; }
-.poster .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* the app saves avatars cropped to a circle, so zoom in far enough to fill the frame */
-.poster img.photo { transform: scale(1.34); }
-.poster .photo.initial { display: flex; align-items: center; justify-content: center; font: 400 36cqw var(--slab); color: var(--parch); }
-.poster .bounty { white-space: nowrap; font: 700 11cqw/1.2 "Playfair Display", "Times New Roman", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; margin: 1cqw 0 2cqw; }
-.poster .foot { display: flex; align-items: flex-end; gap: 3cqw; }
-.poster .fine { flex: 1; text-align: left; font: 700 2.9cqw/1.25 "Times New Roman", Georgia, serif; text-transform: uppercase; }
-.poster .marine { font: 900 9cqw/1 "Playfair Display", "Times New Roman", Georgia, serif; letter-spacing: .3cqw; }
+.poster::before { content: ""; position: absolute; inset: 6px; border: 2px solid rgba(46,32,20,.55); pointer-events: none; }
+.poster .head { font: 400 30px/1 var(--slab); letter-spacing: 2px; margin: 4px 0 10px; }
+.poster .photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6%; border: 2px solid var(--ink); background: #6b5638; }
+.poster .photo.initial { display: flex; align-items: center; justify-content: center; font: 400 64px var(--slab); color: var(--parch); }
+.poster .name { font: 400 26px/1.05 var(--slab); margin: 10px 0 2px; overflow-wrap: anywhere; }
+.poster .deck { font-style: italic; font-size: 15px; color: #5a4329; }
+.poster .bounty { white-space: nowrap; margin: 8px auto 2px; padding-top: 6px; border-top: 1px solid rgba(46,32,20,.45); font: 400 22px var(--slab); font-variant-numeric: tabular-nums; }
+.poster .bounty::before { content: "฿ "; font-size: .8em; }
+.poster .small { font-size: 13px; color: #5a4329; font-style: italic; }
 
 /* champion poster: the one loud thing on the page */
 .champ-wrap { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 26px; align-items: center; margin: 22px 0 6px; }
 .champ-wrap .poster { transform: rotate(-1.6deg); }
+.champ-wrap .poster .head { font-size: 40px; }
+.champ-wrap .poster .head small { display: block; font: italic 500 15px var(--book); letter-spacing: 0; margin-top: 4px; }
 .champ-text p { margin: 0 0 6px; color: var(--mist); font-style: italic; }
 .champ-text .big { font: 400 clamp(30px, 6vw, 46px)/1 var(--slab); color: var(--brass); margin: 0 0 8px; font-style: normal; }
 @media (max-width: 620px) {
@@ -119,28 +117,33 @@ h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8
   .champ-wrap .poster { width: min(78vw, 300px); }
 }
 
-/* players tab: a wall of posters, each with its decks listed underneath */
-.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 18px; margin-top: 18px; align-items: start; }
-.wall > div { min-width: 0; }
+/* players tab: a wall of posters */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; margin-top: 18px; }
+.wall .poster { padding-bottom: 10px; }
 .wall .poster:nth-child(3n+1) { transform: rotate(-.8deg); }
 .wall .poster:nth-child(3n+2) { transform: rotate(.6deg); }
-.poster .below { margin-top: 10px; border-top: 1px solid rgba(58,40,24,.6); }
-.poster .deckline { padding-top: 6px; font-weight: 700; font-size: 15px; line-height: 1.25; }
-.wall .rec { font-style: italic; font-size: 14px; padding: 5px 0; }
-.wall .decks { margin: 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid rgba(58,40,24,.6); }
-.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: #3a2818; text-decoration: none; border-bottom: 1px dotted rgba(58,40,24,.4); font-size: 15px; }
-.wall .decks a:hover, .wall .decks a:focus-visible { background: rgba(58,40,24,.08); }
+.wall .head { font-size: 22px; }
+.wall .name { font-size: 22px; }
+.wall .decks { margin: 8px 0 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid rgba(46,32,20,.45); }
+.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: var(--ink); text-decoration: none; border-bottom: 1px dotted rgba(46,32,20,.35); font-size: 15px; }
+.wall .decks a:hover, .wall .decks a:focus-visible { background: rgba(46,32,20,.08); }
 .wall .decks .d { flex: 1; min-width: 0; font-weight: 500; line-height: 1.25; }
+.wall .bounty { font-size: 19px; }
 .wall .decks .r { font-variant-numeric: tabular-nums; }
 .wall .decks .t { color: var(--stamp); font-size: 13px; }
 @media (max-width: 460px) {
-  .wall { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .wall { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .wall .poster { padding: 12px 10px 8px; }
+  .wall .poster .name { font-size: 18px; }
+  .wall .head { font-size: 18px; }
+  .wall .bounty { font-size: 15px; }
   .wall .decks a { font-size: 14px; }
 }
 
-/* registered players during setup: a ledger roster */
-.rlink { display: block; color: inherit; text-decoration: none; }
-.rlink:hover .pname { color: var(--brass); }
+/* registered players during setup: small posters */
+.players { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 12px; }
+.pcard { background: var(--parch); color: var(--ink); border: 1px solid var(--parch-edge); padding: 8px; display: flex; gap: 8px; align-items: center; }
+.pcard .pdeck { color: #5a4329; }
 
 /* ---------- ledger: tables, games, bracket ---------- */
 .pname { font-weight: 700; }
@@ -227,39 +230,99 @@ details.more summary::marker { color: var(--brass); }
 .bigrec div { color: var(--mist); font-size: 14px; font-style: italic; }
 .bigrec b { display: block; color: var(--foam); font: 400 28px var(--slab); font-style: normal; font-variant-numeric: tabular-nums; }
 .recposter { display: flex; gap: 18px; align-items: center; }
-.recposter .poster { width: 170px; flex: none; transform: rotate(-1deg); }
+.recposter .poster { width: 150px; flex: none; transform: rotate(-1deg); padding: 10px; }
+.recposter .poster .name { font-size: 20px; }
+/* ---------- organizing: forms and controls in the same log-book voice ---------- */
+.btn { font: 500 16px var(--book); color: var(--foam); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 9px 14px; min-height: 44px; cursor: pointer; }
+.btn:hover { border-color: var(--brass); }
+.btn.primary { background: var(--brass); border-color: var(--brass); color: var(--deep); font-weight: 700; }
+.btn.primary:hover { background: #d8b35e; }
+.btn.danger { color: #e39a90; border-color: rgba(169,58,46,.7); }
+.btn.small { min-height: 36px; padding: 5px 10px; font-size: 15px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.field { display: block; margin: 12px 0 0; }
+.field > span { display: block; color: var(--mist); font-size: 14px; font-style: italic; margin-bottom: 4px; }
+input[type=text], input[type=email], select { font: 17px var(--book); color: var(--foam); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 9px 10px; min-height: 44px; width: 100%; max-width: 420px; }
+input[type=text]:focus, input[type=email]:focus, select:focus { border-color: var(--brass); outline: none; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 18px; max-width: 880px; }
+.signin { max-width: 460px; }
+.msg { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid var(--brass); background: var(--brass-soft); }
+.msg.err { border-left-color: var(--stamp); background: rgba(169,58,46,.16); }
+.who-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; color: var(--mist); font-style: italic; margin-bottom: 4px; }
+.who-bar b { color: var(--foam); font-style: normal; font-weight: 500; }
+details.quiet { margin-top: 34px; border-top: none; }
+details.quiet summary { font: italic 400 15px var(--book); color: var(--mist); }
+.linkbtn { background: none; border: none; color: var(--brass); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+
+/* roster picker when starting a tournament */
+.pick { border-top: 1px solid var(--rule); max-width: 720px; }
+.pick label.row { display: flex; align-items: center; gap: 12px; padding: 8px 2px; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.pick input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--brass); flex: none; }
+.pick .pname { flex: 1; min-width: 80px; }
+.pick input[type=text] { max-width: 240px; min-height: 38px; padding: 6px 8px; font-size: 15px; }
+
+/* reporting a game: each player is a button */
+.rep { border-left: 2px solid var(--rule); padding: 2px 0 2px 12px; margin: 10px 0; }
+.rep.ready { border-left-color: var(--brass); }
+.rep .mh { font-size: 14px; color: var(--mist); font-style: italic; }
+.pbtn { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: none; border: none; border-bottom: 1px dotted var(--rule); color: var(--foam); font: inherit; padding: 6px 4px; min-height: 48px; cursor: pointer; }
+.pbtn:last-of-type { border-bottom: none; }
+.pbtn:hover:not(:disabled) { background: rgba(255,255,255,.04); }
+.pbtn.win .pname { color: var(--brass); }
+.pbtn.win::after { content: "won"; margin-left: auto; color: var(--brass); font-style: italic; font-size: 14px; }
+.pbtn.lose { opacity: .5; }
+.pbtn:disabled { cursor: default; }
+.scores { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.rep .tools { display: flex; gap: 14px; margin-top: 2px; font-size: 14px; }
+.orglist .tcard { cursor: pointer; }
+.tag { display: inline-block; font-size: 13px; font-style: italic; border: 1px solid var(--rule); border-radius: 4px; padding: 0 6px; margin-left: 6px; color: var(--mist); }
+.tag.pending { color: var(--brass); border-color: var(--brass); }
+.tag.live { color: #e39a90; border-color: rgba(169,58,46,.7); }
+.seedgrid { display: grid; grid-template-columns: auto 1fr; gap: 8px 12px; align-items: center; max-width: 520px; margin-top: 10px; }
+.seedgrid span { color: var(--mist); font-style: italic; }
+dialog { background: var(--deep); color: var(--foam); border: 1px solid var(--brass); border-radius: 8px; padding: 18px; max-width: min(92vw, 460px); }
+dialog::backdrop { background: rgba(5,10,18,.7); }
+dialog h3 { font: 400 20px var(--slab); margin: 0 0 8px; }
+dialog p { margin: 0 0 8px; color: var(--mist); }
+.photo-edit { display: flex; align-items: center; gap: 12px; }
+.photo-edit .av { width: 56px; height: 56px; font-size: 22px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--deep); border: 1px solid var(--brass); padding: 10px 16px; border-radius: 6px; z-index: 10; max-width: 90vw; }
 </style>
 </head>
 <body>
 <header class="logbook">
   <a class="site" href="/"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="">Mischief's Gaming Blog</a>
-  <h1>One Piece TCG</h1>
-  <p class="sub">Game night brackets, standings and records for the One Piece Card Game</p>
+  <h1>OPTCG Tournaments</h1>
+  <p class="sub">Game night brackets, standings and records for our One Piece Card Game group</p>
   <div class="rope" aria-hidden="true"></div>
-  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a></nav>
+  <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a><a href="#organize" id="tab-organize">Organize</a></nav>
 </header>
 
 <div class="wrap">
   <main id="app"><div class="empty">Loading…</div></main>
 </div>
+<div id="toast" class="toast" hidden role="status"></div>
 
+<script src="engine.js"></script>
 <script>
 (function () {
   "use strict";
-  // Live data is written by the OPTCG Scriptable app to the optcg-data branch (never built by Pages).
-  // The GitHub API serves it fresh (unchanged polls are free 304s); raw.githubusercontent.com is the
-  // fallback if the API rate limit is hit (that copy can be up to ~5 minutes old).
-  var OWNER = "mikeymischief", REPO = "mikeymischief.github.io", BRANCH = "optcg-data", DIR = "optcg/";
-  var API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + DIR;
-  var RAW = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/" + DIR;
-  var REFRESH_MS = 30000;
-  // ?data=/some/path/ reads from this site instead (for local testing only).
-  var local = new URLSearchParams(location.search).get("data");
-  if (local && !/^\/[\w\-./]*$/.test(local)) local = null;
+  // ---------- where the data lives ----------
+  // With a Supabase project filled in below, everything (viewing, organizing, approving) goes
+  // through it. Left empty, the page keeps reading what the phone app publishes to GitHub.
+  var SUPABASE_URL = "https://rqozydsiisstycvqkces.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_mP_wJt8jL3p-VS6jsrOK9A_YUGbSH37"; // publishable key: safe to publish
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("sb") && /^http:\/\/localhost:\d+$/.test(qs.get("sb"))) { SUPABASE_URL = qs.get("sb"); SUPABASE_KEY = qs.get("key") || ""; } // local testing only
+  var SERVER = !!(SUPABASE_URL && SUPABASE_KEY);
+  var E = window.OPTCG;
 
   var app = document.getElementById("app");
-  var cache = { live: null, history: null, liveAt: 0, source: "", error: "", av: null };
   var PALETTE = ["#e5534b", "#e08a1e", "#c9a400", "#3fa34d", "#1fa7a0", "#2f81f7", "#7c5cff", "#c2409a"];
+  var FRESH_MS = 15 * 60 * 1000;
+  // model: what every view reads, whichever source filled it
+  var model = { ready: false, live: [], past: [], pending: [], av: {}, roster: [], error: "", source: "", rows: {} };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -284,44 +347,31 @@ details.more summary::marker { color: var(--brass); }
     if (s < 86400) return Math.round(s / 3600) + " hr ago";
     return fmtDate(iso);
   }
-  // Green, pulsing light = the app sent an update in the last 15 minutes.
-  var FRESH_MS = 15 * 60 * 1000;
-  function fresh(iso) { return !!iso && !cache.error && Date.now() - new Date(iso).getTime() < FRESH_MS; }
+  function fresh(iso) { return !!iso && !model.error && Date.now() - new Date(iso).getTime() < FRESH_MS; }
   function pct(v) { return v == null ? "–" : Math.round(v * 100) + "%"; }
-
-  function fetchJSON(name) {
-    if (local) return fetch(local + name + "?t=" + Date.now(), { cache: "no-store" }).then(read("local"));
-    return fetch(API + name + "?ref=" + BRANCH, { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } })
-      .then(function (r) {
-        if (r.status === 403 || r.status === 429) return fetch(RAW + name, { cache: "no-cache" }).then(read("raw"));
-        return read("api")(r);
-      });
+  var toastTimer = null;
+  function toast(text) {
+    var el = document.getElementById("toast");
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.hidden = true; }, 3500);
   }
-  function read(source) {
-    return function (r) {
-      if (r.status === 404) return { data: null, source: source };
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.json().then(function (j) { return { data: j, source: source }; });
-    };
-  }
-  function avatarSrc(ref) { return ref ? (local || RAW) + ref : null; }
 
   function players(t) {
     var map = {};
     (t.players || []).forEach(function (p) { map[p.id] = p; });
     return map;
   }
+  function avSrc(p, id) { return (id && model.av[id]) || (p && p.avatarUrl) || null; }
   function avatar(p, id) {
     if (isBye(id) || id === null) return '<span class="av bye">–</span>';
     var name = p ? p.name : "?";
     var initial = '<span class="av" style="background:' + hashColor(id || name) + '">' + esc(name.charAt(0).toUpperCase()) + "</span>";
-    // Prefer avatars.json (one request, always fresh); older data falls back to separate image files.
-    var src = (cache.av && id && cache.av[id]) || (p && !cache.av && avatarSrc(p.avatar));
+    var src = avSrc(p, id);
     if (!src) return initial;
     return '<img class="av" alt="" loading="lazy" src="' + esc(src) + '" onerror="this.outerHTML=this.dataset.fb" data-fb="' + esc(initial) + '">';
   }
-  // ---- wanted posters ----
-  function avSrc(p, id) { return (cache.av && id && cache.av[id]) || (p && !cache.av && avatarSrc(p.avatar)) || null; }
   function posterPhoto(p, id) {
     var name = p ? p.name : "?", src = avSrc(p, id);
     var initial = '<div class="photo initial" style="background:' + hashColor(id || name) + '">' + esc(name.charAt(0).toUpperCase()) + "</div>";
@@ -329,21 +379,7 @@ details.more summary::marker { color: var(--brass); }
   }
   // Bounty: ฿1,000,000 per win and ฿10,000,000 per title.
   function bounty(w, titles) { return (w * 1000000 + (titles || 0) * 10000000).toLocaleString("en-US"); }
-  // One line of poster lettering, squeezed or spread to `len` (the poster is 200 units wide).
-  function lettering(text, size, height, len, spaced) {
-    return '<svg viewBox="0 0 200 ' + height + '"><text x="100" y="' + Math.round(height * 0.86) + '" text-anchor="middle" font-size="' + size + '"' +
-      (len ? ' textLength="' + len + '" lengthAdjust="' + (spaced ? "spacing" : "spacingAndGlyphs") + '"' : "") + ">" + esc(text) + "</text></svg>";
-  }
-  function poster(p, id, amount, below) {
-    var name = (p ? p.name : "?").toUpperCase();
-    return '<div class="poster">' + lettering("WANTED", 50, 46, 200) +
-      '<div class="frame">' + posterPhoto(p, id) + "</div>" +
-      lettering("DEAD OR ALIVE", 17, 19, 184, true) +
-      lettering(name, 34, 37, name.length * 24 > 196 ? 196 : 0) +
-      '<div class="bounty">฿ ' + amount + "-</div>" +
-      '<div class="foot"><div class="fine">Kono shoukin wa shoubu no kiroku ni motozuku mono de ari, katsu tabi ni fuete iku. Kaizoku domo yo, deck wo motte atsumare. Makete mo nakuna, tsugi no yoru ga aru.</div><div class="marine">MARINE</div></div>' + (below || "") + "</div>";
-  }
-  function deckLine(deck) { return deck ? '<div class="below deckline">' + esc(deck) + "</div>" : ""; }
+
   function who(P, id, opts) {
     opts = opts || {};
     var p = P[id];
@@ -418,46 +454,34 @@ details.more summary::marker { color: var(--brass); }
     return out;
   }
 
-  // Who's signed up, with their all-time record once history has loaded.
-  function rosterTable(t, P) {
-    var R = cache.history ? buildRecords() : null;
-    var rows = t.players.map(function (p, i) {
-      var person = R && R.people.filter(function (x) { return x.id === p.id; })[0];
-      var titles = person ? person.decks.reduce(function (n, r) { return n + r.titles; }, 0) : 0;
-      var key = p.id + "|" + (p.deck || ""), cell = '<div class="who">' + who(P, p.id) + "</div>";
-      if (R && R.recs[key]) cell = '<a class="rlink" href="#players/' + encodeURIComponent(key) + '">' + cell + "</a>";
-      return '<tr><td class="rk">' + (i + 1) + "</td><td>" + cell + '</td><td class="n">' +
-        (!R ? "" : person ? person.w + "–" + person.l : "New") + '</td><td class="n">' + (titles ? "🏆 " + titles : "") + "</td></tr>";
-    }).join("");
-    return '<div class="scroll-x"><table class="st"><tr><th>#</th><th>Player</th><th class="n">Record</th><th class="n">Titles</th></tr>' + rows + "</table></div>";
+  function championHTML(t, P) {
+    var cp = P[t.champion], cw = 0, cl = 0, cname = cp ? cp.name : "?";
+    tournamentGames(t).forEach(function (g) { if (g.a === t.champion || g.b === t.champion) g.winner === t.champion ? cw++ : cl++; });
+    var fin = (t.matches || []).filter(function (m) { return /^(F|GF1|GF2)$/.test(m.id) && m.winner === t.champion; }).pop();
+    var opp = fin ? (fin.a === t.champion ? fin.b : fin.a) : null, op = opp && P[opp];
+    var line = fin && op
+      ? "Beat " + esc(op.name) + (op.deck ? " (" + esc(op.deck) + ")" : "") + " in the " + (fin.id === "F" ? "final" : "grand final") + (fin.score ? ", " + esc(fin.score) : "") + "."
+      : t.endedEarly ? "Crowned when the tournament ended early." : "";
+    return '<div class="champ-wrap"><div class="poster"><div class="head">Champion<small>' + esc(fmtDate(t.started)) + "</small></div>" +
+      posterPhoto(cp, t.champion) + '<div class="name">' + esc(cname) + "</div>" +
+      (cp && cp.deck ? '<div class="deck">' + esc(cp.deck) + "</div>" : "") +
+      '<div class="bounty">' + bounty(cw, 1) + '</div><div class="small">' + cw + " won, " + cl + " lost</div></div>" +
+      '<div class="champ-text"><p class="big">' + esc(cname) + " takes the title</p>" + (line ? "<p>" + line + "</p>" : "") +
+      "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
   }
 
   function tournamentHTML(t, isLive) {
     var P = players(t);
     var fmt = t.formatLabel || (t.format === "double" ? "Double elimination" : "Single elimination");
-    var html = "";
-    if (t.champion) {
-      var cp = P[t.champion], cw = 0, cl = 0, cname = cp ? cp.name : "?";
-      var games = tournamentGames(t);
-      games.forEach(function (g) { if (g.a === t.champion || g.b === t.champion) g.winner === t.champion ? cw++ : cl++; });
-      var fin = (t.matches || []).filter(function (m) { return /^(F|GF1|GF2)$/.test(m.id) && m.winner === t.champion; }).pop();
-      var opp = fin ? (fin.a === t.champion ? fin.b : fin.a) : null, op = opp && P[opp];
-      var line = fin && op
-        ? "Beat " + esc(op.name) + (op.deck ? " (" + esc(op.deck) + ")" : "") + " in the " + (fin.id === "F" ? "final" : "grand final") + (fin.score ? ", " + esc(fin.score) : "") + "."
-        : t.endedEarly ? "Crowned when the tournament ended early." : "";
-      html += '<div class="champ-wrap">' + poster(cp, t.champion, bounty(cw, 1), deckLine(cp && cp.deck)) +
-        '<div class="champ-text"><p class="big">' + esc(cname) + " takes the title</p><p>" + esc(fmtDate(t.started)) + "</p>" + (line ? "<p>" + line + "</p>" : "") +
-        "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
-    }
+    var html = t.champion ? championHTML(t, P) : "";
     if (t.phase === "setup") {
       var np = (t.players || []).length;
       html += "<h2>Registered players <small>" + np + (np > 8 ? " · top 8 after seeding make the bracket" : "") + "</small></h2>";
-      html += np ? rosterTable(t, P) : '<div class="empty">No one registered yet.</div>';
-      html += '<p class="note">' + esc(fmt) + " · seeding: " + esc(t.seeding) + "</p>";
-      return html;
+      html += np ? '<div class="players">' + t.players.map(function (p) { return '<div class="pcard">' + who(P, p.id) + "</div>"; }).join("") + "</div>" : '<div class="empty">No one registered yet.</div>';
+      return html + '<p class="note">' + esc(fmt) + " · seeding: " + esc(t.seeding) + "</p>";
     }
     if (t.phase === "qual") return html + "<h2>Standings</h2>" + standingsTable(t, P) + gamesHTML(t, P, true);
-    if (!(t.matches || []).length && t.phase === "bracket")
+    if (!(t.matches || []).length)
       return html + (t.standings && t.standings.length ? "<h2>Final standings <small>" + esc(t.seeding) + "</small></h2>" + standingsTable(t, P) : "") + gamesHTML(t, P, false);
     var ready = (t.matches || []).filter(function (m) { return m.a && m.b && !m.winner && !isBye(m.a) && !isBye(m.b); });
     if (isLive && ready.length && !t.champion)
@@ -477,39 +501,69 @@ details.more summary::marker { color: var(--brass); }
     var meta = t.phase === "qual" ? t.status : t.phase === "setup" ? "Next tournament"
       : !(t.matches || []).length ? "Seeding only · " + t.seeding : fmt;
     if (t.started && t.phase !== "setup") meta += " · " + fmtDate(t.started);
+    if (t.organizer) meta += " · run by " + t.organizer;
     var upd = isLive
-      ? '<span class="upd"><span id="dot" class="dot' + (fresh(updated) ? "" : " off") + '"></span><span id="ago" data-at="' + esc(updated || "") + '">' +
-        (cache.error ? "Can't reach GitHub · retrying" : "Updated " + ago(updated)) + "</span></span>"
+      ? '<span class="upd"><span class="dot' + (fresh(updated) ? "" : " off") + '" data-dot="1"></span><span data-ago="' + esc(updated || "") + '">' +
+        (model.error ? "Can't reach the server · retrying" : "Updated " + ago(updated)) + "</span></span>"
       : "";
-    return '<div class="status"><span class="title">' + esc(title) + '</span><span class="meta">' + esc(meta) + "</span>" + upd + "</div>" +
-      (isLive && cache.source === "raw" ? '<div class="note">GitHub is busy right now, so this view may be a few minutes behind.</div>' : "");
+    var state = t.state === "pending" ? '<div class="msg">Finished · waiting for Mike to approve it into Past tournaments.</div>' : "";
+    return '<div class="status"><span class="title">' + esc(title) + '</span><span class="meta">' + esc(meta) + "</span>" + upd + "</div>" + state +
+      (isLive && model.source === "raw" ? '<div class="note">GitHub is busy right now, so this view may be a few minutes behind.</div>' : "");
+  }
+
+  // ---------- tournament rows from the server → what the views draw ----------
+  function vmOf(row) {
+    var d = row.data, q = d.qual;
+    var st = E.qualStandings(d);
+    return {
+      id: row.id, started: d.date, format: d.format, bo: d.bo,
+      phase: d.phase === "done" ? "bracket" : d.phase,
+      seeding: E.QUAL_LABEL[d.seedingType] || "None",
+      players: d.players.map(function (p) { return { id: p.id, name: p.name, deck: p.deck }; }),
+      standings: st ? st.map(function (r) { return { id: r.id, w: r.w, l: r.l, omw: r.opps && !r.opps.length ? null : r.omw }; }) : null,
+      rounds: q ? (d.phase === "qual" ? q.rounds : E.playedRounds(q.rounds)) : null,
+      open: !!q && q.type === "open",
+      matches: E.bracketView(d),
+      champion: d.champion || null,
+      endedEarly: !!d.endedEarly,
+      formatLabel: E.fmtLabel(d),
+      status: d.phase === "qual" ? (q.type === "open" ? E.statusText(d).replace(/^Open play · /, "") : E.roundLabel(d)) : "",
+      updated: row.updated_at, organizer: row.organizer_name, state: row.status,
+    };
   }
 
   // ---------- views ----------
-  function viewLive() {
-    var d = cache.live;
-    if (!d) {
-      app.innerHTML = cache.error && !cache.liveAt
-        ? '<div class="empty"><b>Can\'t load results</b>' + esc(cache.error) + " · retrying</div>"
-        : '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>';
+  function viewLive(id) {
+    if (!model.ready) { app.innerHTML = '<div class="empty">Loading…</div>'; return; }
+    var list = model.live.concat(model.pending);
+    if (!list.length) {
+      app.innerHTML = model.error
+        ? '<div class="empty"><b>Can\'t load results</b>' + esc(model.error) + " · retrying</div>"
+        : '<div class="empty"><b>No tournament right now</b>Check back on game night.</div>';
       return;
     }
-    var t = d.tournament;
-    if (!t) { app.innerHTML = '<div class="empty"><b>No tournament yet</b>Check back on game night.</div>'; return; }
-    if (t.phase === "setup" && !cache.history) loadHistory(); // records for the roster
-    app.innerHTML = statusBar(t, d.updated, true) + tournamentHTML(t, true) +
+    var cur = list.filter(function (x) { return x.vm.id === id; })[0] || list[0];
+    var pick = list.length > 1
+      ? '<div class="list orglist" style="margin-bottom:18px">' + list.map(function (x) {
+          var t = x.vm, on = x === cur;
+          return '<a class="tcard" href="#live/' + encodeURIComponent(t.id) + '"' + (on ? ' aria-current="true" style="background:rgba(201,161,74,.08)"' : "") + '><div><div class="pname">' +
+            esc(t.organizer ? t.organizer + "'s tournament" : "Tournament") + (t.state === "pending" ? '<span class="tag pending">finished</span>' : '<span class="tag live">live</span>') +
+            '</div><div class="when">' + esc(fmtDate(t.started)) + " · " + t.players.length + " players · " + esc(t.seeding) + "</div></div>" + (on ? "" : '<span class="go">›</span>') + "</a>";
+        }).join("") + "</div>"
+      : "";
+    app.innerHTML = pick + statusBar(cur.vm, cur.vm.updated, cur.vm.state !== "pending") + tournamentHTML(cur.vm, cur.vm.state !== "pending") +
       '<p class="note">Updates automatically while this page is open.</p>';
   }
   function viewPast(id) {
-    var h = cache.history;
-    var list = (h && h.tournaments) || [];
+    if (!model.ready) { app.innerHTML = '<div class="empty">Loading…</div>'; return; }
+    var list = model.past.map(function (x) { return x.vm; });
     if (id) {
       var t = list.filter(function (x) { return x.id === id; })[0];
       if (!t) { app.innerHTML = '<a class="back" href="#past">‹ Past tournaments</a><div class="empty"><b>Not found</b>That tournament isn\'t in the history.</div>'; return; }
       app.innerHTML = '<a class="back" href="#past">‹ Past tournaments</a>' + statusBar(t, null, false) + tournamentHTML(t, false);
       return;
     }
-    if (!list.length) { app.innerHTML = '<div class="empty"><b>No past tournaments yet</b>Finished tournaments show up here.</div>'; return; }
+    if (!list.length) { app.innerHTML = '<div class="empty"><b>No past tournaments yet</b>Approved tournaments show up here.</div>'; return; }
     var wins = {}, faces = {};
     list.forEach(function (t) {
       if (!t.champion) return;
@@ -550,9 +604,9 @@ details.more summary::marker { color: var(--brass); }
     return out.reverse(); // newest first
   }
   function buildRecords() {
-    var list = ((cache.history && cache.history.tournaments) || []).slice();
-    var live = cache.live && cache.live.tournament;
-    if (live && live.phase !== "setup" && !list.some(function (t) { return t.id === live.id; })) list.unshift(Object.assign({ live: true }, live));
+    var list = model.live.filter(function (x) { return x.vm.phase !== "setup"; }).map(function (x) { return Object.assign({ live: true }, x.vm); })
+      .concat(model.pending.map(function (x) { return Object.assign({ live: true }, x.vm); }))
+      .concat(model.past.map(function (x) { return x.vm; }));
     var recs = {}, people = {};
     list.forEach(function (t) {
       var P = players(t);
@@ -580,16 +634,16 @@ details.more summary::marker { color: var(--brass); }
     arr.sort(function (a, b) { return b.w - a.w || a.l - b.l || a.name.localeCompare(b.name); });
     return { people: arr, recs: recs };
   }
-  function recLine(r) { var g = r.w + r.l; return r.w + "-" + r.l + (g ? " · " + Math.round((100 * r.w) / g) + "%" : ""); }
   function viewPlayers(key) {
+    if (!model.ready) { app.innerHTML = '<div class="empty">Loading…</div>'; return; }
     var R = buildRecords();
     if (key) {
       var r = R.recs[key];
       if (!r) { app.innerHTML = '<a class="back" href="#players">‹ Players</a><div class="empty"><b>No record</b>Nothing logged for that player and deck yet.</div>'; return; }
       var person = R.people.filter(function (p) { return p.id === r.pid; })[0];
       var g = r.w + r.l;
-      var html = '<a class="back" href="#players">‹ All players</a><h2>' + esc(person.name) + " <small>" + esc(r.deck || "No deck listed") + "</small></h2>" +
-        '<div class="recposter">' + poster(person.p, r.pid, bounty(r.w, r.titles), deckLine(r.deck)) +
+      var html = '<a class="back" href="#players">‹ All players</a><div class="recposter"><div class="poster"><div class="head" style="font-size:18px">Wanted</div>' +
+        posterPhoto(person.p, r.pid) + '<div class="name">' + esc(person.name) + '</div><div class="deck">' + esc(r.deck || "No deck listed") + "</div></div>" +
         '<div class="bigrec"><div>Record<b>' + r.w + "–" + r.l + "</b></div><div>Win rate<b>" + (g ? Math.round((100 * r.w) / g) + "%" : "–") +
         "</b></div><div>Tournaments<b>" + Object.keys(r.events).length + "</b></div><div>Titles<b>" + r.titles + "</b></div><div>Bounty<b>฿" + bounty(r.w, r.titles) + "</b></div></div></div>";
       html += "<h2>Matches <small>newest first</small></h2><div class=\"mlog\">" + r.games.map(function (m) {
@@ -600,89 +654,807 @@ details.more summary::marker { color: var(--brass); }
       return;
     }
     if (!R.people.length) { app.innerHTML = '<div class="empty"><b>No matches yet</b>Player records fill in as games are reported.</div>'; return; }
-    app.innerHTML = '<p class="note" style="margin-top:0">One record per player and deck, counting seeding and bracket games and tonight\'s tournament. Bounty is ฿1,000,000 a win and ฿10,000,000 a title. Tap a deck for its matches.</p>' +
+    app.innerHTML = '<p class="note" style="margin-top:0">One record per player and deck, counting seeding and bracket games, tonight\'s included. Bounty is ฿1,000,000 a win and ฿10,000,000 a title. Tap a deck for its matches.</p>' +
       '<div class="wall">' + R.people.map(function (p) {
         var titles = p.decks.reduce(function (n, r) { return n + r.titles; }, 0);
-        return poster(p.p, p.id, bounty(p.w, titles), '<div class="below"><div class="rec">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
+        return '<div class="poster"><div class="head">Wanted</div>' + posterPhoto(p.p, p.id) +
+          '<div class="name">' + esc(p.name) + '</div><div class="bounty">' + bounty(p.w, titles) + "</div>" +
+          '<div class="small">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
           '<ul class="decks">' + p.decks.map(function (r) {
             return '<li><a href="#players/' + encodeURIComponent(r.key) + '"><span class="d">' + esc(r.deck || "No deck listed") + "</span>" +
               (r.titles ? '<span class="t">🏆' + r.titles + "</span>" : "") + '<span class="r">' + r.w + "–" + r.l + "</span></a></li>";
-          }).join("") + "</ul></div>");
+          }).join("") + "</ul></div>";
       }).join("") + "</div>";
   }
 
+  // =====================================================================
+  // Server: Supabase REST + email sign-in (no library needed)
+  // =====================================================================
+  var AUTH_KEY = "optcg.session";
+  var auth = { session: null, me: null, checked: false };
+  try { auth.session = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch (e) { auth.session = null; }
+  function saveSession(s) {
+    auth.session = s;
+    try { s ? localStorage.setItem(AUTH_KEY, JSON.stringify(s)) : localStorage.removeItem(AUTH_KEY); } catch (e) {}
+  }
+  function signedIn() { return !!(auth.session && auth.session.access_token); }
+  var refreshing = null;
+  function refreshSession() {
+    if (!auth.session || !auth.session.refresh_token) return Promise.resolve(false);
+    if (refreshing) return refreshing;
+    refreshing = fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+      method: "POST", headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: auth.session.refresh_token }),
+    }).then(function (r) { return r.ok ? r.json() : null; }).then(function (s) {
+      refreshing = null;
+      if (s && s.access_token) { saveSession(pickSession(s)); return true; }
+      saveSession(null); auth.me = null;
+      return false;
+    }, function () { refreshing = null; return false; });
+    return refreshing;
+  }
+  // who: their email if they signed in by email, otherwise "device:<id>" (a phone or browser you approved).
+  function pickSession(s) {
+    var exp = s.expires_at ? +s.expires_at : Math.floor(Date.now() / 1000) + (+s.expires_in || 3600);
+    var c = claimsOf(s.access_token), email = ((c.email || (s.user && s.user.email) || "") + "").toLowerCase();
+    return { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: exp, email: email || null, who: email || (c.sub ? "device:" + c.sub : null) };
+  }
+  function claimsOf(jwt) {
+    try {
+      var b = jwt.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(decodeURIComponent(escape(atob(b + "===".slice((b.length + 3) % 4))))) || {};
+    } catch (e) { return {}; }
+  }
+  function myKey() { return auth.session ? auth.session.who || auth.session.email || "" : ""; }
+  // fetch from the project, signed in when we can be. Refreshes the sign-in a minute before it runs out.
+  function api(path, opts) {
+    opts = opts || {};
+    var go = function () {
+      var h = Object.assign({ apikey: SUPABASE_KEY }, opts.headers || {});
+      if (signedIn()) h.Authorization = "Bearer " + auth.session.access_token;
+      if (opts.body !== undefined) h["Content-Type"] = "application/json";
+      return fetch(SUPABASE_URL + path, { method: opts.method || "GET", headers: h, body: opts.body === undefined ? undefined : JSON.stringify(opts.body), cache: "no-store" });
+    };
+    var pre = signedIn() && auth.session.expires_at && auth.session.expires_at * 1000 - Date.now() < 60000 ? refreshSession() : Promise.resolve();
+    return pre.then(go).then(function (r) {
+      if (r.status === 401 && signedIn()) return refreshSession().then(function (ok) { return ok ? go() : r; });
+      return r;
+    }).then(function (r) {
+      if (r.status === 204) return null;
+      return r.text().then(function (txt) {
+        var j = txt ? JSON.parse(txt) : null;
+        if (!r.ok) {
+          var e = new Error((j && (j.message || j.msg || j.error_description)) || "The server said " + r.status);
+          e.status = r.status; e.code = j && (j.code || j.error_code);
+          throw e;
+        }
+        return j;
+      });
+    });
+  }
+  var rest = function (path, opts) { return api("/rest/v1/" + path, opts); };
+
+  // A sign-in link lands here with the session in the address (#access_token=…).
+  function takeSessionFromLink() {
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("access_token=") < 0 && h.indexOf("error=") < 0) return;
+    var p = new URLSearchParams(h);
+    if (p.get("access_token")) {
+      saveSession(pickSession({ access_token: p.get("access_token"), refresh_token: p.get("refresh_token"), expires_at: p.get("expires_at"), expires_in: p.get("expires_in") }));
+      org.flash = { text: "You're signed in." };
+    } else org.flash = { err: true, text: (p.get("error_description") || "That sign-in link didn't work.") + " Ask for a new one below." };
+    history.replaceState(null, "", location.pathname + location.search + "#organize");
+  }
+
+  function loadMe() {
+    if (!signedIn()) { auth.me = null; auth.request = null; auth.checked = true; return Promise.resolve(); }
+    var key = myKey();
+    return Promise.all([
+      rest("organizers?select=email,name,role&email=eq." + encodeURIComponent(key)),
+      rest("organizer_requests?select=who,name,created_at&who=eq." + encodeURIComponent(key)),
+    ]).then(function (r) {
+      auth.me = r[0] && r[0][0] ? r[0][0] : { email: key, role: null };
+      auth.request = r[1] && r[1][0] ? r[1][0] : null;
+      auth.checked = true;
+    }, function (e) { auth.checked = true; if (e.status === 401) { saveSession(null); auth.me = null; } });
+  }
+  var isDevice = function () { return myKey().indexOf("device:") === 0; };
+  // A phone or browser asks to organize: sign in with no account, then leave a request for Mike.
+  function askToOrganize(name) {
+    var go = signedIn() ? Promise.resolve() : api("/auth/v1/signup", { method: "POST", body: {} }).then(function (s) { saveSession(pickSession(s)); });
+    return go.then(function () {
+      return rest("organizer_requests", { method: "POST", headers: { Prefer: "return=representation" }, body: { name: name } });
+    }).then(function (rows) { auth.request = rows[0]; auth.me = { email: myKey(), role: null }; auth.checked = true; });
+  }
+  var isAdmin = function () { return !!(auth.me && auth.me.role === "admin"); };
+  var isOrganizer = function () { return !!(auth.me && auth.me.role); };
+
+  // ---- loading everything ----
+  var COLS = "id,status,organizer_email,organizer_name,data,version,created_at,updated_at,finished_at,approved_at";
+  function sortRows() {
+    var rows = Object.keys(model.rows).map(function (k) { return model.rows[k]; });
+    var by = function (f) { return function (a, b) { return String(b[f] || "").localeCompare(String(a[f] || "")); }; };
+    var wrap = function (r) { return { row: r, vm: vmOf(r) }; };
+    model.live = rows.filter(function (r) { return r.status === "running"; }).sort(by("updated_at")).map(wrap);
+    model.pending = rows.filter(function (r) { return r.status === "pending"; }).sort(by("updated_at")).map(wrap);
+    model.past = rows.filter(function (r) { return r.status === "approved"; }).sort(function (a, b) { return String(b.data.date).localeCompare(String(a.data.date)); }).map(wrap);
+    model.rejected = rows.filter(function (r) { return r.status === "rejected"; }).map(wrap);
+  }
+  var lastSig = "";
+  function loadServer(full) {
+    // A cheap check first: which rows changed since last time? Then fetch only those.
+    return rest("tournaments?select=id,version,status&order=created_at.desc").then(function (heads) {
+      var sig = heads.map(function (h) { return h.id + ":" + h.version + ":" + h.status; }).join(",");
+      model.error = "";
+      if (sig === lastSig && !full) return false;
+      lastSig = sig;
+      var keep = {}, need = [];
+      heads.forEach(function (h) {
+        keep[h.id] = 1;
+        var have = model.rows[h.id];
+        if (full || !have || have.version !== h.version || have.status !== h.status) need.push(h.id);
+      });
+      Object.keys(model.rows).forEach(function (id) { if (!keep[id]) delete model.rows[id]; });
+      if (!need.length) return true;
+      var chunks = [];
+      for (var i = 0; i < need.length; i += 40) chunks.push(need.slice(i, i + 40));
+      return Promise.all(chunks.map(function (c) {
+        return rest("tournaments?select=" + COLS + "&id=in.(" + c.map(function (x) { return '"' + x + '"'; }).join(",") + ")");
+      })).then(function (parts) {
+        parts.forEach(function (rows) { rows.forEach(function (r) { model.rows[r.id] = r; }); });
+        return true;
+      });
+    }).then(function (changed) {
+      if (changed) sortRows();
+      model.ready = true;
+      return changed;
+    }, function (e) { model.error = e.message || "Network error"; model.ready = true; return true; });
+  }
+  var lastRosterSig = "";
+  function loadRoster() {
+    return rest("players?select=id,updated_at&order=name").then(function (heads) {
+      var sig = heads.map(function (h) { return h.id + h.updated_at; }).join(",");
+      if (sig === lastRosterSig) return false;
+      lastRosterSig = sig;
+      return rest("players?select=id,name,deck,photo,retired&order=name").then(function (rows) {
+        model.roster = rows;
+        model.av = {};
+        rows.forEach(function (p) { if (p.photo) model.av[p.id] = p.photo; });
+        return true;
+      });
+    }).catch(function () { return false; });
+  }
+
+  // ---- legacy source: what the phone app publishes to GitHub ----
+  var GH_API = "https://api.github.com/repos/mikeymischief/mikeymischief.github.io/contents/optcg/";
+  var GH_RAW = "https://raw.githubusercontent.com/mikeymischief/mikeymischief.github.io/optcg-data/optcg/";
+  var legacyLocal = qs.get("data");
+  if (legacyLocal && !/^\/[\w\-./]*$/.test(legacyLocal)) legacyLocal = null;
+  function ghJSON(name) {
+    var read = function (src) { return function (r) { if (r.status === 404) return { data: null, source: src }; if (!r.ok) throw new Error("HTTP " + r.status); return r.json().then(function (j) { return { data: j, source: src }; }); }; };
+    if (legacyLocal) return fetch(legacyLocal + name + "?t=" + Date.now(), { cache: "no-store" }).then(read("local"));
+    return fetch(GH_API + name + "?ref=optcg-data", { cache: "no-cache", headers: { Accept: "application/vnd.github.raw+json" } }).then(function (r) {
+      if (r.status === 403 || r.status === 429) return fetch(GH_RAW + name, { cache: "no-cache" }).then(read("raw"));
+      return read("api")(r);
+    });
+  }
+  var legacyText = "";
+  function loadLegacy(withHistory) {
+    var jobs = [ghJSON("live.json")];
+    if (withHistory) jobs.push(ghJSON("history.json"), ghJSON("avatars.json"));
+    return Promise.all(jobs).then(function (res) {
+      model.error = "";
+      model.source = res[0].source;
+      var text = JSON.stringify(res[0].data);
+      var changed = text !== legacyText || withHistory;
+      legacyText = text;
+      var d = res[0].data, t = d && d.tournament;
+      var base = (legacyLocal || GH_RAW);
+      var fix = function (t) { (t.players || []).forEach(function (p) { if (p.avatar) p.avatarUrl = base + p.avatar; }); return t; };
+      model.live = t ? [{ vm: Object.assign(fix(t), { updated: d.updated }) }] : [];
+      model.pending = [];
+      if (withHistory) {
+        model.past = ((res[1].data && res[1].data.tournaments) || []).map(function (h) { return { vm: fix(h) }; });
+        if (res[2].data && res[2].data.avatars) model.av = res[2].data.avatars;
+      }
+      model.ready = true;
+      return changed;
+    }, function (e) { model.error = e.message || "Network error"; model.ready = true; return true; });
+  }
+
+  // =====================================================================
+  // Organize: sign in, start, run, finish and approve tournaments
+  // =====================================================================
+  var org = { flash: null, sent: null, busy: false, draft: null, openForm: null };
+  function flashHTML() {
+    if (!org.flash) return "";
+    var f = org.flash; org.flash = null;
+    return '<div class="msg' + (f.err ? " err" : "") + '" role="status">' + esc(f.text) + "</div>";
+  }
+  function rowById(id) { return model.rows[id] || null; }
+  function canRun(row) {
+    if (!row || !isOrganizer()) return false;
+    if (isAdmin()) return true;
+    return row.organizer_email === auth.me.email && (row.status === "running" || row.status === "pending");
+  }
+
+  function viewOrganize(rest_) {
+    if (!SERVER) {
+      app.innerHTML = '<div class="empty"><b>Organizing isn\'t switched on yet</b>Tournaments are still run from Mike\'s phone app for now.</div>';
+      return;
+    }
+    if (!signedIn()) return viewSignIn();
+    if (!auth.checked) { app.innerHTML = '<div class="empty">Checking your sign-in…</div>'; loadMe().then(render); return; }
+    if (!isOrganizer()) {
+      if (auth.request) {
+        app.innerHTML = flashHTML() + '<div class="signin"><h2 style="margin-top:6px">Waiting for Mike</h2>' +
+          "<p>You asked to organize as <b>" + esc(auth.request.name) + "</b>. Once Mike approves, this " + (isDevice() ? "device" : "account") + " can start and run tournaments.</p>" +
+          '<div class="btns"><button class="btn primary" data-act="recheck">Check again</button><button class="btn" data-act="withdraw">Cancel my request</button></div></div>';
+        return;
+      }
+      return viewSignIn();
+    }
+    var parts = (rest_ || "").split("/");
+    if (parts[0] === "t" && parts[1]) return viewRun(parts[1]);
+    if (parts[0] === "new") return viewNew();
+    if (parts[0] === "roster" && isAdmin()) return viewRoster();
+    if (parts[0] === "organizers" && isAdmin()) return viewOrganizers();
+    return viewOrgHome();
+  }
+  function whoBar() {
+    return '<div class="who-bar">Signed in as <b>' + esc(auth.me.name || auth.session.email || "organizer") + "</b>" + (isAdmin() ? "(admin)" : "(organizer)") + (isDevice() ? " on this device" : "") +
+      '<button class="linkbtn" data-act="signout">Sign out</button></div>';
+  }
+  function viewSignIn() {
+    var declined = signedIn() && !isOrganizer() && auth.checked;
+    app.innerHTML = flashHTML() + '<div class="signin"><h2 style="margin-top:6px">Organize tournaments</h2>' +
+      "<p>Want to run tournaments? Ask here and Mike will approve this phone or computer. No account or password needed.</p>" +
+      '<form id="ask-form"><label class="field"><span>Your name</span><input type="text" id="ask-name" maxlength="40" autocomplete="name" required></label>' +
+      '<div class="btns"><button class="btn primary" type="submit">Ask to organize</button></div></form>' +
+      (declined && !isDevice() ? '<p class="note">Signed in as ' + esc(auth.session.email) + ' <button class="linkbtn" data-act="signout">Sign out</button></p>' : "") +
+      '<details class="more quiet"><summary>Mike: sign in with email</summary>' +
+      (org.sent ? '<div class="msg">Check your email (' + esc(org.sent) + ") and tap the link. It can take a minute.</div>" : "") +
+      '<form id="signin-form"><label class="field"><span>Email</span><input type="email" id="signin-email" autocomplete="email" required value="' + esc(org.sent || "") + '"></label>' +
+      '<div class="btns"><button class="btn" type="submit">Email me a sign-in link</button></div></form></details></div>';
+    if (org.sent) { var d = app.querySelector("details.more"); if (d) d.open = true; }
+  }
+  function sendLink(email) {
+    var to = location.origin + location.pathname + location.search;
+    return api("/auth/v1/otp?redirect_to=" + encodeURIComponent(to), { method: "POST", body: { email: email, create_user: true, options: { emailRedirectTo: to } } });
+  }
+
+  function orgTcard(x, extra) {
+    var t = x.vm, P = players(t), cp = t.champion ? P[t.champion] : null;
+    var tag = x.row.status === "pending" ? '<span class="tag pending">waiting for approval</span>' : x.row.status === "rejected" ? '<span class="tag">rejected</span>' : '<span class="tag live">running</span>';
+    return '<a class="tcard" href="#organize/t/' + encodeURIComponent(t.id) + '">' + (cp ? avatar(cp, t.champion) : '<span class="av bye">' + t.players.length + "</span>") +
+      '<div><div class="pname">' + esc(cp ? "🏆 " + cp.name : E.statusText(x.row.data)) + tag + "</div>" +
+      '<div class="when">' + esc(fmtDate(t.started)) + " · " + t.players.length + " players · " + esc(t.seeding) + " · " + esc(x.row.organizer_name || x.row.organizer_email) + (extra || "") + "</div></div>" +
+      '<span class="go">›</span></a>';
+  }
+  function viewOrgHome() {
+    var mine = function (x) { return isAdmin() || x.row.organizer_email === auth.me.email; };
+    var running = model.live.filter(mine), pending = model.pending.filter(mine);
+    var html = flashHTML() + whoBar();
+    html += '<div class="btns"><a class="btn primary" href="#organize/new" style="text-decoration:none;display:inline-flex;align-items:center">Start a tournament</a>' +
+      (isAdmin() ? '<a class="btn" href="#organize/roster" style="text-decoration:none;display:inline-flex;align-items:center">Players and photos</a><a class="btn" href="#organize/organizers" style="text-decoration:none;display:inline-flex;align-items:center">Organizers</a>' : "") + "</div>";
+    if (isAdmin()) html += '<div id="requests"></div>';
+    html += "<h2>Running <small>" + running.length + "</small></h2>" + (running.length ? '<div class="list orglist">' + running.map(function (x) { return orgTcard(x); }).join("") + "</div>" : '<p class="note">Nothing running. Start a tournament when players are ready.</p>');
+    html += "<h2>Waiting for approval <small>" + pending.length + "</small></h2>" + (pending.length
+      ? '<div class="list orglist">' + pending.map(function (x) { return orgTcard(x); }).join("") + "</div>"
+      : '<p class="note">' + (isAdmin() ? "Finished tournaments that organizers send in show up here for you to approve." : "When you finish a tournament, send it to Mike; it waits here until he approves it.") + "</p>");
+    if (isAdmin()) {
+      var past = model.past.slice(0, 50);
+      html += "<h2>Approved <small>" + model.past.length + " · you can still fix these</small></h2>" + (past.length ? '<div class="list orglist">' + past.map(function (x) { return orgTcard(x); }).join("") + "</div>" : '<p class="note">None yet.</p>');
+      if ((model.rejected || []).length) html += "<h2>Rejected <small>" + model.rejected.length + "</small></h2><div class=\"list orglist\">" + model.rejected.map(function (x) { return orgTcard(x); }).join("") + "</div>";
+    }
+    app.innerHTML = html;
+    if (isAdmin()) loadRequests();
+  }
+
+  // ---- start a tournament ----
+  function viewNew() {
+    if (!org.draft) {
+      org.draft = { picked: {}, decks: {}, format: "single", bo: "bo1", seeding: "swiss" };
+      model.roster.filter(function (p) { return !p.retired; }).forEach(function (p) { org.draft.decks[p.id] = p.deck || ""; });
+    }
+    var d = org.draft;
+    var roster = model.roster.filter(function (p) { return !p.retired; });
+    var n = Object.keys(d.picked).filter(function (k) { return d.picked[k]; }).length;
+    var html = '<a class="back" href="#organize">‹ Organize</a>' + flashHTML() + "<h2 style=\"margin-top:4px\">Start a tournament</h2>";
+    html += '<div class="grid2"><label class="field"><span>Bracket</span><select data-draft="format"><option value="single"' + (d.format === "single" ? " selected" : "") + '>Single elimination</option><option value="double"' + (d.format === "double" ? " selected" : "") + ">Double elimination</option></select></label>" +
+      '<label class="field"><span>Top 8 games</span><select data-draft="bo"><option value="bo1"' + (d.bo === "bo1" ? " selected" : "") + '>Best of one</option><option value="bo3"' + (d.bo === "bo3" ? " selected" : "") + ">Best of three" + (d.format === "double" ? " (extra-life grand final)" : "") + "</option></select></label>" +
+      '<label class="field"><span>Seeding</span><select data-draft="seeding">' + ["swiss", "random", "roundrobin", "open", "none"].map(function (k) {
+        return '<option value="' + k + '"' + (d.seeding === k ? " selected" : "") + ">" + (k === "none" ? "No seeding (straight to bracket)" : E.QUAL_LABEL[k]) + "</option>";
+      }).join("") + "</select></label></div>";
+    html += '<p class="note">' + ({ swiss: "Swiss pairs players with the same record. Add rounds until you're ready to cut to the Top 8.", random: "Random pairings each round. Add rounds until you're ready to cut.", roundrobin: "Everyone plays everyone, then the Top 8 make the bracket.", open: "Log games as people play them, then cut to the Top 8 by win %.", none: "Players are placed in the bracket at random. Up to 8 players." })[d.seeding] + "</p>";
+    html += "<h2>Players <small>" + n + " playing</small></h2><div class=\"pick\">" + roster.map(function (p) {
+      return '<label class="row"><input type="checkbox" data-pick="' + esc(p.id) + '"' + (d.picked[p.id] ? " checked" : "") + ">" + avatar(p, p.id) +
+        '<span class="pname">' + esc(p.name) + '</span><input type="text" aria-label="' + esc(p.name) + '\'s deck" placeholder="Deck" data-deck="' + esc(p.id) + '" value="' + esc(d.decks[p.id] || "") + '"></label>';
+    }).join("") + "</div>";
+    html += '<form id="guest-form" class="btns" style="align-items:flex-end"><label class="field" style="margin:0;flex:1;min-width:180px"><span>New player</span><input type="text" id="guest-name" placeholder="Name" maxlength="40"></label><button class="btn" type="submit">Add to roster</button></form>';
+    html += '<div class="btns"><button class="btn primary" data-act="start"' + (n < 2 ? " disabled" : "") + ">Start with " + n + " player" + (n === 1 ? "" : "s") + "</button></div>" +
+      (d.seeding === "none" && n > 8 ? '<div class="msg err">More than 8 players need a seeding stage to cut to the Top 8.</div>' : "");
+    app.innerHTML = html;
+  }
+  function newId() { return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function startDraft() {
+    var d = org.draft;
+    var ps = model.roster.filter(function (p) { return d.picked[p.id] && !p.retired; }).map(function (p) { return { id: p.id, name: p.name, deck: (d.decks[p.id] || "").trim() || null }; });
+    var t;
+    try { t = E.create({ players: ps, format: d.format, bo: d.bo, seedingType: d.seeding }); } catch (e) { org.flash = { err: true, text: e.message }; return render(); }
+    var id = newId();
+    busy(true);
+    rest("tournaments", { method: "POST", headers: { Prefer: "return=representation" }, body: { id: id, data: t, organizer_name: auth.me.name || null } }).then(function (rows) {
+      model.rows[id] = rows[0]; sortRows(); org.draft = null;
+      location.hash = "#organize/t/" + encodeURIComponent(id);
+    }, fail).then(function () { busy(false); });
+  }
+  function addGuest(name) {
+    name = name.trim();
+    if (!name) return;
+    var base = name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 16) || "player", id = base, i = 2;
+    while (model.roster.some(function (p) { return p.id === id; })) id = base + i++;
+    busy(true);
+    rest("players", { method: "POST", headers: { Prefer: "return=representation" }, body: { id: id, name: name } }).then(function (rows) {
+      model.roster.push(rows[0]); model.roster.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      org.draft.picked[id] = true; org.draft.decks[id] = "";
+      render();
+    }, fail).then(function () { busy(false); });
+  }
+
+  // ---- running one tournament ----
+  // Every change: copy, change, save with the next version number. If another device saved first,
+  // the server refuses and we reload the latest before trying again.
+  function change(row, label, fn) {
+    if (org.busy) return;
+    var t = JSON.parse(JSON.stringify(row.data));
+    try {
+      if (label) E.checkpoint(t, label);
+      fn(t);
+    } catch (e) { org.flash = { err: true, text: e.message }; return render(); }
+    return save(row, { data: t });
+  }
+  function save(row, fields) {
+    busy(true);
+    fields.version = row.version + 1;
+    return rest("tournaments?id=eq." + encodeURIComponent(row.id) + "&version=eq." + row.version, { method: "PATCH", headers: { Prefer: "return=representation" }, body: fields }).then(function (rows) {
+      if (!rows || !rows.length) throw Object.assign(new Error("stale"), { code: "40001" });
+      model.rows[row.id] = rows[0]; sortRows(); render();
+    }).catch(function (e) {
+      if (e.code === "40001") {
+        org.flash = { err: true, text: "Someone else changed this tournament on another device. Here's the latest; try that again if it's still needed." };
+        return loadServer(true).then(render);
+      }
+      fail(e);
+    }).then(function () { busy(false); });
+  }
+  function fail(e) { org.flash = { err: true, text: (e && e.message) || "Couldn't save. Check your connection and try again." }; render(); }
+  function busy(on) {
+    org.busy = on;
+    Array.prototype.forEach.call(document.querySelectorAll("#app button"), function (b) { if (on) { b.dataset.wasDisabled = b.disabled ? "1" : ""; b.disabled = true; } else b.disabled = b.dataset.wasDisabled === "1"; });
+  }
+
+  function pBtn(P, id, m, act, extra) {
+    var cls = m.winner ? (m.winner === id ? "win" : "lose") : "";
+    return '<button class="pbtn ' + cls + '" data-act="' + act + '" data-w="' + esc(id) + '"' + (extra || "") + (isBye(id) ? " disabled" : "") + ">" + who(P, id) + "</button>";
+  }
+  function viewRun(id) {
+    var row = rowById(id);
+    if (!row) { app.innerHTML = '<a class="back" href="#organize">‹ Organize</a><div class="empty"><b>Not found</b>That tournament isn\'t here any more.</div>'; return; }
+    var t = row.data, vm = vmOf(row), P = players(vm);
+    var editable = canRun(row) && (row.status !== "approved" || isAdmin()) && row.status !== "rejected";
+    var html = '<a class="back" href="#organize">‹ Organize</a>' + flashHTML() + statusBar(vm, row.updated_at, row.status === "running");
+    if (!editable) {
+      html += '<div class="msg">' + (row.status === "approved" ? "This tournament is approved. Only Mike can change it now." : row.status === "rejected" ? "Mike didn't approve this tournament." : "Only the organizer who started this tournament, or Mike, can run it.") + "</div>";
+      app.innerHTML = html + tournamentHTML(vm, false);
+      return;
+    }
+    var u = E.undoLabel(t);
+    var top = [];
+    if (u) top.push('<button class="btn small" data-act="undo">↶ Undo ' + esc(u) + "</button>");
+    top.push('<button class="btn small" data-act="decks">Fix a deck</button>');
+    html += '<div class="btns" style="margin-top:10px">' + top.join("") + "</div>";
+
+    if (t.phase === "qual") html += runQual(t, vm, P);
+    else if (t.phase === "bracket") html += runBracket(t, vm, P);
+    else html += runDone(row, t, vm, P);
+
+    if (t.phase !== "done") html += '<div class="btns" style="margin-top:26px;border-top:1px solid var(--rule);padding-top:14px"><button class="btn danger" data-act="end">End tournament now</button>' +
+      (isAdmin() || t.phase === "qual" || !Object.keys(t.results || {}).length ? '<button class="btn danger" data-act="delete">Delete it</button>' : "") + "</div>";
+    app.innerHTML = html;
+  }
+  function runQual(t, vm, P) {
+    var q = t.qual, html = "";
+    var cutLabel = t.players.length > 8 ? "Cut to Top 8" : "Seed the bracket";
+    var boPick = '<label class="field"><span>Top 8 games</span><select data-act="bo"><option value="bo1"' + (t.bo !== "bo3" ? " selected" : "") + '>Best of one</option><option value="bo3"' + (t.bo === "bo3" ? " selected" : "") + ">Best of three" + (t.format === "double" ? " (extra-life grand final)" : "") + "</option></select></label>";
+    html += "<h2>Standings</h2>" + standingsTable(vm, P);
+    if (q.type === "open") {
+      var opts = t.players.map(function (p) { return '<option value="' + esc(p.id) + '">' + esc(p.name) + "</option>"; }).join("");
+      html += '<h2>Add a game</h2><form id="open-form" class="grid2" style="align-items:end"><label class="field"><span>Player</span><select id="og-a">' + opts + '</select></label><label class="field"><span>Opponent</span><select id="og-b">' + opts.replace('<option', '<option') + "</select></label>" +
+        '<label class="field"><span>Result</span><select id="og-w"><option value="a">First player won</option><option value="b">Opponent won</option><option value="">Still playing</option></select></label><div class="btns"><button class="btn primary" type="submit">Add game</button></div></form>';
+      var games = q.rounds[0];
+      html += "<h2>Games <small>" + games.length + " · newest first · tap the winner</small></h2>" + (games.length ? '<div class="games">' + games.map(function (m, gi) { return { m: m, gi: gi }; }).reverse().map(function (x) {
+        return '<div class="rep' + (x.m.winner ? "" : " ready") + '" data-ri="0" data-gi="' + x.gi + '"><div class="mh">' + (x.m.winner ? "Result in" : "Still playing") + "</div>" + pBtn(P, x.m.a, x.m, "qwin") + pBtn(P, x.m.b, x.m, "qwin") +
+          '<div class="tools">' + (x.m.winner ? '<button class="linkbtn" data-act="qclear">Clear result</button>' : "") + '<button class="linkbtn" data-act="odel">Delete game</button></div></div>';
+      }).join("") + "</div>" : '<p class="note">No games yet. Add one above as people sit down to play.</p>');
+      html += boPick + '<div class="btns"><button class="btn primary" data-act="cut"' + (games.some(function (m) { return m.winner; }) ? "" : " disabled") + ">✂ " + cutLabel + "</button></div>";
+      return html;
+    }
+    var cur = q.rounds.length - 1;
+    for (var ri = cur; ri >= 0; ri--) {
+      html += "<h2>Round " + (ri + 1) + (ri === cur ? " <small>tap the winner of each game</small>" : "") + '</h2><div class="games">' + q.rounds[ri].map(function (m, gi) {
+        if (m.bye) return '<div class="rep"><div class="mh">Bye · automatic win</div>' + pBtn(P, m.a, m, "none", " disabled") + "</div>";
+        return '<div class="rep' + (m.winner ? "" : " ready") + '" data-ri="' + ri + '" data-gi="' + gi + '">' + pBtn(P, m.a, m, "qwin") + pBtn(P, m.b, m, "qwin") +
+          (m.winner ? '<div class="tools"><button class="linkbtn" data-act="qclear">Clear result</button></div>' : "") + "</div>";
+      }).join("") + "</div>";
+      if (ri === cur) {
+        var btns = [];
+        if (E.canAddRound(t)) btns.push('<button class="btn primary" data-act="next">Start round ' + (cur + 2) + "</button>");
+        btns.push('<button class="btn' + (E.roundDone(t) && !E.canAddRound(t) ? " primary" : "") + '" data-act="cut">✂ ' + cutLabel + (E.roundDone(t) ? "" : " now") + "</button>");
+        html += '<div class="btns">' + btns.join("") + "</div>" + boPick;
+      }
+    }
+    return html;
+  }
+  function runBracket(t, vm, P) {
+    var html = "", views = E.bracketView(t), bo3 = E.isBo3(t);
+    var anyPlayed = views.some(function (m) { return m.winner && !isBye(m.a) && !isBye(m.b); });
+    if (!anyPlayed) html += '<div class="btns"><button class="btn small" data-act="shuffle">Randomize matchups</button><button class="btn small" data-act="setseeds">Set matchups</button></div>';
+    var ready = views.filter(function (m) { return m.ready && !m.winner; });
+    html += "<h2>Report <small>" + (bo3 ? "best of three · pick the winner and score" : "tap the winner") + "</small></h2>";
+    html += ready.length ? '<div class="games">' + ready.map(function (m) {
+      if (bo3) return '<div class="rep ready" data-m="' + esc(m.id) + '"><div class="mh">' + esc(m.name) + "</div>" +
+        '<div class="p">' + who(P, m.a) + '</div><div class="p">' + who(P, m.b) + "</div>" +
+        '<div class="scores">' + [[m.a, "2-0"], [m.a, "2-1"], [m.b, "2-0"], [m.b, "2-1"]].map(function (o) {
+          return '<button class="btn small" data-act="bwin" data-w="' + esc(o[0]) + '" data-score="' + o[1] + '">' + esc((P[o[0]] || {}).name || "?") + " " + o[1] + "</button>";
+        }).join("") + "</div></div>";
+      return '<div class="rep ready" data-m="' + esc(m.id) + '"><div class="mh">' + esc(m.name) + "</div>" + pBtn(P, m.a, m, "bwin") + pBtn(P, m.b, m, "bwin") + "</div>";
+    }).join("") + "</div>" : '<p class="note">Waiting on earlier games.</p>';
+    var done = views.filter(function (m) { return m.winner && m.ready; }).reverse();
+    if (done.length)
+      html += "<h2>Results <small>tap a game to change it</small></h2><div class=\"games\">" + done.map(function (m) {
+        return '<div class="rep" data-m="' + esc(m.id) + '"><div class="mh">' + esc(m.name) + (m.score ? " · " + esc(m.score) : "") + "</div>" +
+          (bo3 ? matchCard(P, m) + '<div class="tools"><button class="linkbtn" data-act="bredo">Change result</button></div>' : pBtn(P, m.a, m, "bwin") + pBtn(P, m.b, m, "bwin") + '<div class="tools"><button class="linkbtn" data-act="bclear">Clear result</button></div>') + "</div>";
+      }).join("") + "</div>";
+    html += "<h2>Bracket <small>" + esc(vm.formatLabel) + "</small></h2>" + bracketHTML(vm, P);
+    if (vm.standings) html += '<details class="more"><summary>Seeding standings &amp; games</summary><div style="margin-top:10px">' + standingsTable(vm, P) + gamesHTML(vm, P, false) + "</div></details>";
+    return html;
+  }
+  function runDone(row, t, vm, P) {
+    var html = t.champion ? championHTML(vm, P) : "";
+    if (row.status === "running") {
+      html += '<div class="msg">' + (t.champion ? "Finished! " : "Ended. ") + (isAdmin() ? "Approve it to put it in Past tournaments." : "Send it to Mike to approve into Past tournaments.") + "</div>" +
+        '<div class="btns">' + (isAdmin() ? '<button class="btn primary" data-act="approve">Approve</button>' : '<button class="btn primary" data-act="submit">Send for approval</button>') + "</div>";
+    } else if (row.status === "pending") {
+      html += isAdmin()
+        ? '<div class="msg">Sent in by ' + esc(row.organizer_name || row.organizer_email) + ". Check it over, then approve it into Past tournaments.</div><div class=\"btns\"><button class=\"btn primary\" data-act=\"approve\">Approve</button><button class=\"btn danger\" data-act=\"reject\">Reject</button></div>"
+        : '<div class="msg">Waiting for Mike to approve it. You can still fix mistakes until then.</div>';
+    } else if (row.status === "approved") html += '<div class="msg">Approved' + (row.approved_at ? " " + esc(fmtDate(row.approved_at)) : "") + ". Changes you make here update Past tournaments.</div>";
+    if (t.seeds && t.seeds.length && !t.endedEarly) html += runBracket(t, vm, P).replace(/<h2>Report[\s\S]*?(<h2>Results)/, "$1").replace('<div class="btns"><button class="btn small" data-act="shuffle">Randomize matchups</button><button class="btn small" data-act="setseeds">Set matchups</button></div>', "");
+    else html += tournamentHTML(Object.assign({}, vm, { champion: null }), false);
+    if (isAdmin() || row.status !== "approved") html += '<div class="btns" style="margin-top:26px;border-top:1px solid var(--rule);padding-top:14px">' + (row.status === "running" ? "" : "") + '<button class="btn danger" data-act="delete">Delete it</button></div>';
+    return html;
+  }
+
+  // ---- small dialogs ----
+  function dialog(title, bodyHTML, buttons) {
+    return new Promise(function (resolve) {
+      var d = document.createElement("dialog");
+      d.innerHTML = "<h3>" + esc(title) + "</h3>" + bodyHTML + '<div class="btns">' + buttons.map(function (b, i) {
+        return '<button class="btn' + (b.primary ? " primary" : "") + (b.danger ? " danger" : "") + '" data-i="' + i + '">' + esc(b.label) + "</button>";
+      }).join("") + '<button class="btn" data-i="-1">Cancel</button></div>';
+      document.body.appendChild(d);
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest("button[data-i]");
+        if (!b) return;
+        var i = +b.dataset.i;
+        resolve(i < 0 ? null : { i: i, dialog: d });
+        d.close(); d.remove();
+      });
+      d.addEventListener("cancel", function () { resolve(null); d.remove(); });
+      d.showModal();
+    });
+  }
+  function confirmBox(title, text, label, danger) {
+    return dialog(title, "<p>" + esc(text) + "</p>", [{ label: label, primary: !danger, danger: !!danger }]).then(function (r) { return !!r; });
+  }
+
+  // ---- actions on the run screen ----
+  function runAction(act, el) {
+    var id = decodeURIComponent(route().id.split("/")[1] || ""), row = rowById(id);
+    if (!row) return;
+    var t = row.data, P = players(t);
+    var nm = function (x) { return x && P[x] ? P[x].name : "?"; };
+    var box = el.closest(".rep");
+    if (act === "undo") return change(row, null, function (x) { E.undo(x); });
+    if (act === "qwin" || act === "qclear") {
+      var ri = +box.dataset.ri, gi = +box.dataset.gi, m = t.qual.rounds[ri][gi], w = act === "qclear" ? null : el.dataset.w;
+      if ((m.winner || null) === w) return;
+      return change(row, w ? nm(w) + " beat " + nm(w === m.a ? m.b : m.a) : "clearing " + nm(m.a) + " vs " + nm(m.b), function (x) { E.setQualWinner(x, ri, gi, w); });
+    }
+    if (act === "odel") {
+      var g = t.qual.rounds[0][+box.dataset.gi];
+      return confirmBox("Delete this game?", nm(g.a) + " vs " + nm(g.b) + " will be removed.", "Delete", true).then(function (ok) {
+        if (ok) change(row, "deleting " + nm(g.a) + " vs " + nm(g.b), function (x) { E.deleteOpenGame(x, +box.dataset.gi); });
+      });
+    }
+    if (act === "next") return change(row, "starting round " + (t.qual.rounds.length + 1), function (x) { E.nextRound(x); });
+    if (act === "cut") {
+      var n = E.unreportedCount(t), label = t.players.length > 8 ? "Cut to Top 8" : "Seed the bracket";
+      return confirmBox(label + " now?", (t.players.length > 8 ? "The top 8 in the current standings make the bracket." : "Everyone goes into the bracket, seeded by the current standings.") +
+        (n ? " " + n + " game" + (n > 1 ? "s" : "") + " without a result won't count." : "") + " Seeding can't be resumed after this, but you can undo it.", label).then(function (ok) {
+        if (ok) change(row, t.players.length > 8 ? "the Top 8 cut" : "seeding the bracket", function (x) { E.cut(x); });
+      });
+    }
+    if (act === "bwin" || act === "bclear") {
+      var mid = box.dataset.m, w2 = act === "bclear" ? null : el.dataset.w, score = el.dataset.score || null;
+      var v = E.bracketView(t).filter(function (m) { return m.id === mid; })[0];
+      if (v && (v.winner || null) === w2 && (!score || v.score === score)) return;
+      var lost = E.resultsLost(t, mid, w2);
+      var go = function () {
+        change(row, (w2 ? nm(w2) + " beat " + nm(w2 === v.a ? v.b : v.a) + (score ? " " + score : "") : "clearing " + v.name) + " (" + v.name + ")", function (x) { E.reportBracket(x, mid, w2, score); });
+      };
+      if (lost > 0) return confirmBox("Change this result?", "This also clears " + lost + " later result" + (lost > 1 ? "s" : "") + " that depended on it.", "Change it").then(function (ok) { if (ok) go(); });
+      return go();
+    }
+    if (act === "bredo") {
+      var mv = E.bracketView(t).filter(function (m) { return m.id === box.dataset.m; })[0];
+      var opts = [[mv.a, "2-0"], [mv.a, "2-1"], [mv.b, "2-0"], [mv.b, "2-1"]];
+      return dialog(mv.name, "<p>Who won, and the game score?</p>", opts.map(function (o) { return { label: nm(o[0]) + " " + o[1] }; }).concat([{ label: "Clear result", danger: true }])).then(function (r) {
+        if (!r) return;
+        var w3 = r.i < 4 ? opts[r.i][0] : null, s3 = r.i < 4 ? opts[r.i][1] : null;
+        var lost3 = w3 === mv.winner ? 0 : E.resultsLost(t, mv.id, w3);
+        var go3 = function () { change(row, (w3 ? nm(w3) + " " + s3 : "clearing") + " (" + mv.name + ")", function (x) { E.reportBracket(x, mv.id, w3, s3); }); };
+        if (lost3 > 0) return confirmBox("Change this result?", "This also clears " + lost3 + " later result" + (lost3 > 1 ? "s" : "") + " that depended on it.", "Change it").then(function (ok) { if (ok) go3(); });
+        go3();
+      });
+    }
+    if (act === "shuffle") return confirmBox("Randomize matchups?", t.qual ? "This replaces the seeds earned in seeding. Byes stay with the top seeds." : "Players are shuffled. Byes stay with the top seeds.", "Randomize").then(function (ok) {
+      if (ok) change(row, "changing first-round matchups", function (x) { E.randomizeSeeds(x); });
+    });
+    if (act === "setseeds") {
+      var real = t.seeds.filter(function (s) { return !isBye(s); });
+      var sel = function (i) {
+        return '<select data-slot="' + i + '">' + (i >= real.length ? '<option value="bye">BYE</option>' : "") + real.map(function (id2) { return '<option value="' + esc(id2) + '"' + (t.seeds[i] === id2 ? " selected" : "") + ">" + esc(nm(id2)) + "</option>"; }).join("") + "</select>";
+      };
+      var pairs = E.R1_SLOTS.map(function (s) { return "<span>Seed " + (s[0] + 1) + "</span>" + sel(s[0]) + "<span>vs seed " + (s[1] + 1) + "</span>" + sel(s[1]); }).join("");
+      return dialog("Set matchups", '<p>Pick who plays whom in the first round. Each player once.</p><div class="seedgrid">' + pairs + "</div>", [{ label: "Save matchups", primary: true }]).then(function (r) {
+        if (!r) return;
+        var seeds = t.seeds.slice(), used = {}, byeN = 0, bad = false;
+        Array.prototype.forEach.call(r.dialog.querySelectorAll("select[data-slot]"), function (s) {
+          var i = +s.dataset.slot, v = s.value;
+          if (v === "bye") seeds[i] = "bye" + ++byeN;
+          else { if (used[v]) bad = true; used[v] = 1; seeds[i] = v; }
+        });
+        if (bad || Object.keys(used).length !== real.length) { org.flash = { err: true, text: "Each player has to be in exactly one slot. Nothing was changed." }; return render(); }
+        change(row, "changing first-round matchups", function (x) { E.setSeeds(x, seeds); });
+      });
+    }
+    if (act === "decks") {
+      var fields = t.players.map(function (p) { return '<label class="field"><span>' + esc(p.name) + '</span><input type="text" data-dk="' + esc(p.id) + '" value="' + esc(p.deck || "") + '"></label>'; }).join("");
+      return dialog("Fix a deck", "<p>Decks count toward each player's record for that deck.</p>" + fields, [{ label: "Save decks", primary: true }]).then(function (r) {
+        if (!r) return;
+        var vals = {};
+        Array.prototype.forEach.call(r.dialog.querySelectorAll("input[data-dk]"), function (i) { vals[i.dataset.dk] = i.value.trim(); });
+        var changed = t.players.some(function (p) { return (p.deck || "") !== vals[p.id]; });
+        if (changed) change(row, "fixing decks", function (x) { x.players.forEach(function (p) { E.setDeck(x, p.id, vals[p.id]); }); });
+      });
+    }
+    if (act === "end") {
+      var pool = t.phase === "bracket" ? E.bracketView(t).reduce(function (a, m) { [m.a, m.b].forEach(function (x) { if (x && !isBye(x) && a.indexOf(x) < 0) a.push(x); }); return a; }, []) : (E.qualStandings(t) || []).map(function (r) { return r.id; });
+      var leader = t.phase === "qual" ? pool[0] : null;
+      var sel2 = '<label class="field"><span>Champion</span><select id="end-champ"><option value="">No winner</option>' + pool.map(function (x) { return '<option value="' + esc(x) + '"' + (x === leader ? " selected" : "") + ">" + esc(nm(x)) + "</option>"; }).join("") + "</select></label>";
+      return dialog("End the tournament now?", "<p>Everything played so far is kept; games not played are dropped. You can undo this.</p>" + sel2, [{ label: "End tournament", danger: true }]).then(function (r) {
+        if (!r) return;
+        var c = r.dialog.querySelector("#end-champ").value || null;
+        change(row, "ending the tournament", function (x) { E.end(x, c); });
+      });
+    }
+    if (act === "bo") {
+      var bo = el.value;
+      return change(row, "Top 8 as " + (bo === "bo3" ? "best of three" : "best of one"), function (x) { x.bo = bo; });
+    }
+    // A finished tournament doesn't carry its undo history around.
+    var finished = function (status) { var d = JSON.parse(JSON.stringify(row.data)); d.undo = []; return { status: status, data: d }; };
+    if (act === "submit") return save(row, finished("pending"));
+    if (act === "approve") return confirmBox("Approve this tournament?", "It goes into Past tournaments and player records. You can still fix it later.", "Approve").then(function (ok) { if (ok) save(row, finished("approved")); });
+    if (act === "reject") return confirmBox("Reject this tournament?", "It won't count and is hidden from everyone but you and its organizer.", "Reject", true).then(function (ok) { if (ok) save(row, { status: "rejected" }); });
+    if (act === "delete") return confirmBox("Delete this tournament?", "It's removed for everyone. This can't be undone.", "Delete", true).then(function (ok) {
+      if (!ok) return;
+      busy(true);
+      rest("tournaments?id=eq." + encodeURIComponent(row.id), { method: "DELETE" }).then(function () {
+        delete model.rows[row.id]; sortRows(); org.flash = { text: "Tournament deleted." }; location.hash = "#organize";
+      }, fail).then(function () { busy(false); });
+    });
+  }
+
+  // ---- admin: roster and organizers ----
+  function viewRoster() {
+    var html = '<a class="back" href="#organize">‹ Organize</a>' + flashHTML() + "<h2 style=\"margin-top:4px\">Players and photos</h2>" +
+      '<p class="note">Default decks fill in when a tournament starts; organizers can change them per tournament. Retired players stay in records but drop off the start list.</p><div class="pick">';
+    html += model.roster.map(function (p) {
+      return '<div class="row" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--rule)" data-pid="' + esc(p.id) + '">' +
+        '<label class="photo-edit" title="Change photo">' + avatar(p, p.id) + '<input type="file" accept="image/*" data-photo="' + esc(p.id) + '" hidden></label>' +
+        '<input type="text" data-rname="' + esc(p.id) + '" value="' + esc(p.name) + '" aria-label="Name" style="max-width:160px">' +
+        '<input type="text" data-rdeck="' + esc(p.id) + '" value="' + esc(p.deck || "") + '" placeholder="Default deck" aria-label="Default deck" style="max-width:220px">' +
+        '<button class="btn small" data-act="rsave">Save</button><button class="btn small" data-act="rphoto">Photo</button>' +
+        '<button class="btn small' + (p.retired ? "" : " danger") + '" data-act="rretire">' + (p.retired ? "Bring back" : "Retire") + "</button></div>";
+    }).join("") + "</div>";
+    app.innerHTML = html;
+  }
+  function squarePhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(img.width, img.height), c = document.createElement("canvas");
+        c.width = c.height = 160;
+        c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 160, 160);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", 0.82));
+      };
+      img.onerror = function () { reject(new Error("That file isn't an image this browser can read.")); };
+      img.src = url;
+    });
+  }
+  function patchPlayer(id, fields) {
+    busy(true);
+    return rest("players?id=eq." + encodeURIComponent(id), { method: "PATCH", headers: { Prefer: "return=representation" }, body: fields }).then(function (rows) {
+      var i = model.roster.findIndex(function (p) { return p.id === id; });
+      if (rows[0] && i >= 0) model.roster[i] = rows[0];
+      if (rows[0] && rows[0].photo) model.av[id] = rows[0].photo;
+      toast("Saved");
+      render();
+    }, fail).then(function () { busy(false); });
+  }
+  // Devices asking to organize, for the admin to answer.
+  function loadRequests() {
+    return rest("organizer_requests?select=who,name,created_at&order=created_at").then(function (reqs) {
+      var el = document.getElementById("requests");
+      if (!el) return;
+      el.innerHTML = reqs.length ? "<h2>Asking to organize <small>" + reqs.length + "</small></h2><div class=\"list\">" + reqs.map(function (q) {
+        return '<div class="tcard" data-who="' + esc(q.who) + '" data-name="' + esc(q.name) + '"><div><div class="pname">' + esc(q.name) + '</div><div class="when">Asked ' + esc(ago(q.created_at)) +
+          (q.who === myKey() ? " · this device" : "") + '</div></div><div class="btns" style="margin:0 0 0 auto"><button class="btn small primary" data-act="rq-yes">Approve</button>' +
+          '<button class="btn small" data-act="rq-admin">As admin</button><button class="btn small danger" data-act="rq-no">Decline</button></div></div>';
+      }).join("") + '</div><p class="note">Only approve names you recognize. "As admin" is for your own phone or computer.</p>' : "";
+    }, function () {});
+  }
+  function answerRequest(el, role) {
+    var card = el.closest("[data-who]"), who = card.dataset.who, name = card.dataset.name;
+    var add = role ? rest("organizers", { method: "POST", body: { email: who, name: name, role: role } }) : Promise.resolve();
+    busy(true);
+    return add.then(function () { return rest("organizer_requests?who=eq." + encodeURIComponent(who), { method: "DELETE" }); })
+      .then(function () { toast(role ? name + " can now organize" : "Declined " + name); if (who === myKey()) return loadMe(); }, fail)
+      .then(function () { busy(false); render(); });
+  }
+  function viewOrganizers() {
+    app.innerHTML = '<a class="back" href="#organize">‹ Organize</a>' + flashHTML() + "<h2 style=\"margin-top:4px\">Organizers</h2>" +
+      "<p class=\"note\">Each approved phone or computer is listed on its own. To add someone, have them tap Ask to organize on the Organize tab (site or app), then approve them on your Organize page. Removing one takes away that device's access.</p><div id=\"orgs\" class=\"list\"><div class=\"empty\">Loading…</div></div>";
+    rest("organizers?select=email,name,role&order=role,name").then(function (rows) {
+      var el = document.getElementById("orgs");
+      if (!el) return;
+      el.innerHTML = rows.map(function (o) {
+        var dev = o.email.indexOf("device:") === 0;
+        return '<div class="tcard"><div><div class="pname">' + esc(o.name || o.email) + '<span class="tag">' + esc(o.role) + '</span></div><div class="when">' + (dev ? "Approved device" + (o.email === myKey() ? " · this one" : "") : esc(o.email)) + "</div></div>" +
+          (o.email === myKey() || (o.role === "admin" && !dev) ? "" : '<button class="btn small danger" style="margin-left:auto" data-act="orgdel" data-email="' + esc(o.email) + '">Remove</button>') + "</div>";
+      }).join("");
+    }, fail);
+  }
+
+  // ---------- events ----------
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el || el.tagName === "SELECT" || el.disabled) return;
+    var act = el.dataset.act, r = route();
+    if (act === "signout") {
+      e.preventDefault();
+      if (isDevice() && isOrganizer() && !confirm("Sign out? This device loses organizer access, and you'd have to ask Mike again.")) return;
+      api("/auth/v1/logout", { method: "POST" }).catch(function () {}).then(function () { saveSession(null); auth.me = null; auth.checked = false; org.sent = null; render(); });
+      return;
+    }
+    if (act === "start") return startDraft();
+    if (act === "recheck") { busy(true); return loadMe().then(function () { busy(false); if (isOrganizer()) org.flash = { text: "You're approved. Welcome aboard!" }; else toast("Not approved yet"); render(); }); }
+    if (act === "withdraw") return rest("organizer_requests?who=eq." + encodeURIComponent(myKey()), { method: "DELETE" }).then(function () { auth.request = null; render(); }, fail);
+    if (act === "rq-yes" || act === "rq-admin" || act === "rq-no") {
+      if (act === "rq-admin") return confirmBox("Approve as admin?", "Admins can approve, reject and delete any tournament and approve other devices. Only do this for your own phone or computer.", "Approve as admin").then(function (ok) { if (ok) answerRequest(el, "admin"); });
+      return answerRequest(el, act === "rq-yes" ? "organizer" : null);
+    }
+    if (r.tab === "organize" && r.id.indexOf("roster") === 0) {
+      var rowEl = el.closest("[data-pid]"), pid = rowEl && rowEl.dataset.pid;
+      if (act === "rsave") {
+        var name = rowEl.querySelector("[data-rname]").value.trim(), deck = rowEl.querySelector("[data-rdeck]").value.trim();
+        if (!name) { org.flash = { err: true, text: "A player needs a name." }; return render(); }
+        return patchPlayer(pid, { name: name, deck: deck || null });
+      }
+      if (act === "rphoto") return rowEl.querySelector("[data-photo]").click();
+      if (act === "rretire") { var p = model.roster.filter(function (x) { return x.id === pid; })[0]; return patchPlayer(pid, { retired: !p.retired }); }
+    }
+    if (act === "orgdel") return confirmBox("Remove organizer?", "That device won't be able to start or run tournaments any more.", "Remove", true).then(function (ok) {
+      if (ok) rest("organizers?email=eq." + encodeURIComponent(el.dataset.email), { method: "DELETE" }).then(viewOrganizers, fail);
+    });
+    if (r.tab === "organize" && r.id.indexOf("t/") === 0) runAction(act, el);
+  });
+  app.addEventListener("change", function (e) {
+    var el = e.target;
+    if (el.dataset.draft && org.draft) { org.draft[el.dataset.draft] = el.value; return render(); }
+    if (el.dataset.pick && org.draft) { org.draft.picked[el.dataset.pick] = el.checked; return render(); }
+    if (el.dataset.act === "bo") return runAction("bo", el);
+    if (el.dataset.photo && el.files && el.files[0]) {
+      squarePhoto(el.files[0]).then(function (url) { patchPlayer(el.dataset.photo, { photo: url }); }, fail);
+    }
+  });
+  app.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.dataset.deck && org.draft) org.draft.decks[el.dataset.deck] = el.value;
+  });
+  app.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (f.id === "signin-form") {
+      var email = document.getElementById("signin-email").value.trim().toLowerCase();
+      busy(true);
+      sendLink(email).then(function () { org.sent = email; render(); }, function (err) {
+        org.flash = { err: true, text: /rate|seconds/i.test(err.message) ? "Too many sign-in emails just now. Wait a minute and try again." : err.message }; render();
+      }).then(function () { busy(false); });
+    }
+    if (f.id === "ask-form") {
+      var nm0 = document.getElementById("ask-name").value.trim();
+      if (!nm0) return;
+      busy(true);
+      askToOrganize(nm0).then(function () { render(); }, function (err) {
+        org.flash = { err: true, text: /anonymous/i.test(err.message) ? "Asking isn't switched on yet. Tell Mike to allow anonymous sign-ins in Supabase." : err.message };
+        render();
+      }).then(function () { busy(false); });
+    }
+    if (f.id === "guest-form") addGuest(document.getElementById("guest-name").value);
+    if (f.id === "open-form") {
+      var row = rowById(decodeURIComponent(route().id.split("/")[1] || "")), a = document.getElementById("og-a").value, b = document.getElementById("og-b").value, w = document.getElementById("og-w").value;
+      if (!row) return;
+      if (a === b) { org.flash = { err: true, text: "Pick two different players." }; return render(); }
+      var P = players(row.data), winner = w === "a" ? a : w === "b" ? b : null;
+      change(row, "adding " + P[a].name + " vs " + P[b].name, function (x) { E.addOpenGame(x, a, b, winner); });
+    }
+  });
+
   // ---------- routing + refresh ----------
   function route() {
-    var h = location.hash.replace(/^#/, ""), rest = h.indexOf("/") >= 0 ? decodeURIComponent(h.slice(h.indexOf("/") + 1)) : "";
-    if (h.indexOf("past") === 0) return { tab: "past", id: rest };
-    if (h.indexOf("players") === 0) return { tab: "players", id: rest };
-    return { tab: "live" };
+    var h = location.hash.replace(/^#/, ""), i = h.indexOf("/"), rest_ = i >= 0 ? decodeURIComponent(h.slice(i + 1)) : "";
+    if (h.indexOf("past") === 0) return { tab: "past", id: rest_ };
+    if (h.indexOf("players") === 0) return { tab: "players", id: rest_ };
+    if (h.indexOf("organize") === 0) return { tab: "organize", id: i >= 0 ? h.slice(i + 1) : "" };
+    return { tab: "live", id: rest_ };
   }
   function render() {
     var r = route();
-    document.getElementById("tab-live").className = r.tab === "live" ? "on" : "";
-    document.getElementById("tab-past").className = r.tab === "past" ? "on" : "";
-    document.getElementById("tab-players").className = r.tab === "players" ? "on" : "";
-    if (r.tab === "past" || r.tab === "players") {
-      if (!cache.history) { app.innerHTML = '<div class="empty">Loading…</div>'; loadHistory(); return; }
-      r.tab === "past" ? viewPast(r.id) : viewPlayers(r.id);
-    } else viewLive();
+    ["live", "past", "players", "organize"].forEach(function (k) { document.getElementById("tab-" + k).className = r.tab === k ? "on" : ""; });
+    if (r.tab === "past") viewPast(r.id);
+    else if (r.tab === "players") viewPlayers(r.id);
+    else if (r.tab === "organize") { if (!model.ready && SERVER) { app.innerHTML = '<div class="empty">Loading…</div>'; return; } viewOrganize(r.id); }
+    else viewLive(r.id);
   }
-  var lastLiveText = "";
-  function loadLive() {
-    return fetchJSON("live.json").then(function (res) {
-      cache.error = "";
-      cache.source = res.source;
-      cache.liveAt = Date.now();
-      var text = JSON.stringify(res.data);
-      if (text !== lastLiveText || !cache.live) {
-        var first = !cache.live;
-        lastLiveText = text;
-        cache.live = res.data;
-        if (!first && cache.history) loadHistory(true); // a finished tournament moves into history
-        if (!first) loadAvatars(); // new player or new photo
-        if (route().tab !== "past") render();
-      }
-    }).catch(function (e) {
-      cache.error = e.message || "Network error";
-      if (route().tab === "live") render();
-    });
+  // Don't redraw under someone typing or holding a dialog open.
+  function safeRender() {
+    if (document.querySelector("dialog[open]") || org.busy) return;
+    var a = document.activeElement;
+    if (a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && app.contains(a)) return;
+    render();
   }
-  var lastAvText = "";
-  function loadAvatars() {
-    return fetchJSON("avatars.json").then(function (res) {
-      if (!res.data) return;
-      var text = JSON.stringify(res.data.avatars || {});
-      if (text === lastAvText) return;
-      lastAvText = text;
-      cache.av = res.data.avatars || {};
-      render();
-    }).catch(function () {});
-  }
-  var histLoading = null;
-  function loadHistory(force) {
-    if (histLoading && !force) return histLoading;
-    histLoading = fetchJSON("history.json").then(function (res) {
-      cache.history = res.data || { tournaments: [] };
-      render();
-    }).catch(function (e) {
-      cache.history = null;
-      if (route().tab !== "live") app.innerHTML = '<div class="empty"><b>Can\'t load history</b>' + esc(e.message) + "</div>";
-    }).then(function () { histLoading = null; });
-    return histLoading;
+  function poll(first) {
+    if (SERVER) return Promise.all([loadServer(first), loadRoster()]).then(function (c) { if (c[0] || c[1] || first) safeRender(); });
+    return loadLegacy(first).then(function (c) { if (c) safeRender(); });
   }
   window.addEventListener("hashchange", function () { render(); window.scrollTo(0, 0); });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadLive(); });
-  setInterval(function () { if (!document.hidden) loadLive(); }, REFRESH_MS);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(false); });
+  setInterval(function () { if (!document.hidden) poll(false); }, SERVER ? 10000 : 30000);
   setInterval(function () {
-    var el = document.getElementById("ago");
-    if (el && !cache.error && el.dataset.at) el.textContent = "Updated " + ago(el.dataset.at);
-    var dot = document.getElementById("dot");
-    if (dot && el) dot.className = "dot" + (fresh(el.dataset.at) ? "" : " off");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ago]"), function (el) {
+      if (!model.error && el.dataset.ago) el.textContent = "Updated " + ago(el.dataset.ago);
+      var dot = el.parentNode.querySelector("[data-dot]");
+      if (dot) dot.className = "dot" + (fresh(el.dataset.ago) ? "" : " off");
+    });
   }, 15000);
+  if (SERVER) takeSessionFromLink();
   render();
-  loadLive();
-  loadAvatars();
+  (SERVER && signedIn() ? loadMe() : Promise.resolve()).then(function () { return poll(true); });
 })();
 </script>
 </body>
