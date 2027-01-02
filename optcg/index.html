@@ -17,7 +17,7 @@ permalink: /optcg/
 <link rel="icon" href="/images/skull-transparent.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Playfair+Display:wght@700;900&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* Captain's log (navy, brass, hairline rules) with wanted posters for people. */
 :root {
@@ -92,30 +92,26 @@ h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8
 
 /* ---------- wanted posters ---------- */
 .poster {
-  position: relative; color: var(--ink); text-align: center;
-  background:
-    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(120,84,38,.30) 100%),
-    radial-gradient(40% 30% at 80% 85%, rgba(120,84,38,.14), transparent 70%),
-    var(--parch);
-  border: 1px solid var(--parch-edge);
+  container-type: inline-size; color: #3a2818; text-align: center;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(120,84,38,.22) 100%), #ded3bd;
   box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 14px 30px rgba(0,0,0,.35);
-  padding: 14px 14px 12px;
+  padding: 5% 6.5% 4%;
 }
-.poster::before { content: ""; position: absolute; inset: 6px; border: 2px solid rgba(46,32,20,.55); pointer-events: none; }
-.poster .head { font: 400 30px/1 var(--slab); letter-spacing: 2px; margin: 4px 0 10px; }
-.poster .photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6%; border: 2px solid var(--ink); background: #6b5638; }
-.poster .photo.initial { display: flex; align-items: center; justify-content: center; font: 400 64px var(--slab); color: var(--parch); }
-.poster .name { font: 400 26px/1.05 var(--slab); margin: 10px 0 2px; overflow-wrap: anywhere; }
-.poster .deck { font-style: italic; font-size: 15px; color: #5a4329; }
-.poster .bounty { white-space: nowrap; margin: 8px auto 2px; padding-top: 6px; border-top: 1px solid rgba(46,32,20,.45); font: 400 22px var(--slab); font-variant-numeric: tabular-nums; }
-.poster .bounty::before { content: "฿ "; font-size: .8em; }
-.poster .small { font-size: 13px; color: #5a4329; font-style: italic; }
+.poster svg { display: block; width: 100%; height: auto; overflow: visible; }
+.poster svg text { font-family: "Playfair Display", "Times New Roman", Georgia, serif; font-weight: 900; fill: currentColor; }
+.poster .frame { aspect-ratio: 1 / .88; overflow: hidden; border: 1.2cqw solid #3a2818; margin: 2.5cqw 0 3cqw; background: #8a7354; }
+.poster .photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the app saves avatars cropped to a circle, so zoom in far enough to fill the frame */
+.poster img.photo { transform: scale(1.34); }
+.poster .photo.initial { display: flex; align-items: center; justify-content: center; font: 400 36cqw var(--slab); color: var(--parch); }
+.poster .bounty { white-space: nowrap; font: 700 11cqw/1.2 "Playfair Display", "Times New Roman", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; margin: 1cqw 0 2cqw; }
+.poster .foot { display: flex; align-items: flex-end; gap: 3cqw; }
+.poster .fine { flex: 1; text-align: left; font: 700 2.9cqw/1.25 "Times New Roman", Georgia, serif; text-transform: uppercase; }
+.poster .marine { font: 900 9cqw/1 "Playfair Display", "Times New Roman", Georgia, serif; letter-spacing: .3cqw; }
 
 /* champion poster: the one loud thing on the page */
 .champ-wrap { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 26px; align-items: center; margin: 22px 0 6px; }
 .champ-wrap .poster { transform: rotate(-1.6deg); }
-.champ-wrap .poster .head { font-size: 40px; }
-.champ-wrap .poster .head small { display: block; font: italic 500 15px var(--book); letter-spacing: 0; margin-top: 4px; }
 .champ-text p { margin: 0 0 6px; color: var(--mist); font-style: italic; }
 .champ-text .big { font: 400 clamp(30px, 6vw, 46px)/1 var(--slab); color: var(--brass); margin: 0 0 8px; font-style: normal; }
 @media (max-width: 620px) {
@@ -123,26 +119,20 @@ h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8
   .champ-wrap .poster { width: min(78vw, 300px); }
 }
 
-/* players tab: a wall of posters */
-.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px 18px; margin-top: 18px; }
-.wall .poster { padding-bottom: 10px; }
-.wall .poster:nth-child(3n+1) { transform: rotate(-.8deg); }
-.wall .poster:nth-child(3n+2) { transform: rotate(.6deg); }
-.wall .head { font-size: 22px; }
-.wall .name { font-size: 22px; }
-.wall .decks { margin: 8px 0 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid rgba(46,32,20,.45); }
-.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: var(--ink); text-decoration: none; border-bottom: 1px dotted rgba(46,32,20,.35); font-size: 15px; }
-.wall .decks a:hover, .wall .decks a:focus-visible { background: rgba(46,32,20,.08); }
+/* players tab: a wall of posters, each with its decks listed underneath */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 18px; margin-top: 18px; align-items: start; }
+.wall > div { min-width: 0; }
+.wall > div:nth-child(3n+1) .poster { transform: rotate(-.8deg); }
+.wall > div:nth-child(3n+2) .poster { transform: rotate(.6deg); }
+.wall .rec { text-align: center; color: var(--mist); font-style: italic; font-size: 15px; margin: 10px 0 4px; }
+.wall .decks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: var(--foam); text-decoration: none; border-bottom: 1px solid var(--rule); font-size: 15px; }
+.wall .decks a:hover, .wall .decks a:focus-visible { color: var(--brass); }
 .wall .decks .d { flex: 1; min-width: 0; font-weight: 500; line-height: 1.25; }
-.wall .bounty { font-size: 19px; }
 .wall .decks .r { font-variant-numeric: tabular-nums; }
-.wall .decks .t { color: var(--stamp); font-size: 13px; }
+.wall .decks .t { color: var(--brass); font-size: 13px; }
 @media (max-width: 460px) {
-  .wall { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
-  .wall .poster { padding: 12px 10px 8px; }
-  .wall .poster .name { font-size: 18px; }
-  .wall .head { font-size: 18px; }
-  .wall .bounty { font-size: 15px; }
+  .wall { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
   .wall .decks a { font-size: 14px; }
 }
 
@@ -235,8 +225,7 @@ details.more summary::marker { color: var(--brass); }
 .bigrec div { color: var(--mist); font-size: 14px; font-style: italic; }
 .bigrec b { display: block; color: var(--foam); font: 400 28px var(--slab); font-style: normal; font-variant-numeric: tabular-nums; }
 .recposter { display: flex; gap: 18px; align-items: center; }
-.recposter .poster { width: 150px; flex: none; transform: rotate(-1deg); padding: 10px; }
-.recposter .poster .name { font-size: 20px; }
+.recposter .poster { width: 170px; flex: none; transform: rotate(-1deg); }
 </style>
 </head>
 <body>
@@ -338,7 +327,20 @@ details.more summary::marker { color: var(--brass); }
   }
   // Bounty: ฿1,000,000 per win and ฿10,000,000 per title.
   function bounty(w, titles) { return (w * 1000000 + (titles || 0) * 10000000).toLocaleString("en-US"); }
-
+  // One line of poster lettering, squeezed or spread to `len` (the poster is 200 units wide).
+  function lettering(text, size, height, len, spaced) {
+    return '<svg viewBox="0 0 200 ' + height + '"><text x="100" y="' + Math.round(height * 0.86) + '" text-anchor="middle" font-size="' + size + '"' +
+      (len ? ' textLength="' + len + '" lengthAdjust="' + (spaced ? "spacing" : "spacingAndGlyphs") + '"' : "") + ">" + esc(text) + "</text></svg>";
+  }
+  function poster(p, id, amount) {
+    var name = (p ? p.name : "?").toUpperCase();
+    return '<div class="poster">' + lettering("WANTED", 50, 46, 200) +
+      '<div class="frame">' + posterPhoto(p, id) + "</div>" +
+      lettering("DEAD OR ALIVE", 17, 19, 184, true) +
+      lettering(name, 34, 37, name.length * 24 > 196 ? 196 : 0) +
+      '<div class="bounty">฿ ' + amount + "-</div>" +
+      '<div class="foot"><div class="fine">Issued by Mischief Gaming. This bounty rises with every match won on game night.</div><div class="marine">MARINE</div></div></div>';
+  }
   function who(P, id, opts) {
     opts = opts || {};
     var p = P[id];
@@ -440,11 +442,8 @@ details.more summary::marker { color: var(--brass); }
       var line = fin && op
         ? "Beat " + esc(op.name) + (op.deck ? " (" + esc(op.deck) + ")" : "") + " in the " + (fin.id === "F" ? "final" : "grand final") + (fin.score ? ", " + esc(fin.score) : "") + "."
         : t.endedEarly ? "Crowned when the tournament ended early." : "";
-      html += '<div class="champ-wrap"><div class="poster"><div class="head">Champion<small>' + esc(fmtDate(t.started)) + "</small></div>" +
-        posterPhoto(cp, t.champion) + '<div class="name">' + esc(cname) + "</div>" +
-        (cp && cp.deck ? '<div class="deck">' + esc(cp.deck) + "</div>" : "") +
-        '<div class="bounty">' + bounty(cw, 1) + '</div><div class="small">' + cw + " won, " + cl + " lost</div></div>" +
-        '<div class="champ-text"><p class="big">' + esc(cname) + " takes the title</p>" + (line ? "<p>" + line + "</p>" : "") +
+      html += '<div class="champ-wrap">' + poster(cp, t.champion, bounty(cw, 1)) +
+        '<div class="champ-text"><p class="big">' + esc(cname) + " takes the title</p><p>" + esc(fmtDate(t.started)) + "</p>" + (line ? "<p>" + line + "</p>" : "") +
         "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
     }
     if (t.phase === "setup") {
@@ -586,8 +585,8 @@ details.more summary::marker { color: var(--brass); }
       if (!r) { app.innerHTML = '<a class="back" href="#players">‹ Players</a><div class="empty"><b>No record</b>Nothing logged for that player and deck yet.</div>'; return; }
       var person = R.people.filter(function (p) { return p.id === r.pid; })[0];
       var g = r.w + r.l;
-      var html = '<a class="back" href="#players">‹ All players</a><div class="recposter"><div class="poster"><div class="head" style="font-size:18px">Wanted</div>' +
-        posterPhoto(person.p, r.pid) + '<div class="name">' + esc(person.name) + '</div><div class="deck">' + esc(r.deck || "No deck listed") + "</div></div>" +
+      var html = '<a class="back" href="#players">‹ All players</a><h2>' + esc(person.name) + " <small>" + esc(r.deck || "No deck listed") + "</small></h2>" +
+        '<div class="recposter">' + poster(person.p, r.pid, bounty(r.w, r.titles)) +
         '<div class="bigrec"><div>Record<b>' + r.w + "–" + r.l + "</b></div><div>Win rate<b>" + (g ? Math.round((100 * r.w) / g) + "%" : "–") +
         "</b></div><div>Tournaments<b>" + Object.keys(r.events).length + "</b></div><div>Titles<b>" + r.titles + "</b></div><div>Bounty<b>฿" + bounty(r.w, r.titles) + "</b></div></div></div>";
       html += "<h2>Matches <small>newest first</small></h2><div class=\"mlog\">" + r.games.map(function (m) {
@@ -601,9 +600,8 @@ details.more summary::marker { color: var(--brass); }
     app.innerHTML = '<p class="note" style="margin-top:0">One record per player and deck, counting seeding and bracket games and tonight\'s tournament. Bounty is ฿1,000,000 a win and ฿10,000,000 a title. Tap a deck for its matches.</p>' +
       '<div class="wall">' + R.people.map(function (p) {
         var titles = p.decks.reduce(function (n, r) { return n + r.titles; }, 0);
-        return '<div class="poster"><div class="head">Wanted</div>' + posterPhoto(p.p, p.id) +
-          '<div class="name">' + esc(p.name) + '</div><div class="bounty">' + bounty(p.w, titles) + "</div>" +
-          '<div class="small">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
+        return "<div>" + poster(p.p, p.id, bounty(p.w, titles)) +
+          '<div class="rec">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
           '<ul class="decks">' + p.decks.map(function (r) {
             return '<li><a href="#players/' + encodeURIComponent(r.key) + '"><span class="d">' + esc(r.deck || "No deck listed") + "</span>" +
               (r.titles ? '<span class="t">🏆' + r.titles + "</span>" : "") + '<span class="r">' + r.w + "–" + r.l + "</span></a></li>";
