@@ -52,7 +52,8 @@ Card images are stored in `/images/mtg/` and referenced like:
 - Say "No top 8", never "Seeding only" — sometimes the winner is decided by record.
 - Say "Ended early" only when a tournament ended with no winner.
 - Lobby order: current information first, then "Last tournament", then "Most wins".
-- Avatar library lives in `images/optcg/avatars/` (no database). Files are being renamed to character names.
+- Avatar library lives in `images/optcg/avatars/`: choices in the avatar picker (site and Scriptable app), next to uploading your own. Files are being renamed to character names.
+- Avatars are stored in the database (`players.photo`, a small square image); picking from the library saves a copy there, the same as an upload. Keep it that way: the site, the Scriptable app and the widget all read avatars from the database.
 
 ## Git workflow
 - Desktop (local) sessions: leave changes uncommitted — mikey commits and pushes.

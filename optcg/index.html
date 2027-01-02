@@ -294,6 +294,11 @@ dialog h3 { font: 400 20px var(--slab); margin: 0 0 8px; }
 dialog p { margin: 0 0 8px; color: var(--mist); }
 .photo-edit { display: flex; align-items: center; gap: 12px; }
 .photo-edit .av { width: 56px; height: 56px; font-size: 22px; }
+.avgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; max-height: 60vh; overflow-y: auto; margin: 6px 0 4px; }
+.avgrid button { background: none; border: 2px solid transparent; border-radius: 8px; padding: 4px; cursor: pointer; color: var(--mist); font: 12px var(--book); }
+.avgrid button:hover, .avgrid button:focus-visible { border-color: var(--brass); color: var(--foam); }
+.avgrid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22%; margin-bottom: 3px; }
+.avgrid span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--deep); border: 1px solid var(--brass); padding: 10px 16px; border-radius: 6px; z-index: 10; max-width: 90vw; }
 </style>
 </head>
@@ -1339,6 +1344,44 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
     app.innerHTML = html;
   }
 
+  // The avatar library (images/optcg/avatars/ on master, listed through GitHub): extra choices next to uploading.
+  // Picking one saves a small copy in the database, the same as an upload.
+  var AVATAR_DIR = "/images/optcg/avatars/", library = null;
+  function loadLibrary() {
+    if (library) return Promise.resolve(library);
+    return fetch("https://api.github.com/repos/mikeymischief/mikeymischief.github.io/contents/images/optcg/avatars?ref=master", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error("GitHub said " + r.status); return r.json(); })
+      .then(function (list) {
+        library = list.filter(function (f) { return f.type === "file" && /\.(jpe?g|png|webp|gif)$/i.test(f.name); })
+          .map(function (f) { return f.name; }).sort(function (x, y) { return x.localeCompare(y); });
+        return library;
+      });
+  }
+  // Resolves to a library file name, "upload" to pick a file instead, or null if cancelled.
+  function pickAvatar(p) {
+    return loadLibrary().catch(function () { return []; }).then(function (files) {
+      return new Promise(function (resolve) {
+        var d = document.createElement("dialog");
+        d.innerHTML = "<h3>Avatar for " + esc(p.name) + "</h3>" +
+          (files.length ? '<p>Pick one from the avatar library, or upload your own.</p><div class="avgrid">' + files.map(function (f) {
+            return '<button type="button" data-file="' + esc(f) + '"><img alt="" loading="lazy" src="' + esc(AVATAR_DIR + encodeURIComponent(f)) + '"><span>' + esc(f.replace(/\.[^.]+$/, "").replace(/_+/g, " ")) + "</span></button>";
+          }).join("") + "</div>" : "<p>Couldn't load the avatar library right now. You can still upload one.</p>") +
+          '<div class="btns"><button class="btn" data-file="upload">Upload your own…</button><button class="btn" data-cancel="1">Cancel</button></div>';
+        document.body.appendChild(d);
+        d.addEventListener("click", function (e) {
+          var b = e.target.closest("button");
+          if (!b) return;
+          resolve(b.dataset.cancel ? null : b.dataset.file);
+          d.close(); d.remove();
+        });
+        d.addEventListener("cancel", function () { resolve(null); d.remove(); });
+        d.showModal();
+      });
+    });
+  }
+  function squareFromURL(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error("Couldn't load that avatar."); return r.blob(); }).then(squarePhoto);
+  }
   function squarePhoto(file) {
     return new Promise(function (resolve, reject) {
       var img = new Image(), url = URL.createObjectURL(file);
@@ -1424,7 +1467,14 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
         if (!name) { org.flash = { err: true, text: "A player needs a name." }; return render(); }
         return patchPlayer(pid, { name: name, deck: deck || null });
       }
-      if (act === "rphoto") return rowEl.querySelector("[data-photo]").click();
+      if (act === "rphoto") {
+        var pl = model.roster.filter(function (x) { return x.id === pid; })[0];
+        return pickAvatar(pl).then(function (choice) {
+          if (!choice) return;
+          if (choice === "upload") return rowEl.querySelector("[data-photo]").click();
+          return squareFromURL(AVATAR_DIR + encodeURIComponent(choice)).then(function (url) { return patchPlayer(pid, { photo: url }); }, fail);
+        });
+      }
       if (act === "rretire") { var p = model.roster.filter(function (x) { return x.id === pid; })[0]; return patchPlayer(pid, { retired: !p.retired }); }
     }
     if (act === "orgname") return dialog("Rename organizer", '<p>Shown on tournaments they run. Match a player\'s name (like Mikey) to be that player.</p><label class="field"><span>Name</span><input type="text" id="org-rename" maxlength="40" value="' + esc(el.dataset.name) + '"></label>', [{ label: "Save", primary: true }]).then(function (r) {
