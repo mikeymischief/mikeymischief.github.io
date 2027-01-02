@@ -7,9 +7,9 @@ permalink: /optcg/
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OPTCG Tournaments — Mischief's Gaming Blog</title>
+<title>One Piece TCG — Mischief's Gaming Blog</title>
 <meta name="description" content="Live brackets, standings and past results for Mischief's One Piece Card Game tournaments." />
-<meta property="og:title" content="OPTCG Tournaments — Mischief's Gaming Blog" />
+<meta property="og:title" content="One Piece TCG — Mischief's Gaming Blog" />
 <meta property="og:description" content="Live brackets, standings and past results for our One Piece Card Game tournaments." />
 <meta property="og:url" content="https://mikeymischief.github.io/optcg/" />
 <meta property="og:type" content="website" />
@@ -46,6 +46,12 @@ body {
     repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 1px, transparent 1px 34px),
     var(--sea);
   min-height: 100vh;
+}
+/* Wide screens: Flame-Flame Fruit art behind a 75% tint, with a darker band behind the header. */
+@media screen and (min-width: 1200px) {
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(rgba(12,23,38,.75), rgba(12,23,38,.75)), url('/images/bg/optcg-devil-fruit.webp') center top / cover no-repeat; }
+  .logbook { background: rgba(7,8,15,.55); box-shadow: 0 0 0 100vmax rgba(7,8,15,.55); clip-path: inset(0 -100vmax); }
 }
 a { color: var(--brass); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
@@ -293,8 +299,8 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
 <body>
 <header class="logbook">
   <a class="site" href="/"><img src="https://mikeymischief.github.io/images/ScroogeMcDuck.png" alt="">Mischief's Gaming Blog</a>
-  <h1>OPTCG Tournaments</h1>
-  <p class="sub">Game night brackets, standings and records for our One Piece Card Game group</p>
+  <h1>One Piece TCG</h1>
+  <p class="sub">Game night brackets, standings and records for the One Piece Card Game</p>
   <div class="rope" aria-hidden="true"></div>
   <nav class="tabs"><a href="#live" id="tab-live">Live</a><a href="#players" id="tab-players">Players</a><a href="#past" id="tab-past">Past</a><a href="#organize" id="tab-organize">Organize</a></nav>
 </header>
