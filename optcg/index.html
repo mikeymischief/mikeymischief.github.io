@@ -956,6 +956,9 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
     if (!org.draft) {
       org.draft = { picked: {}, decks: {}, format: "single", bo: "bo1", seeding: "swiss" };
       model.roster.filter(function (p) { return !p.retired; }).forEach(function (p) { org.draft.decks[p.id] = p.deck || ""; });
+      // The organizer is also a player when their name matches one exactly (Mikey is the Mikey player, not Mike).
+      var mine = auth.me && auth.me.name && model.roster.filter(function (p) { return !p.retired && p.name.toLowerCase() === auth.me.name.toLowerCase(); })[0];
+      if (mine) org.draft.picked[mine.id] = true;
     }
     var d = org.draft;
     var roster = model.roster.filter(function (p) { return !p.retired; });
@@ -1335,7 +1338,8 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       el.innerHTML = rows.map(function (o) {
         var dev = o.email.indexOf("device:") === 0;
         return '<div class="tcard"><div><div class="pname">' + esc(o.name || o.email) + '<span class="tag">' + esc(o.role) + '</span></div><div class="when">' + (dev ? "Approved device" + (o.email === myKey() ? " · this one" : "") : esc(o.email)) + "</div></div>" +
-          (o.email === myKey() || (o.role === "admin" && !dev) ? "" : '<button class="btn small danger" style="margin-left:auto" data-act="orgdel" data-email="' + esc(o.email) + '">Remove</button>') + "</div>";
+          '<button class="btn small" style="margin-left:auto" data-act="orgname" data-email="' + esc(o.email) + '" data-name="' + esc(o.name || "") + '">Rename</button>' +
+          (o.email === myKey() || (o.role === "admin" && !dev) ? "" : '<button class="btn small danger" data-act="orgdel" data-email="' + esc(o.email) + '">Remove</button>') + "</div>";
       }).join("");
     }, fail);
   }
@@ -1368,6 +1372,12 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
       if (act === "rphoto") return rowEl.querySelector("[data-photo]").click();
       if (act === "rretire") { var p = model.roster.filter(function (x) { return x.id === pid; })[0]; return patchPlayer(pid, { retired: !p.retired }); }
     }
+    if (act === "orgname") return dialog("Rename organizer", '<p>Shown on tournaments they run. Match a player\'s name (like Mikey) to be that player.</p><label class="field"><span>Name</span><input type="text" id="org-rename" maxlength="40" value="' + esc(el.dataset.name) + '"></label>', [{ label: "Save", primary: true }]).then(function (r) {
+      if (!r) return;
+      var n = r.dialog.querySelector("#org-rename").value.trim();
+      if (!n) return;
+      rest("organizers?email=eq." + encodeURIComponent(el.dataset.email), { method: "PATCH", body: { name: n } }).then(function () { return el.dataset.email === myKey() ? loadMe() : null; }).then(viewOrganizers, fail);
+    });
     if (act === "orgdel") return confirmBox("Remove organizer?", "That device won't be able to start or run tournaments any more.", "Remove", true).then(function (ok) {
       if (ok) rest("organizers?email=eq." + encodeURIComponent(el.dataset.email), { method: "DELETE" }).then(viewOrganizers, fail);
     });
