@@ -122,15 +122,17 @@ h2 small { font: italic 400 15px var(--book); color: var(--mist); margin-left: 8
 /* players tab: a wall of posters, each with its decks listed underneath */
 .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px 18px; margin-top: 18px; align-items: start; }
 .wall > div { min-width: 0; }
-.wall > div:nth-child(3n+1) .poster { transform: rotate(-.8deg); }
-.wall > div:nth-child(3n+2) .poster { transform: rotate(.6deg); }
-.wall .rec { text-align: center; color: var(--mist); font-style: italic; font-size: 15px; margin: 10px 0 4px; }
-.wall .decks { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: var(--foam); text-decoration: none; border-bottom: 1px solid var(--rule); font-size: 15px; }
-.wall .decks a:hover, .wall .decks a:focus-visible { color: var(--brass); }
+.wall .poster:nth-child(3n+1) { transform: rotate(-.8deg); }
+.wall .poster:nth-child(3n+2) { transform: rotate(.6deg); }
+.poster .below { margin-top: 10px; border-top: 1px solid rgba(58,40,24,.6); }
+.poster .deckline { padding-top: 6px; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.wall .rec { font-style: italic; font-size: 14px; padding: 5px 0; }
+.wall .decks { margin: 0; padding: 0; list-style: none; text-align: left; border-top: 1px solid rgba(58,40,24,.6); }
+.wall .decks a { display: flex; gap: 8px; align-items: baseline; padding: 6px 2px; color: #3a2818; text-decoration: none; border-bottom: 1px dotted rgba(58,40,24,.4); font-size: 15px; }
+.wall .decks a:hover, .wall .decks a:focus-visible { background: rgba(58,40,24,.08); }
 .wall .decks .d { flex: 1; min-width: 0; font-weight: 500; line-height: 1.25; }
 .wall .decks .r { font-variant-numeric: tabular-nums; }
-.wall .decks .t { color: var(--brass); font-size: 13px; }
+.wall .decks .t { color: var(--stamp); font-size: 13px; }
 @media (max-width: 460px) {
   .wall { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
   .wall .decks a { font-size: 14px; }
@@ -332,15 +334,16 @@ details.more summary::marker { color: var(--brass); }
     return '<svg viewBox="0 0 200 ' + height + '"><text x="100" y="' + Math.round(height * 0.86) + '" text-anchor="middle" font-size="' + size + '"' +
       (len ? ' textLength="' + len + '" lengthAdjust="' + (spaced ? "spacing" : "spacingAndGlyphs") + '"' : "") + ">" + esc(text) + "</text></svg>";
   }
-  function poster(p, id, amount) {
+  function poster(p, id, amount, below) {
     var name = (p ? p.name : "?").toUpperCase();
     return '<div class="poster">' + lettering("WANTED", 50, 46, 200) +
       '<div class="frame">' + posterPhoto(p, id) + "</div>" +
       lettering("DEAD OR ALIVE", 17, 19, 184, true) +
       lettering(name, 34, 37, name.length * 24 > 196 ? 196 : 0) +
       '<div class="bounty">฿ ' + amount + "-</div>" +
-      '<div class="foot"><div class="fine">Issued by Mischief Gaming. This bounty rises with every match won on game night.</div><div class="marine">MARINE</div></div></div>';
+      '<div class="foot"><div class="fine">Kono shoukin wa shoubu no kiroku ni motozuku mono de ari, katsu tabi ni fuete iku. Kaizoku domo yo, deck wo motte atsumare. Makete mo nakuna, tsugi no yoru ga aru.</div><div class="marine">MARINE</div></div>' + (below || "") + "</div>";
   }
+  function deckLine(deck) { return deck ? '<div class="below deckline">' + esc(deck) + "</div>" : ""; }
   function who(P, id, opts) {
     opts = opts || {};
     var p = P[id];
@@ -442,7 +445,7 @@ details.more summary::marker { color: var(--brass); }
       var line = fin && op
         ? "Beat " + esc(op.name) + (op.deck ? " (" + esc(op.deck) + ")" : "") + " in the " + (fin.id === "F" ? "final" : "grand final") + (fin.score ? ", " + esc(fin.score) : "") + "."
         : t.endedEarly ? "Crowned when the tournament ended early." : "";
-      html += '<div class="champ-wrap">' + poster(cp, t.champion, bounty(cw, 1)) +
+      html += '<div class="champ-wrap">' + poster(cp, t.champion, bounty(cw, 1), deckLine(cp && cp.deck)) +
         '<div class="champ-text"><p class="big">' + esc(cname) + " takes the title</p><p>" + esc(fmtDate(t.started)) + "</p>" + (line ? "<p>" + line + "</p>" : "") +
         "<p>" + cw + "–" + cl + " across the tournament" + (cp && cp.deck ? " with " + esc(cp.deck) : "") + ".</p></div></div>";
     }
@@ -586,7 +589,7 @@ details.more summary::marker { color: var(--brass); }
       var person = R.people.filter(function (p) { return p.id === r.pid; })[0];
       var g = r.w + r.l;
       var html = '<a class="back" href="#players">‹ All players</a><h2>' + esc(person.name) + " <small>" + esc(r.deck || "No deck listed") + "</small></h2>" +
-        '<div class="recposter">' + poster(person.p, r.pid, bounty(r.w, r.titles)) +
+        '<div class="recposter">' + poster(person.p, r.pid, bounty(r.w, r.titles), deckLine(r.deck)) +
         '<div class="bigrec"><div>Record<b>' + r.w + "–" + r.l + "</b></div><div>Win rate<b>" + (g ? Math.round((100 * r.w) / g) + "%" : "–") +
         "</b></div><div>Tournaments<b>" + Object.keys(r.events).length + "</b></div><div>Titles<b>" + r.titles + "</b></div><div>Bounty<b>฿" + bounty(r.w, r.titles) + "</b></div></div></div>";
       html += "<h2>Matches <small>newest first</small></h2><div class=\"mlog\">" + r.games.map(function (m) {
@@ -600,12 +603,11 @@ details.more summary::marker { color: var(--brass); }
     app.innerHTML = '<p class="note" style="margin-top:0">One record per player and deck, counting seeding and bracket games and tonight\'s tournament. Bounty is ฿1,000,000 a win and ฿10,000,000 a title. Tap a deck for its matches.</p>' +
       '<div class="wall">' + R.people.map(function (p) {
         var titles = p.decks.reduce(function (n, r) { return n + r.titles; }, 0);
-        return "<div>" + poster(p.p, p.id, bounty(p.w, titles)) +
-          '<div class="rec">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
+        return poster(p.p, p.id, bounty(p.w, titles), '<div class="below"><div class="rec">' + p.w + "–" + p.l + (titles ? ", " + titles + " title" + (titles > 1 ? "s" : "") : "") + "</div>" +
           '<ul class="decks">' + p.decks.map(function (r) {
             return '<li><a href="#players/' + encodeURIComponent(r.key) + '"><span class="d">' + esc(r.deck || "No deck listed") + "</span>" +
               (r.titles ? '<span class="t">🏆' + r.titles + "</span>" : "") + '<span class="r">' + r.w + "–" + r.l + "</span></a></li>";
-          }).join("") + "</ul></div>";
+          }).join("") + "</ul></div>");
       }).join("") + "</div>";
   }
 
