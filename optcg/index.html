@@ -986,7 +986,7 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
     var running = model.live.filter(mine), pending = model.pending.filter(mine);
     var html = flashHTML() + whoBar();
     html += '<div class="btns"><a class="btn primary" href="#organize/new" style="text-decoration:none;display:inline-flex;align-items:center">Start a tournament</a>' +
-      (isAdmin() ? '<a class="btn" href="#organize/roster" style="text-decoration:none;display:inline-flex;align-items:center">Players and photos</a><a class="btn" href="#organize/organizers" style="text-decoration:none;display:inline-flex;align-items:center">Organizers</a>' : "") + "</div>";
+      (isAdmin() ? '<a class="btn" href="#organize/roster" style="text-decoration:none;display:inline-flex;align-items:center">Players and avatars</a><a class="btn" href="#organize/organizers" style="text-decoration:none;display:inline-flex;align-items:center">Organizers</a>' : "") + "</div>";
     if (isAdmin()) html += '<div id="requests"></div>';
     html += "<h2>Running <small>" + running.length + "</small></h2>" + (running.length ? '<div class="list orglist">' + running.map(function (x) { return orgTcard(x); }).join("") + "</div>" : '<p class="note">Nothing running. Start a tournament when players are ready.</p>');
     html += "<h2>Waiting for approval <small>" + pending.length + "</small></h2>" + (pending.length
@@ -1323,18 +1323,19 @@ dialog p { margin: 0 0 8px; color: var(--mist); }
 
   // ---- admin: roster and organizers ----
   function viewRoster() {
-    var html = '<a class="back" href="#organize">‹ Organize</a>' + flashHTML() + "<h2 style=\"margin-top:4px\">Players and photos</h2>" +
+    var html = '<a class="back" href="#organize">‹ Organize</a>' + flashHTML() + "<h2 style=\"margin-top:4px\">Players and avatars</h2>" +
       '<p class="note">Default decks fill in when a tournament starts; organizers can change them per tournament. Retired players stay in records but drop off the start list.</p><div class="pick">';
     html += model.roster.map(function (p) {
       return '<div class="row" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--rule)" data-pid="' + esc(p.id) + '">' +
-        '<label class="photo-edit" title="Change photo">' + avatar(p, p.id) + '<input type="file" accept="image/*" data-photo="' + esc(p.id) + '" hidden></label>' +
+        '<label class="photo-edit" title="Change avatar">' + avatar(p, p.id) + '<input type="file" accept="image/*" data-photo="' + esc(p.id) + '" hidden></label>' +
         '<input type="text" data-rname="' + esc(p.id) + '" value="' + esc(p.name) + '" aria-label="Name" style="max-width:160px">' +
         '<input type="text" data-rdeck="' + esc(p.id) + '" value="' + esc(p.deck || "") + '" placeholder="Default deck" aria-label="Default deck" style="max-width:220px">' +
-        '<button class="btn small" data-act="rsave">Save</button><button class="btn small" data-act="rphoto">Photo</button>' +
+        '<button class="btn small" data-act="rsave">Save</button><button class="btn small" data-act="rphoto">Avatar</button>' +
         '<button class="btn small' + (p.retired ? "" : " danger") + '" data-act="rretire">' + (p.retired ? "Bring back" : "Retire") + "</button></div>";
     }).join("") + "</div>";
     app.innerHTML = html;
   }
+
   function squarePhoto(file) {
     return new Promise(function (resolve, reject) {
       var img = new Image(), url = URL.createObjectURL(file);
